@@ -1,0 +1,1473 @@
+/* ==========================================================================
+   World 04: Engineering Drafting Table & Oscilloscope
+   - Day Mode (Varsayılan): Daylight Vellum Blueprint (#f3efe6 / #1e3a8a)
+   - Night Mode (Gece CRT): Phosphor CRT Oscilloscope (#081421 / #4ade80)
+   Clean CSS custom properties (CSS özel değişkenleri) drive instant switching.
+   ========================================================================== */
+
+:root,
+html[data-mode="day"] {
+  --bg-desk: #e5dfd1;
+  --bg-paper: #f3efe6;
+  --bg-card: #faf7f0;
+  --bg-card-alt: #ece6d8;
+  --bg-topbar: rgba(243, 239, 230, 0.94);
+
+  --grid-minor: rgba(30, 58, 138, 0.065);
+  --grid-major: rgba(30, 58, 138, 0.14);
+
+  --ink-primary: #1e3a8a;     /* Prussian blueprint ink */
+  --ink-strong: #0e1f4d;      /* High-contrast body text */
+  --ink-muted: #3c4f76;       /* Technical captions & labels */
+  --ink-border: #1e3a8a;
+  --ink-border-soft: rgba(30, 58, 138, 0.34);
+
+  --accent: #b42318;          /* Drafting red pencil accent */
+  --accent-bg: rgba(180, 35, 24, 0.1);
+  --signal-ok: #146c43;
+  --signal-warn: #a15200;
+
+  --scope-bg: #f7f3ea;
+  --scope-grid-minor: rgba(30, 58, 138, 0.11);
+  --scope-grid-major: rgba(30, 58, 138, 0.25);
+  --scope-trace: #1e3a8a;
+  --scope-axis: rgba(180, 35, 24, 0.45);
+  --scope-glow: transparent;
+
+  --led-color: #1e3a8a;
+  --led-shadow: none;
+  --sheet-shadow: 0 18px 46px rgba(14, 31, 77, 0.14);
+
+  --font-display: "Bahnschrift", "DIN Alternate", "Franklin Gothic Medium", "Segoe UI", system-ui, sans-serif;
+  --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Cascadia Code", "JetBrains Mono", "Consolas", ui-monospace, SFMono-Regular, monospace;
+
+  color-scheme: light;
+}
+
+html[data-mode="night"] {
+  --bg-desk: #040b12;
+  --bg-paper: #081421;
+  --bg-card: #0c1d2e;
+  --bg-card-alt: #0f253a;
+  --bg-topbar: rgba(8, 20, 33, 0.94);
+
+  --grid-minor: rgba(125, 211, 252, 0.06);
+  --grid-major: rgba(125, 211, 252, 0.14);
+
+  --ink-primary: #4ade80;     /* Phosphor CRT green */
+  --ink-strong: #e2f1ff;      /* Crisp white-cyan readable text */
+  --ink-muted: #93c5e6;       /* Muted cyan-blue annotation ink */
+  --ink-border: #38bdf8;
+  --ink-border-soft: rgba(125, 211, 252, 0.34);
+
+  --accent: #fbbf24;          /* Amber lab warning accent */
+  --accent-bg: rgba(251, 191, 36, 0.14);
+  --signal-ok: #4ade80;
+  --signal-warn: #fbbf24;
+
+  --scope-bg: #030d15;
+  --scope-grid-minor: rgba(74, 222, 128, 0.09);
+  --scope-grid-major: rgba(74, 222, 128, 0.22);
+  --scope-trace: #4ade80;
+  --scope-axis: rgba(56, 189, 248, 0.42);
+  --scope-glow: rgba(74, 222, 128, 0.55);
+
+  --led-color: #4ade80;
+  --led-shadow: 0 0 10px rgba(74, 222, 128, 0.85);
+  --sheet-shadow: 0 18px 56px rgba(0, 0, 0, 0.65);
+
+  color-scheme: dark;
+}
+
+/* Base reset (temel sıfırlama) */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-desk);
+  color: var(--ink-strong);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: clip;
+  /* Extra bottom clearance so the fixed world-switcher pill never overlaps content */
+  padding-bottom: 6.5rem;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--ink-primary);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--bg-card-alt);
+  padding: 0.1rem 0.35rem;
+  border: 1px solid var(--ink-border-soft);
+}
+
+/* Accessible skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 10000;
+  background: var(--ink-primary);
+  color: var(--bg-paper);
+  padding: 0.55rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+  top: 0.75rem;
+}
+
+/* ==========================================================================
+   Sticky Top Drafting Control Bar
+   ========================================================================== */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg-topbar);
+  backdrop-filter: blur(8px);
+  border-bottom: 1.5px solid var(--ink-border);
+}
+
+.topbar-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0.65rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+}
+
+.back-hub {
+  font-weight: 700;
+  text-decoration: none;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--ink-border-soft);
+  background: var(--bg-card);
+  color: var(--ink-strong);
+}
+
+.back-hub:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.brand-divider {
+  width: 1px;
+  height: 16px;
+  background: var(--ink-border-soft);
+}
+
+.sheet-id {
+  color: var(--ink-muted);
+}
+
+.sheet-id strong {
+  color: var(--ink-primary);
+}
+
+.sheet-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.sheet-nav a {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.26rem 0.52rem;
+  color: var(--ink-strong);
+  border: 1px solid transparent;
+}
+
+.sheet-nav a:hover {
+  border-color: var(--ink-border-soft);
+  background: var(--bg-card);
+  color: var(--ink-primary);
+}
+
+/* Tactile Hardware Rocker/Slide Switch */
+.hw-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.34rem 0.62rem;
+  background: var(--bg-card);
+  color: var(--ink-strong);
+  border: 1.5px solid var(--ink-border);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.hw-switch:hover {
+  border-color: var(--accent);
+}
+
+.hw-switch-led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--led-color);
+  box-shadow: var(--led-shadow);
+  flex-shrink: 0;
+}
+
+.hw-switch-track {
+  position: relative;
+  width: 30px;
+  height: 15px;
+  border: 1.5px solid var(--ink-border);
+  background: var(--bg-card-alt);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.hw-switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 8px;
+  height: 8px;
+  background: var(--ink-primary);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+html[data-mode="night"] .hw-switch-thumb {
+  transform: translateX(14px);
+}
+
+/* ==========================================================================
+   Main Drafting Sheet Canvas & Millimeter Grid
+   ========================================================================== */
+.sheet-viewport {
+  max-width: 1220px;
+  margin: 1.25rem auto 0;
+  padding: 0 0.85rem;
+}
+
+.drafting-sheet {
+  position: relative;
+  background-color: var(--bg-paper);
+  /* Layered millimeter grid (milimetrik ızgara katmanı) */
+  background-image:
+    linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-minor) 1px, transparent 1px);
+  background-size: 64px 64px, 64px 64px, 16px 16px, 16px 16px;
+  background-position: -1px -1px;
+  border: 2px solid var(--ink-border);
+  box-shadow: var(--sheet-shadow);
+  padding: 1.75rem 1.75rem 2rem;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+/* Inner hairline drafting border (iç çerçeve çizgisi) */
+.drafting-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid var(--ink-border-soft);
+  pointer-events: none;
+}
+
+/* Coordinate markers (pafta koordinat işaretleri) — shown on wider screens */
+.coord-rail {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+@media (min-width: 900px) {
+  .drafting-sheet {
+    padding: 2.4rem 2.4rem 2.5rem 2.75rem;
+  }
+
+  .coord-top {
+    position: absolute;
+    top: 10px;
+    left: 2.75rem;
+    right: 2.4rem;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    text-align: center;
+  }
+
+  .coord-left {
+    position: absolute;
+    top: 2.4rem;
+    bottom: 2.4rem;
+    left: 11px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+  }
+}
+
+.sheet-body {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   Hero Plate & Interactive Oscilloscope Header
+   ========================================================================== */
+.hero-plate {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 1.6rem;
+  align-items: stretch;
+}
+
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.4rem 0;
+}
+
+.hero-stamp-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.stamp-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.2rem 0.48rem;
+  border: 1px solid var(--ink-border-soft);
+  background: var(--bg-card);
+  color: var(--ink-muted);
+}
+
+.stamp-accent {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-bg);
+}
+
+.stamp-live {
+  border-color: var(--ink-primary);
+  color: var(--ink-primary);
+}
+
+.hero-eyebrow {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--ink-primary);
+}
+
+.hero-title {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5.4vw, 3.85rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--ink-strong);
+}
+
+.hero-summary {
+  margin: 0 0 1.4rem;
+  max-width: 54ch;
+  font-size: 1.03rem;
+  color: var(--ink-strong);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.62rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  border: 1.5px solid var(--ink-border);
+  transition: transform 0.12s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: var(--ink-primary);
+  color: var(--bg-paper);
+  border-color: var(--ink-primary);
+}
+
+.btn-primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+html[data-mode="night"] .btn-primary {
+  color: #031108;
+}
+
+html[data-mode="night"] .btn-primary:hover {
+  color: #0b0a05;
+}
+
+.btn-outline {
+  background: var(--bg-card);
+  color: var(--ink-strong);
+}
+
+.btn-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Oscilloscope unit panel (osiloskop cihaz modülü) */
+.osc-unit {
+  background: var(--bg-card);
+  border: 1.5px solid var(--ink-border);
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.osc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.osc-title {
+  color: var(--ink-strong);
+}
+
+.osc-status {
+  color: var(--ink-primary);
+  padding: 0.12rem 0.42rem;
+  border: 1px solid var(--ink-primary);
+  font-size: 0.66rem;
+}
+
+.osc-status.is-held {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.osc-screen-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 460 / 220;
+  background: var(--scope-bg);
+  border: 1.5px solid var(--ink-border);
+  overflow: hidden;
+}
+
+#osc-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+/* Small corner registration ticks inside the oscilloscope bezel */
+.osc-corner {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  pointer-events: none;
+  border-color: var(--accent);
+  border-style: solid;
+  border-width: 0;
+}
+.osc-tl { top: 4px; left: 4px; border-top-width: 1.5px; border-left-width: 1.5px; }
+.osc-tr { top: 4px; right: 4px; border-top-width: 1.5px; border-right-width: 1.5px; }
+.osc-bl { bottom: 4px; left: 4px; border-bottom-width: 1.5px; border-left-width: 1.5px; }
+.osc-br { bottom: 4px; right: 4px; border-bottom-width: 1.5px; border-right-width: 1.5px; }
+
+.osc-readouts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--ink-border-soft);
+  background: var(--bg-card-alt);
+}
+
+.readout-cell {
+  padding: 0.35rem 0.45rem;
+  border-right: 1px solid var(--ink-border-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+  min-width: 0;
+}
+
+.readout-cell:last-child {
+  border-right: none;
+}
+
+.readout-key {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.06em;
+}
+
+.readout-val {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-strong);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.osc-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.wave-group {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+.wave-btn {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.36rem 0.4rem;
+  border: 1px solid var(--ink-border-soft);
+  background: var(--bg-paper);
+  color: var(--ink-strong);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.wave-btn:hover {
+  border-color: var(--ink-border);
+}
+
+.wave-btn.is-active {
+  background: var(--ink-primary);
+  color: var(--bg-paper);
+  border-color: var(--ink-primary);
+}
+
+html[data-mode="night"] .wave-btn.is-active {
+  color: #031108;
+}
+
+.hold-btn.is-held {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+html[data-mode="night"] .hold-btn.is-held {
+  color: #161002;
+}
+
+.slider-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.ctrl-slider {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.tr-hint {
+  font-style: normal;
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+.ctrl-slider input[type="range"] {
+  width: 100%;
+  accent-color: var(--ink-primary);
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Dimension Callout Dividers (ölçü çizgisi ayıracı)
+   ========================================================================== */
+.dim-rule {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 2.25rem 0 1.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.dim-tick {
+  width: 1.5px;
+  height: 14px;
+  background: var(--ink-border);
+  flex-shrink: 0;
+}
+
+.dim-line {
+  flex: 1;
+  height: 1px;
+  background: var(--ink-border-soft);
+}
+
+.dim-label {
+  white-space: nowrap;
+  padding: 0 0.25rem;
+}
+
+/* ==========================================================================
+   Sections & Technical Drafting Plate Cards
+   ========================================================================== */
+.dwg-section {
+  scroll-margin-top: 4.5rem;
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  margin-bottom: 1.1rem;
+}
+
+.dwg-code {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.36rem 0.62rem;
+  border: 1.5px solid var(--ink-border);
+  background: var(--ink-primary);
+  color: var(--bg-paper);
+  flex-shrink: 0;
+}
+
+html[data-mode="night"] .dwg-code {
+  color: #031108;
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.8vw, 1.95rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink-strong);
+}
+
+.section-sub {
+  margin: 0.2rem 0 0;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+
+/* Technical drafting card with subtle corner tick accents */
+.plate-card {
+  position: relative;
+  background: var(--bg-card);
+  border: 1.5px solid var(--ink-border-soft);
+  padding: 1.15rem;
+  min-width: 0;
+}
+
+.plate-card::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid var(--ink-border);
+  border-right: 2px solid var(--ink-border);
+  pointer-events: none;
+}
+
+.card-kicker {
+  margin: 0 0 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: var(--ink-primary);
+}
+
+.sub-block {
+  margin-bottom: 1.15rem;
+}
+
+.sub-block-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem;
+  margin-bottom: 0.85rem;
+  flex-wrap: nowrap;
+}
+
+.sub-block-head > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.sub-block-head .card-kicker {
+  margin-bottom: 0.25rem;
+}
+
+.block-note {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.archive-stamp {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 0.2rem 0.5rem;
+  border: 1px dashed var(--accent);
+  color: var(--accent);
+  background: var(--accent-bg);
+  flex-shrink: 0;
+}
+
+.callout-strip {
+  margin-top: 1rem;
+  padding: 0.65rem 0.8rem;
+  background: var(--bg-card-alt);
+  border-left: 3px solid var(--accent);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.86rem;
+  color: var(--ink-strong);
+}
+
+.callout-mark {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+/* ==========================================================================
+   DWG-01: Identity & Spec Sheet Layout
+   ========================================================================== */
+.spec-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 1.15rem;
+}
+
+.spec-prose p {
+  margin: 0 0 0.85rem;
+}
+
+.spec-prose p:last-of-type {
+  margin-bottom: 0;
+}
+
+.spec-grid {
+  margin: 0;
+  border-top: 1px solid var(--ink-border-soft);
+}
+
+.spec-row {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: 0.6rem;
+  padding: 0.52rem 0;
+  border-bottom: 1px solid var(--ink-border-soft);
+  font-size: 0.88rem;
+}
+
+.spec-row dt {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  padding-top: 0.1rem;
+}
+
+.spec-row dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--ink-strong);
+}
+
+/* ==========================================================================
+   DWG-02: Assembly Modules (Projects)
+   ========================================================================== */
+.modules-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.module-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+}
+
+.module-card.is-featured {
+  border-color: var(--ink-border);
+}
+
+.module-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.part-no {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-primary);
+}
+
+.module-badge {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  padding: 0.14rem 0.4rem;
+  border: 1px solid var(--ink-border-soft);
+  color: var(--ink-muted);
+}
+
+.badge-primary {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-bg);
+}
+
+.module-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.16rem;
+  line-height: 1.25;
+  color: var(--ink-strong);
+}
+
+.module-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-strong);
+  flex: 1;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.chip-row span {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 0.16rem 0.42rem;
+  background: var(--bg-card-alt);
+  border: 1px solid var(--ink-border-soft);
+  color: var(--ink-strong);
+}
+
+.module-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: 0.55rem;
+  border-top: 1px dashed var(--ink-border-soft);
+}
+
+.mod-link {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid var(--ink-border-soft);
+  background: var(--bg-paper);
+  color: var(--ink-strong);
+}
+
+.mod-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.mod-link-main {
+  border-color: var(--ink-primary);
+  color: var(--ink-primary);
+}
+
+/* ==========================================================================
+   DWG-03: Lab Measurements Table & Multimodal Gallery
+   ========================================================================== */
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--ink-border-soft);
+  -webkit-overflow-scrolling: touch;
+}
+
+.data-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  background: var(--bg-paper);
+}
+
+.data-table thead th {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: left;
+  padding: 0.65rem 0.72rem;
+  background: var(--bg-card-alt);
+  color: var(--ink-strong);
+  border-bottom: 1.5px solid var(--ink-border);
+  white-space: nowrap;
+}
+
+.data-table tbody th,
+.data-table tbody td {
+  padding: 0.62rem 0.72rem;
+  border-bottom: 1px solid var(--ink-border-soft);
+  vertical-align: top;
+  color: var(--ink-strong);
+}
+
+.data-table tbody th {
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.data-table tbody tr:last-child th,
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table .num {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.trace-bar {
+  width: 90px;
+  height: 10px;
+  background: var(--bg-card-alt);
+  border: 1px solid var(--ink-border-soft);
+  margin-top: 0.25rem;
+}
+
+.trace-fill {
+  display: block;
+  height: 100%;
+  background: var(--ink-primary);
+}
+
+.trace-best {
+  background: var(--signal-ok);
+}
+
+.trace-warn {
+  background: var(--signal-warn);
+}
+
+.trace-slow {
+  background: var(--accent);
+}
+
+/* Multimodal 16:9 gallery */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.plate-fig {
+  margin: 0;
+  background: var(--bg-paper);
+  border: 1px solid var(--ink-border-soft);
+  display: flex;
+  flex-direction: column;
+}
+
+.plate-fig-video {
+  grid-column: span 2;
+  max-width: 680px;
+  width: 100%;
+  justify-self: center;
+}
+
+.plate-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0d1624;
+  overflow: hidden;
+  border-bottom: 1px solid var(--ink-border-soft);
+}
+
+.plate-media img,
+.plate-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.plate-media video {
+  object-fit: contain;
+  background: #050a10;
+}
+
+.plate-tag {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.18rem 0.45rem;
+  background: rgba(8, 20, 33, 0.88);
+  color: #f8fafc;
+  border: 1px solid rgba(125, 211, 252, 0.55);
+  pointer-events: none;
+}
+
+.plate-tag-warn {
+  border-color: #fbbf24;
+  color: #fde68a;
+}
+
+.plate-fig figcaption {
+  padding: 0.65rem 0.78rem;
+  font-size: 0.84rem;
+  color: var(--ink-strong);
+}
+
+/* Research trio (1in8b + TurkishMMLU + GSM8K) */
+.research-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.research-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.62rem;
+}
+
+.research-card .mod-link {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+/* ==========================================================================
+   DWG-04: Bill of Skills, Terminal Contacts & Engineering Title Block
+   ========================================================================== */
+.bom-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.bom-grid li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  padding: 0.62rem 0.7rem;
+  background: var(--bg-paper);
+  border: 1px solid var(--ink-border-soft);
+  border-left: 3px solid var(--ink-primary);
+}
+
+.bom-code {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  letter-spacing: 0.06em;
+}
+
+.bom-name {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink-strong);
+}
+
+.bottom-assembly {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.15rem;
+  align-items: end;
+}
+
+.pin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 0.8rem;
+}
+
+.pin-link {
+  display: grid;
+  grid-template-columns: 58px 104px minmax(0, 1fr);
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.56rem 0.72rem;
+  background: var(--bg-paper);
+  border: 1px solid var(--ink-border-soft);
+  text-decoration: none;
+  color: var(--ink-strong);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pin-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateX(2px);
+}
+
+.pin-id {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.pin-label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.94rem;
+}
+
+.pin-val {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* Authentic Engineering Title Block Stamp (antet / pafta damgası) */
+.title-block {
+  border: 2px solid var(--ink-border);
+  background: var(--bg-paper);
+  font-family: var(--font-mono);
+}
+
+.tb-row {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 0.8fr;
+  border-bottom: 1.5px solid var(--ink-border);
+}
+
+.tb-row:last-child {
+  border-bottom: none;
+}
+
+.tb-cell {
+  padding: 0.52rem 0.68rem;
+  border-right: 1px solid var(--ink-border-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.tb-cell:last-child {
+  border-right: none;
+}
+
+.tb-span-2 {
+  grid-column: span 2;
+}
+
+.tb-key {
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.tb-val {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-strong);
+  overflow-wrap: break-word;
+}
+
+.tb-title {
+  font-size: 0.88rem;
+  color: var(--ink-primary);
+}
+
+.tb-rev {
+  color: var(--accent);
+}
+
+.tb-proj-icon {
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-primary);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (mobil uyumluluk — 390px overflow-free)
+   ========================================================================== */
+@media (max-width: 980px) {
+  .hero-plate,
+  .spec-layout,
+  .bottom-assembly {
+    grid-template-columns: 1fr;
+  }
+
+  .modules-grid,
+  .research-trio {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bom-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    padding-bottom: 7.25rem;
+  }
+
+  .sheet-viewport {
+    margin-top: 0.75rem;
+    padding: 0 0.5rem;
+  }
+
+  .drafting-sheet {
+    padding: 1.05rem 0.9rem 1.25rem;
+  }
+
+  .drafting-sheet::before {
+    inset: 4px;
+  }
+
+  .topbar-inner {
+    padding: 0.55rem 0.65rem;
+    gap: 0.5rem;
+  }
+
+  .sheet-nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    border-top: 1px solid var(--ink-border-soft);
+    padding-top: 0.42rem;
+  }
+
+  .sheet-nav a {
+    font-size: 0.7rem;
+    padding: 0.22rem 0.34rem;
+  }
+
+  .modules-grid,
+  .research-trio,
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .plate-fig-video {
+    grid-column: span 1;
+    max-width: none;
+  }
+
+  .sub-block-head {
+    flex-wrap: wrap;
+  }
+
+  .dim-label {
+    font-size: 0.62rem;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .osc-readouts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .readout-cell:nth-child(2) {
+    border-right: none;
+  }
+
+  .readout-cell:nth-child(1),
+  .readout-cell:nth-child(2) {
+    border-bottom: 1px solid var(--ink-border-soft);
+  }
+
+  .slider-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .spec-row {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+
+  .pin-link {
+    grid-template-columns: 54px 1fr;
+  }
+
+  .pin-val {
+    grid-column: span 2;
+    text-align: left;
+  }
+
+  .tb-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .tb-header .tb-span-2,
+  .tb-foot .tb-span-2 {
+    grid-column: span 2;
+  }
+
+  .tb-header .tb-proj-icon {
+    grid-column: span 2;
+    border-top: 1px solid var(--ink-border-soft);
+  }
+
+  .tb-row:not(.tb-header):not(.tb-foot) .tb-cell:last-child {
+    grid-column: span 2;
+    border-top: 1px solid var(--ink-border-soft);
+  }
+
+  .tb-row:not(.tb-header):not(.tb-foot) .tb-cell:nth-child(2) {
+    border-right: none;
+  }
+}
+
+/* Reduced motion respect (hareket hassasiyeti desteği) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}

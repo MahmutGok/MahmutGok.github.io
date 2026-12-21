@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="wayne">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Hangar // Sector 01 — Mahmut Gök</title>
+  <meta
+    name="description"
+    content="Mahmut Gök — 1st-year Computer Engineering student portfolio styled as a dual-mode Wayne Bunker / Stark Penthouse tactical engineering HUD."
+  >
+  <!-- Optional crisp technical typography with clean system fallbacks (yedek yazı tipleri) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="style.css">
+  <!-- Shared multi-world floating switcher (paylaşılan dünya değiştirici) -->
+  <link rel="stylesheet" href="../../shared/world-switcher.css">
+  <script src="../../shared/world-switcher.js" defer></script>
+  <script src="bunker.js" defer></script>
+</head>
+<body>
+  <!-- Subtle background grid layer (arka plan ızgara katmanı) -->
+  <div class="hud-grid-bg" aria-hidden="true"></div>
+
+  <!-- Accessibility skip link (erişilebilirlik atlama bağlantısı) -->
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <!-- Sticky Top Tactical HUD Bar (yapışkan üst kontrol çubuğu) -->
+  <header class="hud-topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="topbar-brand">
+        <span class="status-led" aria-hidden="true"></span>
+        <a href="#lvl-ph" class="brand-title">HANGAR <span class="brand-sep">//</span> SECTOR 01</a>
+        <a href="../../index.html" class="hub-back-link" title="Return to Portfolio Hub">← HUB</a>
+      </div>
+
+      <div class="topbar-controls">
+        <!-- Dual-Mode Live Switcher persisted in localStorage (çift mod anahtarı) -->
+        <div class="mode-switch" role="group" aria-label="Interface visual mode">
+          <button
+            type="button"
+            class="mode-btn is-active"
+            data-mode-btn="wayne"
+            aria-pressed="true"
+          >
+            <span class="mode-short">WAYNE</span>
+            <span class="mode-long"> // BUNKER</span>
+          </button>
+          <button
+            type="button"
+            class="mode-btn"
+            data-mode-btn="stark"
+            aria-pressed="false"
+          >
+            <span class="mode-short">STARK</span>
+            <span class="mode-long"> // PENTHOUSE</span>
+          </button>
+        </div>
+
+        <!-- Quick-Jump Command Palette Trigger (hızlı geçiş komut paleti butonu) -->
+        <button
+          type="button"
+          class="cmd-trigger"
+          id="cmd-open-btn"
+          aria-haspopup="dialog"
+          aria-controls="command-palette"
+          title="Open Quick-Jump Command Palette (/)"
+        >
+          <span class="cmd-label">CMD</span>
+          <kbd>/</kbd>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Vertical Freight Elevator Sub-Level Rail (dikey asansör kat göstergesi) -->
+  <!-- Collapses into a compact horizontal top strip below 900px viewport width -->
+  <nav class="elevator-rail" aria-label="Sub-level section navigation">
+    <div class="rail-header">
+      <span class="rail-meta">SHAFT 01</span>
+      <span class="rail-current" id="rail-floor-readout">LVL PH</span>
+    </div>
+    <div class="rail-track-wrap">
+      <div class="rail-track" aria-hidden="true">
+        <div class="rail-progress" id="rail-progress"></div>
+        <div class="rail-carriage" id="rail-carriage"></div>
+      </div>
+      <ul class="rail-stops" id="rail-stops">
+        <li>
+          <a href="#lvl-ph" class="rail-stop is-active" data-floor-target="lvl-ph" data-floor-code="LVL PH">
+            <span class="stop-dot" aria-hidden="true"></span>
+            <span class="stop-code">PH</span>
+            <span class="stop-name">Identity</span>
+          </a>
+        </li>
+        <li>
+          <a href="#lvl-b1" class="rail-stop" data-floor-target="lvl-b1" data-floor-code="LVL B1">
+            <span class="stop-dot" aria-hidden="true"></span>
+            <span class="stop-code">B1</span>
+            <span class="stop-name">Dossier</span>
+          </a>
+        </li>
+        <li>
+          <a href="#lvl-b2" class="rail-stop" data-floor-target="lvl-b2" data-floor-code="LVL B2">
+            <span class="stop-dot" aria-hidden="true"></span>
+            <span class="stop-code">B2</span>
+            <span class="stop-name">Projects</span>
+          </a>
+        </li>
+        <li>
+          <a href="#lvl-b3" class="rail-stop" data-floor-target="lvl-b3" data-floor-code="LVL B3">
+            <span class="stop-dot" aria-hidden="true"></span>
+            <span class="stop-code">B3</span>
+            <span class="stop-name">Archive</span>
+          </a>
+        </li>
+        <li>
+          <a href="#lvl-b4" class="rail-stop" data-floor-target="lvl-b4" data-floor-code="LVL B4">
+            <span class="stop-dot" aria-hidden="true"></span>
+            <span class="stop-code">B4</span>
+            <span class="stop-name">Comms</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main-content" class="hangar-main">
+    <!-- ================================================================
+         LVL PH — HERO / IDENTITY
+         ================================================================ -->
+    <section id="lvl-ph" class="floor-section hero-section" data-floor="LVL PH" aria-labelledby="hero-heading">
+      <div class="floor-tag">
+        <span class="floor-code">LVL PH</span>
+        <span class="floor-rule" aria-hidden="true"></span>
+        <span class="floor-title">SURFACE DECK // IDENTITY</span>
+      </div>
+
+      <div class="armor-frame armor-hero">
+        <div class="armor-panel">
+          <div class="hero-layout">
+            <div class="hero-copy">
+              <p class="eyebrow">PERSONNEL DOSSIER · WORLD 02</p>
+              <h1 id="hero-heading">Mahmut Gök</h1>
+              <p class="hero-subtitle">
+                1st-year Computer Engineering student studying Java, Python, algorithms,
+                cybersecurity fundamentals, and building clean zero-dependency web applications.
+              </p>
+
+              <div class="hero-actions">
+                <a href="#lvl-b2" class="hud-btn hud-btn-primary">
+                  <span>Inspect Projects</span>
+                  <span class="btn-meta">[B2]</span>
+                </a>
+                <a href="../../projects/algolab/index.html" class="hud-btn">
+                  <span>Launch AlgoLab</span>
+                  <span class="btn-meta">↗</span>
+                </a>
+                <button type="button" class="hud-btn hud-btn-ghost" data-open-palette>
+                  <span>Command Palette</span>
+                  <kbd>/</kbd>
+                </button>
+              </div>
+            </div>
+
+            <!-- Compact tactical readout (teknik durum özeti) -->
+            <aside class="telemetry-panel" aria-label="Profile telemetry summary">
+              <div class="telemetry-row">
+                <span class="tel-key">ACTIVE MODE</span>
+                <span class="tel-val accent" id="tel-mode-label">WAYNE // BUNKER</span>
+              </div>
+              <div class="telemetry-row">
+                <span class="tel-key">ELEVATOR FLOOR</span>
+                <span class="tel-val" id="tel-floor-label">LVL PH</span>
+              </div>
+              <div class="telemetry-row">
+                <span class="tel-key">DISCIPLINE</span>
+                <span class="tel-val">Comp. Engineering (Yr 1)</span>
+              </div>
+              <div class="telemetry-row">
+                <span class="tel-key">CORE TRACK</span>
+                <span class="tel-val">Java · Python · Vanilla Web</span>
+              </div>
+              <div class="telemetry-row">
+                <span class="tel-key">ARCHIVE STATUS</span>
+                <span class="tel-val" id="tel-archive-status">2 / 4 DECRYPTED</span>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         LVL B1 — ABOUT / DOSSIER
+         ================================================================ -->
+    <section id="lvl-b1" class="floor-section" data-floor="LVL B1" aria-labelledby="b1-heading">
+      <div class="floor-tag">
+        <span class="floor-code">LVL B1</span>
+        <span class="floor-rule" aria-hidden="true"></span>
+        <span class="floor-title">SUB-LEVEL 01 // ABOUT &amp; DOSSIER</span>
+      </div>
+
+      <h2 id="b1-heading" class="section-heading">Engineering Dossier</h2>
+
+      <div class="dossier-grid">
+        <div class="armor-frame">
+          <div class="armor-panel">
+            <p class="panel-kicker">FILE 01 // BACKGROUND</p>
+            <p class="dossier-text">
+              I started studying Computer Engineering to understand how software systems work under the hood,
+              not just how to memorize syntax. Right now I focus on programming fundamentals in Java and Python,
+              data structures and algorithms, Linux and cybersecurity basics, Git workflows, and building clean
+              zero-dependency web applications from scratch.
+            </p>
+            <p class="dossier-text muted">
+              In earlier Nexa Fellowship lab work (preserved as archived research in LVL B3), I shipped my first
+              standalone web app (StudySprint), audited open-source desktop software (Nashi App), and ran
+              reproducible Turkish text and multimodal AI model evaluations.
+            </p>
+          </div>
+        </div>
+
+        <div class="dossier-specs">
+          <div class="armor-frame armor-compact">
+            <div class="armor-panel">
+              <span class="spec-label">BUILD APPROACH</span>
+              <strong class="spec-value">Zero-Dependency First</strong>
+              <p class="spec-note">Vanilla HTML5, CSS3, and ES6+ JavaScript before reaching for frameworks.</p>
+            </div>
+          </div>
+          <div class="armor-frame armor-compact">
+            <div class="armor-panel">
+              <span class="spec-label">PRIMARY STUDY</span>
+              <strong class="spec-value">Systems &amp; Algorithms</strong>
+              <p class="spec-note">Java, Python, pathfinding, sorting, Linux CLI, and security fundamentals.</p>
+            </div>
+          </div>
+          <div class="armor-frame armor-compact">
+            <div class="armor-panel">
+              <span class="spec-label">EVALUATION HABIT</span>
+              <strong class="spec-value">Measure, Don't Guess</strong>
+              <p class="spec-note">Fixed prompts, strict grading rules, and documented latency observations.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         LVL B2 — ACTIVE PROJECTS
+         ================================================================ -->
+    <section id="lvl-b2" class="floor-section" data-floor="LVL B2" aria-labelledby="b2-heading">
+      <div class="floor-tag">
+        <span class="floor-code">LVL B2</span>
+        <span class="floor-rule" aria-hidden="true"></span>
+        <span class="floor-title">SUB-LEVEL 02 // ACTIVE PROJECTS</span>
+      </div>
+
+      <h2 id="b2-heading" class="section-heading">Active Engineering Bays</h2>
+      <p class="section-lead">
+        Three core builds and audits — zero frameworks where plain browser APIs do the job cleanly.
+      </p>
+
+      <div class="projects-grid">
+        <!-- Project 1: AlgoLab -->
+        <article class="armor-frame project-frame">
+          <div class="armor-panel project-panel">
+            <div class="project-meta">
+              <span class="bay-id">BAY 01 // WEB APP</span>
+              <span class="bay-status">LIVE LOCAL</span>
+            </div>
+            <h3>AlgoLab — Interactive Pathfinding &amp; Sorting Studio</h3>
+            <p class="project-desc">
+              A client-side, zero-dependency algorithm visualizer featuring a 2D grid pathfinding lab
+              (A*, Dijkstra, BFS, DFS with walls and weighted terrain) and an array sorting studio
+              (Quick, Merge, Insertion, Selection, Bubble Sort) with step-by-step playback and bilingual EN/TR notes.
+            </p>
+            <div class="chip-row">
+              <span class="chip">HTML5</span>
+              <span class="chip">CSS3</span>
+              <span class="chip">Vanilla JS</span>
+              <span class="chip">Algorithms</span>
+              <span class="chip">Canvas / Grid</span>
+            </div>
+            <div class="project-links">
+              <a href="../../projects/algolab/index.html" class="hud-link hud-link-primary">
+                Launch AlgoLab →
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: StudySprint -->
+        <article class="armor-frame project-frame">
+          <div class="armor-panel project-panel">
+            <div class="project-meta">
+              <span class="bay-id">BAY 02 // WEB APP</span>
+              <span class="bay-status">DEPLOYED</span>
+            </div>
+            <h3>StudySprint — Pomodoro &amp; Session Task Timer</h3>
+            <p class="project-desc">
+              A focused study timer with preset and custom durations (1–180 min), strict input validation,
+              browser-persisted session tasks via localStorage, Light/Dark theme toggle, Space/R keyboard
+              shortcuts, and Web Audio API completion chimes.
+            </p>
+            <div class="chip-row">
+              <span class="chip">HTML5</span>
+              <span class="chip">CSS3</span>
+              <span class="chip">Vanilla JS</span>
+              <span class="chip">localStorage</span>
+              <span class="chip">Light/Dark</span>
+              <span class="chip">Space/R Shortcuts</span>
+              <span class="chip">Web Audio API</span>
+            </div>
+            <div class="project-links">
+              <a href="https://study-sprint-tan.vercel.app" target="_blank" rel="noopener noreferrer" class="hud-link hud-link-primary">
+                Live Demo ↗
+              </a>
+              <a href="https://github.com/MahmutGok/study-sprint" target="_blank" rel="noopener noreferrer" class="hud-link">
+                GitHub ↗
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: Nashi App -->
+        <article class="armor-frame project-frame">
+          <div class="armor-panel project-panel">
+            <div class="project-meta">
+              <span class="bay-id">BAY 03 // AUDIT &amp; FORK</span>
+              <span class="bay-status">ARCHIVED REVIEW</span>
+            </div>
+            <h3>Nashi App — Open-Source Desktop Toolkit Audit &amp; Fork</h3>
+            <p class="project-desc">
+              Tested, forked, and reviewed Orkun Işıtmak's open-source offline file toolkit
+              (Windows x64 .NET 10 / WPF), documenting its AI-assisted PR workflow, regression test
+              practices, and release packaging choices.
+            </p>
+            <div class="chip-row">
+              <span class="chip">Open Source</span>
+              <span class="chip">Windows x64</span>
+              <span class="chip">Code Review</span>
+              <span class="chip">Git Fork</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/MahmutGok/nashi-app" target="_blank" rel="noopener noreferrer" class="hud-link hud-link-primary">
+                My Fork ↗
+              </a>
+              <a href="https://github.com/orkunisitmak/nashi-app" target="_blank" rel="noopener noreferrer" class="hud-link">
+                Upstream ↗
+              </a>
+              <a href="https://github.com/MahmutGok/nexa-fellowship-tasks/blob/main/week3/task1-nashi-analysis.md" target="_blank" rel="noopener noreferrer" class="hud-link">
+                Analysis Notes ↗
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         LVL B3 — LABS & RESEARCH ARCHIVE (ENCRYPTED DRAWERS)
+         ================================================================ -->
+    <section id="lvl-b3" class="floor-section" data-floor="LVL B3" aria-labelledby="b3-heading">
+      <div class="floor-tag">
+        <span class="floor-code">LVL B3</span>
+        <span class="floor-rule" aria-hidden="true"></span>
+        <span class="floor-title">SUB-LEVEL 03 // ENCRYPTED RESEARCH ARCHIVE</span>
+      </div>
+
+      <div class="archive-header">
+        <div>
+          <h2 id="b3-heading" class="section-heading">Labs &amp; Research Archive</h2>
+          <p class="section-lead">
+            Preserved NEXA Week 3 labs stored as archived research files. Open individual drawers below or decrypt all at once.
+          </p>
+        </div>
+        <div class="archive-toolbar">
+          <span class="archive-counter" id="archive-counter">2 / 4 DECRYPTED</span>
+          <button type="button" class="hud-btn hud-btn-compact" id="decrypt-all-btn">
+            Decrypt All
+          </button>
+        </div>
+      </div>
+
+      <div class="archive-stack">
+        <!-- ARC-01: MIHENK 5-Model Turkish Benchmark (Open by default for immediate inspection) -->
+        <div class="armor-frame archive-drawer is-open" id="drawer-mihenk" data-drawer>
+          <div class="armor-panel drawer-panel">
+            <button
+              type="button"
+              class="drawer-trigger"
+              aria-expanded="true"
+              aria-controls="drawer-body-mihenk"
+            >
+              <span class="drawer-id">ARC-01</span>
+              <span class="drawer-title">MIHENK 10-Item Turkish LLM Benchmark (5 Models)</span>
+              <span class="drawer-state">DECRYPTED</span>
+              <span class="drawer-chevron" aria-hidden="true"></span>
+            </button>
+
+            <div class="drawer-body" id="drawer-body-mihenk">
+              <p class="drawer-note">
+                Archived Week 3 Task 3 evaluation across 5 models on identical L1–L2 Turkish questions with strict formatting constraints.
+                Source:
+                <a href="https://github.com/gorkemergune/mihenk-benchmark" target="_blank" rel="noopener noreferrer" class="inline-link">
+                  MIHENK Benchmark ↗
+                </a>
+                ·
+                <a href="https://github.com/MahmutGok/nexa-fellowship-tasks/blob/main/week3/task3-benchmark-results.md" target="_blank" rel="noopener noreferrer" class="inline-link">
+                  Full Results Log ↗
+                </a>
+              </p>
+
+              <!-- overflow-x: auto prevents page-level horizontal scroll on 390px mobile -->
+              <div class="table-wrap" role="region" aria-label="MIHENK 5-model benchmark table" tabindex="0">
+                <table class="bench-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Model</th>
+                      <th scope="col">Accuracy</th>
+                      <th scope="col">Latency</th>
+                      <th scope="col">Format</th>
+                      <th scope="col">Notes</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>GPT-OSS 20B (OVH / Pollinations)</td>
+                      <td>8/10 strict (10/10 semantic)</td>
+                      <td>4.86s</td>
+                      <td>Full</td>
+                      <td>Answered Q2 ("hypothesis") &amp; Q4 ("mitochondria") in English.</td>
+                    </tr>
+                    <tr>
+                      <td>Gemini Flash-Lite</td>
+                      <td class="cell-accent">10/10</td>
+                      <td class="cell-accent">~3s</td>
+                      <td>Full</td>
+                      <td>Fastest fully accurate Turkish response.</td>
+                    </tr>
+                    <tr>
+                      <td>Gemini Flash</td>
+                      <td>10/10</td>
+                      <td>~8s</td>
+                      <td>Full</td>
+                      <td>10/10 exact Turkish answers.</td>
+                    </tr>
+                    <tr>
+                      <td>Gemini Pro</td>
+                      <td>10/10</td>
+                      <td>~44s</td>
+                      <td>Full</td>
+                      <td>Higher latency on L1–L2 items.</td>
+                    </tr>
+                    <tr>
+                      <td>Gemini 4 Neon (Reasoning)</td>
+                      <td>10/10</td>
+                      <td>~72s</td>
+                      <td>Full</td>
+                      <td>24x latency vs Flash-Lite without extra gain on L1–L2.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ARC-02: Multimodal 16:9 Gallery (Open by default for immediate inspection) -->
+        <div class="armor-frame archive-drawer is-open" id="drawer-multimodal" data-drawer>
+          <div class="armor-panel drawer-panel">
+            <button
+              type="button"
+              class="drawer-trigger"
+              aria-expanded="true"
+              aria-controls="drawer-body-multimodal"
+            >
+              <span class="drawer-id">ARC-02</span>
+              <span class="drawer-title">Multimodal 16:9 Image &amp; Video Evaluation Gallery</span>
+              <span class="drawer-state">DECRYPTED</span>
+              <span class="drawer-chevron" aria-hidden="true"></span>
+            </button>
+
+            <div class="drawer-body" id="drawer-body-multimodal">
+              <p class="prompt-callout">
+                <span class="callout-label">FIXED PROMPT</span>
+                "A first-year computer engineering student studying late at night at a minimalist wooden desk, laptop showing code, glowing digital Pomodoro timer reading '25:00', warm amber desk lamp, rain on dark window, cinematic realism, 16:9."
+              </p>
+
+              <div class="media-grid">
+                <figure class="media-card">
+                  <div class="media-viewport">
+                    <img
+                      src="../../assets/week3/img-google-nano-banana.jpg"
+                      alt="Google Imagen / Nano Banana 16:9 output showing crisp 25:00 timer, code on laptop, and rainy window"
+                      loading="lazy"
+                    >
+                  </div>
+                  <figcaption>
+                    <div class="cap-top">
+                      <strong>Google Imagen / Nano Banana</strong>
+                      <span class="score-badge is-best">5/5 BEST</span>
+                    </div>
+                    <p>Crisp "25:00" timer, code, rainy window.</p>
+                  </figcaption>
+                </figure>
+
+                <figure class="media-card">
+                  <div class="media-viewport">
+                    <img
+                      src="../../assets/week3/img-flux-schnell.webp"
+                      alt="FLUX.1-schnell 16:9 output with strong late-night study atmosphere but omitted timer"
+                      loading="lazy"
+                    >
+                  </div>
+                  <figcaption>
+                    <div class="cap-top">
+                      <strong>FLUX.1-schnell</strong>
+                      <span class="score-badge">4/5</span>
+                    </div>
+                    <p>Strong atmosphere, omitted timer.</p>
+                  </figcaption>
+                </figure>
+
+                <figure class="media-card">
+                  <div class="media-viewport">
+                    <img
+                      src="../../assets/week3/img-sd35-turbo.webp"
+                      alt="SD 3.5 Large Turbo 16:9 output with garbled 6:0 timer"
+                      loading="lazy"
+                    >
+                  </div>
+                  <figcaption>
+                    <div class="cap-top">
+                      <strong>SD 3.5 Large Turbo</strong>
+                      <span class="score-badge">3/5</span>
+                    </div>
+                    <p>Timer garbled to "6:0".</p>
+                  </figcaption>
+                </figure>
+
+                <figure class="media-card">
+                  <div class="media-viewport">
+                    <img
+                      src="../../assets/week3/img-nvidia-sana.jpg"
+                      alt="NVIDIA SANA 16:9 output that is blurry and missing laptop and timer"
+                      loading="lazy"
+                    >
+                  </div>
+                  <figcaption>
+                    <div class="cap-top">
+                      <strong>NVIDIA SANA</strong>
+                      <span class="score-badge is-low">1.5/5 WEAKEST</span>
+                    </div>
+                    <p>Blurry, missing laptop/timer.</p>
+                  </figcaption>
+                </figure>
+
+                <figure class="media-card media-card-video">
+                  <div class="media-viewport">
+                    <video controls muted playsinline preload="metadata">
+                      <source src="../../assets/week3/vid-ltx-video.mp4" type="video/mp4">
+                      Your browser does not support HTML5 video.
+                    </video>
+                  </div>
+                  <figcaption>
+                    <div class="cap-top">
+                      <strong>Lightricks LTX-Video Distilled</strong>
+                      <span class="score-badge is-low">2/5 VIDEO</span>
+                    </div>
+                    <p>Omitted student, garbled "2:0".</p>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ARC-03: 1 in 8 Billion Analysis (Encrypted by default) -->
+        <div class="armor-frame archive-drawer" id="drawer-1in8b" data-drawer>
+          <div class="armor-panel drawer-panel">
+            <button
+              type="button"
+              class="drawer-trigger"
+              aria-expanded="false"
+              aria-controls="drawer-body-1in8b"
+            >
+              <span class="drawer-id">ARC-03</span>
+              <span class="drawer-title">1 in 8 Billion (1in8b.life) — Systems &amp; Mechanics Analysis</span>
+              <span class="drawer-state">ENCRYPTED</span>
+              <span class="drawer-chevron" aria-hidden="true"></span>
+            </button>
+
+            <div class="drawer-body" id="drawer-body-1in8b" hidden>
+              <p class="drawer-note">
+                Archived Week 3 Task 5 teardown examining <code>1in8b.life</code> (v0.10.60 beta), a zero-signup
+                browser life simulation powered by real demographic datasets from 177 countries and territories
+                (UN WPP 2024, WHO, World Bank Gini, UNESCO, UNICEF). Translates probabilities into year-by-year
+                decision cards with keyboard-first controls (<code>Space</code>, <code>1–6</code>) and transparent
+                AI-assisted development notes.
+              </p>
+              <div class="project-links">
+                <a href="https://github.com/MahmutGok/nexa-fellowship-tasks/blob/main/week3/task5-1in8b-analysis.md" target="_blank" rel="noopener noreferrer" class="hud-link hud-link-primary">
+                  Read Full Analysis Notes ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ARC-04: Hugging Face Dataset Reviews (Encrypted by default) -->
+        <div class="armor-frame archive-drawer" id="drawer-datasets" data-drawer>
+          <div class="armor-panel drawer-panel">
+            <button
+              type="button"
+              class="drawer-trigger"
+              aria-expanded="false"
+              aria-controls="drawer-body-datasets"
+            >
+              <span class="drawer-id">ARC-04</span>
+              <span class="drawer-title">Hugging Face Dataset Reviews — TurkishMMLU &amp; GSM8K</span>
+              <span class="drawer-state">ENCRYPTED</span>
+              <span class="drawer-chevron" aria-hidden="true"></span>
+            </button>
+
+            <div class="drawer-body" id="drawer-body-datasets" hidden>
+              <div class="dataset-grid">
+                <article class="sub-card">
+                  <span class="bay-id">DATASET 01 // TURKISH QA</span>
+                  <h3>TurkishMMLU</h3>
+                  <p>
+                    Turkish high-school curriculum QA across 9 subjects (10k+ full / 1,845 Hugging Face test rows).
+                    Graded by exact-match accuracy; GPT-4o scored 83.1% (5-shot), with Social Sciences near saturation (95.3%).
+                  </p>
+                  <a href="https://huggingface.co/datasets/AYueksel/TurkishMMLU" target="_blank" rel="noopener noreferrer" class="hud-link">
+                    View TurkishMMLU on HF ↗
+                  </a>
+                </article>
+
+                <article class="sub-card">
+                  <span class="bay-id">DATASET 02 // MATH REASONING</span>
+                  <h3>GSM8K</h3>
+                  <p>
+                    8,792 English grade-school math problems (7,473 train / 1,319 test). Regex exact match after
+                    <code>####</code>. Saturated at 95–99% with known contamination concerns (scores drop on GSM1k).
+                  </p>
+                  <a href="https://huggingface.co/datasets/openai/gsm8k" target="_blank" rel="noopener noreferrer" class="hud-link">
+                    View GSM8K on HF ↗
+                  </a>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         LVL B4 — SKILLS MATRIX & COMMS UPLINK
+         ================================================================ -->
+    <section id="lvl-b4" class="floor-section" data-floor="LVL B4" aria-labelledby="b4-heading">
+      <div class="floor-tag">
+        <span class="floor-code">LVL B4</span>
+        <span class="floor-rule" aria-hidden="true"></span>
+        <span class="floor-title">SUB-LEVEL 04 // SKILLS &amp; COMMS UPLINK</span>
+      </div>
+
+      <h2 id="b4-heading" class="section-heading">Skills Matrix &amp; Comms Uplink</h2>
+
+      <div class="b4-grid">
+        <!-- Skills Matrix (honest labels, zero fake percentages) -->
+        <div class="armor-frame">
+          <div class="armor-panel">
+            <p class="panel-kicker">CAPABILITY INDEX // NO FAKE PERCENTAGES</p>
+            <h3 class="sub-title">Core Languages, Tools &amp; Focus Areas</h3>
+            <ul class="skills-matrix">
+              <li class="skill-node"><span class="skill-idx">01</span><span>Java</span></li>
+              <li class="skill-node"><span class="skill-idx">02</span><span>Python</span></li>
+              <li class="skill-node"><span class="skill-idx">03</span><span>JavaScript (ES6+)</span></li>
+              <li class="skill-node"><span class="skill-idx">04</span><span>HTML5 &amp; CSS3</span></li>
+              <li class="skill-node"><span class="skill-idx">05</span><span>Algorithms &amp; Data Structures</span></li>
+              <li class="skill-node"><span class="skill-idx">06</span><span>Git &amp; GitHub</span></li>
+              <li class="skill-node"><span class="skill-idx">07</span><span>Linux Basics</span></li>
+              <li class="skill-node"><span class="skill-idx">08</span><span>Cybersecurity Fundamentals</span></li>
+              <li class="skill-node"><span class="skill-idx">09</span><span>LLM Benchmarking &amp; Evals</span></li>
+              <li class="skill-node"><span class="skill-idx">10</span><span>Machine Learning Basics</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Comms Uplink (ALL 4 canonical contact links) -->
+        <div class="armor-frame">
+          <div class="armor-panel">
+            <p class="panel-kicker">EXTERNAL RELAY // DIRECT LINKS</p>
+            <h3 class="sub-title">Comms Uplink</h3>
+            <p class="comms-intro">
+              Reach out for collaboration, code feedback, open-source reviews, or engineering discussions.
+            </p>
+            <div class="comms-list">
+              <a href="https://github.com/MahmutGok" target="_blank" rel="noopener noreferrer" class="comms-link">
+                <span class="comms-tag">GH</span>
+                <span class="comms-body">
+                  <strong>GitHub</strong>
+                  <span>github.com/MahmutGok</span>
+                </span>
+                <span class="comms-arrow" aria-hidden="true">↗</span>
+              </a>
+
+              <a href="https://www.linkedin.com/in/mahmut-gok" target="_blank" rel="noopener noreferrer" class="comms-link">
+                <span class="comms-tag">IN</span>
+                <span class="comms-body">
+                  <strong>LinkedIn</strong>
+                  <span>linkedin.com/in/mahmut-gok</span>
+                </span>
+                <span class="comms-arrow" aria-hidden="true">↗</span>
+              </a>
+
+              <a href="https://huggingface.co/GokMahm0t" target="_blank" rel="noopener noreferrer" class="comms-link">
+                <span class="comms-tag">HF</span>
+                <span class="comms-body">
+                  <strong>Hugging Face</strong>
+                  <span>huggingface.co/GokMahm0t</span>
+                </span>
+                <span class="comms-arrow" aria-hidden="true">↗</span>
+              </a>
+
+              <a href="mailto:gokmahmut11@gmail.com" class="comms-link">
+                <span class="comms-tag">EM</span>
+                <span class="comms-body">
+                  <strong>Email</strong>
+                  <span>gokmahmut11@gmail.com</span>
+                </span>
+                <span class="comms-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Extra bottom clearance so floating world-switcher never overlaps contact links -->
+  <footer class="hangar-footer">
+    <p>© 2026 Mahmut Gök · World 02: The Hangar // Sector 01</p>
+    <p class="footer-hint">Press <kbd>/</kbd> anywhere for Quick-Jump Command Palette</p>
+  </footer>
+
+  <!-- ====================================================================
+       QUICK-JUMP COMMAND PALETTE MODAL (komut paleti penceresi)
+       Triggered by "/" key or HUD CMD button; closed with Esc or backdrop click
+       ==================================================================== -->
+  <div class="palette-backdrop" id="command-palette" hidden>
+    <div
+      class="palette-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="palette-title"
+    >
+      <div class="palette-head">
+        <span class="palette-prompt" aria-hidden="true">&gt;</span>
+        <label for="palette-input" id="palette-title" class="sr-only">Quick-Jump Command Palette</label>
+        <input
+          type="text"
+          id="palette-input"
+          class="palette-input"
+          placeholder="Jump to floor, switch mode, open archive, or launch link..."
+          autocomplete="off"
+          spellcheck="false"
+        >
+        <button type="button" class="palette-close" id="palette-close-btn" aria-label="Close command palette">
+          ESC
+        </button>
+      </div>
+
+      <ul class="palette-results" id="palette-results" role="listbox" aria-label="Quick-jump commands"></ul>
+
+      <div class="palette-foot">
+        <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+        <span><kbd>Enter</kbd> Execute</span>
+        <span><kbd>Esc</kbd> Close</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

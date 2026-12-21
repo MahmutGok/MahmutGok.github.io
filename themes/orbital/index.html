@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mahmut Gök — Voyager Flight Deck</title>
+  <meta name="description" content="Voyager Flight Deck: deep-space telemetry portfolio for Mahmut Gök, 1st-year Computer Engineering student.">
+  <link rel="stylesheet" href="style.css">
+  <!-- Shared world switcher stylesheet / Paylaşılan dünya değiştirici stili -->
+  <link rel="stylesheet" href="../../shared/world-switcher.css">
+</head>
+<body>
+  <!-- Skip link for keyboard navigation / Klavye erişilebilirliği için içeriğe atla bağlantısı -->
+  <a class="skip-link" href="#phase-01">Skip to mission content</a>
+
+  <!-- Multi-layer parallax starfield canvas / Çok katmanlı paralaks yıldız alanı tuvali -->
+  <canvas id="starfield-canvas" class="starfield-canvas" aria-hidden="true"></canvas>
+
+  <!-- Sticky Flight Telemetry Bar / Sabit Uçuş Telemetri Çubuğu -->
+  <header class="telemetry-bar" aria-label="Flight telemetry bar">
+    <div class="telemetry-inner">
+      <!-- Mission brand & current phase readout -->
+      <div class="telemetry-brand">
+        <a href="#phase-01" class="callsign" aria-label="Mahmut Gök — Return to Phase 01">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>MG-01</span>
+        </a>
+        <span class="telemetry-sep" aria-hidden="true">/</span>
+        <span id="telemetry-phase" class="telemetry-phase">PHASE 01 LEO</span>
+      </div>
+
+      <!-- Live scroll-driven orbital metrics / Kaydırmaya bağlı yörünge ölçümleri -->
+      <div class="telemetry-readouts" aria-live="off">
+        <div class="readout-item">
+          <span class="readout-label">ALT</span>
+          <span id="telemetry-alt" class="readout-value">408 km LEO</span>
+        </div>
+        <div class="readout-item readout-vel">
+          <span class="readout-label">VEL</span>
+          <span id="telemetry-vel" class="readout-value">7.66 km/s</span>
+        </div>
+        <div class="readout-item">
+          <span class="readout-label">MET</span>
+          <span id="telemetry-met" class="readout-value">T+00:00:00</span>
+        </div>
+      </div>
+
+      <!-- Inline SVG orbital trajectory arc synced to scroll / Kaydırma ile senkronize SVG yörünge yayı -->
+      <div class="trajectory-wrap" aria-hidden="true">
+        <svg class="trajectory-svg" viewBox="0 0 140 28" width="140" height="28" fill="none">
+          <path class="trajectory-track" d="M 8 22 Q 70 -4 132 14" stroke-dasharray="3 3" />
+          <path id="trajectory-progress" class="trajectory-progress" d="M 8 22 Q 70 -4 132 14" />
+          <circle cx="8" cy="22" r="2.2" class="trajectory-node" />
+          <circle cx="48" cy="9" r="1.5" class="trajectory-node-sub" />
+          <circle cx="92" cy="7" r="1.5" class="trajectory-node-sub" />
+          <circle cx="132" cy="14" r="2.2" class="trajectory-node" />
+          <circle id="trajectory-probe" class="trajectory-probe" cx="8" cy="22" r="3.4" />
+        </svg>
+      </div>
+
+      <!-- Compact phase jump links + Zero-G / Warp toggle -->
+      <div class="telemetry-controls">
+        <nav class="phase-nav" aria-label="Mission phases">
+          <a href="#phase-01" data-phase-link="phase-01" class="is-active" title="Phase 01: Identity">01</a>
+          <a href="#phase-02" data-phase-link="phase-02" title="Phase 02: Payloads">02</a>
+          <a href="#phase-03" data-phase-link="phase-03" title="Phase 03: Research Archive">03</a>
+          <a href="#phase-04" data-phase-link="phase-04" title="Phase 04: Systems & Comms">04</a>
+        </nav>
+        <button id="warp-toggle" class="warp-toggle" type="button" aria-pressed="false" title="Toggle Zero-G drift and gentle Warp streaks">
+          <span class="warp-indicator" aria-hidden="true"></span>
+          <span id="warp-label">ZERO-G</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flight-deck">
+    <!-- ============================================================
+         PHASE 01 — LAUNCH / TELEMETRY & IDENTITY
+         Aşama 01 — Fırlatma / Telemetri ve Kimlik
+         ============================================================ -->
+    <section id="phase-01" class="mission-section phase-hero" data-phase-code="PHASE 01 LEO" data-phase-index="0">
+      <div class="section-meta">
+        <span class="phase-tag">PHASE 01 // LEO INSERTION</span>
+        <span class="meta-coord">ALT 408 KM · INC 51.6° · ANTI-GRAVITY WORKSPACE</span>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-primary">
+          <p class="eyebrow">VOYAGER FLIGHT DECK · SYS-REF MG-01</p>
+          <h1>Mahmut Gök</h1>
+          <p class="hero-subtitle">
+            1st-year Computer Engineering student studying Java, Python, algorithms, and cybersecurity fundamentals,
+            while building clean, zero-dependency web applications from scratch.
+          </p>
+          <div class="hero-actions">
+            <a href="#phase-02" class="btn btn-primary">Inspect Payloads →</a>
+            <a href="#phase-04" class="btn btn-ghost">Ground Comms</a>
+            <a href="../../index.html" class="btn btn-link">← All Worlds</a>
+          </div>
+        </div>
+
+        <!-- Flight manifest panel / Uçuş manifestosu paneli -->
+        <aside class="instrument-panel manifest-panel" aria-label="Flight manifest">
+          <div class="panel-header">
+            <span>FLIGHT MANIFEST</span>
+            <span class="nominal-badge">NOMINAL</span>
+          </div>
+          <dl class="manifest-list">
+            <div>
+              <dt>PILOT / STUDENT</dt>
+              <dd>Mahmut Gök</dd>
+            </div>
+            <div>
+              <dt>DISCIPLINE</dt>
+              <dd>Computer Engineering · Year 1</dd>
+            </div>
+            <div>
+              <dt>CORE TRACKS</dt>
+              <dd>Java · Python · Algorithms · Security</dd>
+            </div>
+            <div>
+              <dt>BUILD DOCTRINE</dt>
+              <dd>Zero-dependency, readable, verifiable</dd>
+            </div>
+            <div>
+              <dt>STATION NODE</dt>
+              <dd>Anti-Gravity Local Workspace</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+
+      <!-- About / Mission Brief -->
+      <article class="instrument-panel brief-panel">
+        <div class="panel-header">
+          <span>MISSION BRIEF // ABOUT</span>
+          <span class="panel-id">DOC-01A</span>
+        </div>
+        <div class="brief-body">
+          <p>
+            I started studying Computer Engineering because I want to understand how software systems actually work
+            under the hood — memory, data structures, control flow, and trade-offs — not just memorize syntax.
+            Right now, I focus on Java and Python fundamentals, algorithmic thinking, cybersecurity basics,
+            Git workflows, and shipping small, self-contained web tools without unnecessary frameworks.
+          </p>
+          <p>
+            This site also preserves my archived NEXA Week 3 research logs: an open-source desktop toolkit audit
+            (Nashi App), a 5-model Turkish LLM benchmark on MIHENK, a multimodal 16:9 image/video evaluation,
+            a demographic simulation review (1in8b.life), and Hugging Face dataset notes on TurkishMMLU and GSM8K.
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============================================================
+         PHASE 02 — ORBITAL PAYLOADS (PROJECTS)
+         Aşama 02 — Yörünge Yükleri (Projeler)
+         ============================================================ -->
+    <section id="phase-02" class="mission-section" data-phase-code="PHASE 02 ORBIT" data-phase-index="1">
+      <div class="section-meta">
+        <span class="phase-tag">PHASE 02 // ORBITAL PAYLOADS</span>
+        <span class="meta-coord">ALT 35,786 KM · 3 ACTIVE MODULES</span>
+      </div>
+
+      <h2 class="section-title">Projects</h2>
+      <p class="section-intro">
+        Three focused software artifacts: an interactive algorithm visualizer, a shipped zero-dependency study timer,
+        and an open-source desktop toolkit review and fork.
+      </p>
+
+      <div class="payload-grid">
+        <!-- Payload 1: AlgoLab -->
+        <article class="instrument-panel payload-card">
+          <div class="panel-header">
+            <span>PL-01 // INTERACTIVE STUDIO</span>
+            <span class="status-chip status-live">LOCAL LIVE</span>
+          </div>
+          <h3>AlgoLab — Interactive Pathfinding &amp; Sorting Studio</h3>
+          <p>
+            A zero-dependency browser lab for watching pathfinding and sorting algorithms step by step.
+            Explore queues, heuristics, and comparisons directly in the DOM with responsive grid and array controls.
+          </p>
+          <div class="tag-row">
+            <span>Vanilla JS</span>
+            <span>HTML5 &amp; CSS3</span>
+            <span>Pathfinding</span>
+            <span>Sorting</span>
+            <span>Zero-Dependency</span>
+          </div>
+          <div class="card-links">
+            <a href="../../projects/algolab/index.html" class="telemetry-link">Launch AlgoLab →</a>
+          </div>
+        </article>
+
+        <!-- Payload 2: StudySprint -->
+        <article class="instrument-panel payload-card">
+          <div class="panel-header">
+            <span>PL-02 // WEB APPLICATION</span>
+            <span class="status-chip status-live">DEPLOYED</span>
+          </div>
+          <h3>StudySprint — Pomodoro &amp; Session Task Timer</h3>
+          <p>
+            A focused Pomodoro timer built with pure web standards: preset and custom durations (1–180 min),
+            strict input validation, browser-persisted tasks via <code>localStorage</code>, Light/Dark theme toggle,
+            <code>Space</code>/<code>R</code> keyboard shortcuts, and subtle Web Audio API completion chimes.
+          </p>
+          <div class="tag-row">
+            <span>HTML5</span>
+            <span>CSS3</span>
+            <span>Vanilla JS</span>
+            <span>localStorage</span>
+            <span>Light/Dark Theme</span>
+            <span>Space/R Shortcuts</span>
+            <span>Web Audio API</span>
+          </div>
+          <div class="card-links">
+            <a href="https://study-sprint-tan.vercel.app" target="_blank" rel="noopener noreferrer" class="telemetry-link">Live Demo ↗</a>
+            <a href="https://github.com/MahmutGok/study-sprint" target="_blank" rel="noopener noreferrer" class="telemetry-link">GitHub ↗</a>
+          </div>
+        </article>
+
+        <!-- Payload 3: Nashi App -->
+        <article class="instrument-panel payload-card">
+          <div class="panel-header">
+            <span>PL-03 // OPEN-SOURCE AUDIT</span>
+            <span class="status-chip status-archive">FORK &amp; NOTES</span>
+          </div>
+          <h3>Nashi App — Open-Source Desktop Toolkit Audit &amp; Fork</h3>
+          <p>
+            Tested and reviewed Orkun Işıtmak's open-source offline desktop file toolkit (Windows x64 .NET 10 / WPF).
+            Documented its AI-assisted pull-request workflow, regression testing practices, and release packaging checks.
+          </p>
+          <div class="tag-row">
+            <span>Open Source</span>
+            <span>Git Fork</span>
+            <span>Code Review</span>
+            <span>Windows x64</span>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/MahmutGok/nashi-app" target="_blank" rel="noopener noreferrer" class="telemetry-link">Fork ↗</a>
+            <a href="https://github.com/orkunisitmak/nashi-app" target="_blank" rel="noopener noreferrer" class="telemetry-link">Upstream ↗</a>
+            <a href="https://github.com/MahmutGok/nexa-fellowship-tasks/blob/main/week3/task1-nashi-analysis.md" target="_blank" rel="noopener noreferrer" class="telemetry-link">Notes ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PHASE 03 — DEEP-SPACE INSTRUMENTS / SCIENCE ARCHIVE
+         Aşama 03 — Derin Uzay Enstrümanları / Bilim Arşivi
+         ============================================================ -->
+    <section id="phase-03" class="mission-section" data-phase-code="PHASE 03 DEEP" data-phase-index="2">
+      <div class="section-meta">
+        <span class="phase-tag">PHASE 03 // DEEP-SPACE INSTRUMENTS</span>
+        <span class="meta-coord">ALT 384,400 KM · ARCHIVED NEXA WEEK 3 LABS</span>
+      </div>
+
+      <h2 class="section-title">Labs &amp; Research Archive</h2>
+      <p class="section-intro">
+        Archived evaluation records from NEXA Week 3: reproducible Turkish LLM testing, multimodal image and video
+        prompt adherence, demographic game mechanics teardown, and Hugging Face dataset audits.
+      </p>
+
+      <!-- Instrument 01: MIHENK 5-model table -->
+      <div class="instrument-panel archive-block">
+        <div class="panel-header">
+          <span>INST-01 // MIHENK 10-ITEM TURKISH BENCHMARK</span>
+          <span class="status-chip status-archive">ARCHIVED LAB</span>
+        </div>
+        <p class="archive-note">
+          Identical 10-item Turkish prompt suite evaluated under strict formatting constraints.
+          Source: <a href="https://github.com/gorkemergune/mihenk-benchmark" target="_blank" rel="noopener noreferrer" class="inline-link">MIHENK Benchmark ↗</a>
+          · Full log: <a href="https://github.com/MahmutGok/nexa-fellowship-tasks/blob/main/week3/task3-benchmark-results.md" target="_blank" rel="noopener noreferrer" class="inline-link">task3-benchmark-results.md ↗</a>
+        </p>
+
+        <!-- Horizontal scroll wrapper prevents mobile overflow / Yatay kaydırma sarmalayıcısı mobil taşmayı önler -->
+        <div class="table-scroll" role="region" aria-label="MIHENK 5-model Turkish benchmark results" tabindex="0">
+          <table class="telemetry-table">
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Accuracy</th>
+                <th>Latency</th>
+                <th>Format</th>
+                <th>Observation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="model-cell">GPT-OSS 20B (OVH / Pollinations)</td>
+                <td><span class="score-warn">8/10 strict</span><br><span class="cell-sub">(10/10 semantic)</span></td>
+                <td class="mono-cell">
+                  <span>4.86s</span>
+                  <span class="latency-bar" aria-hidden="true"><span style="width: 6.75%"></span></span>
+                </td>
+                <td>Full</td>
+                <td>Answered Q2 ("hypothesis") &amp; Q4 ("mitochondria") in English.</td>
+              </tr>
+              <tr>
+                <td class="model-cell">Gemini Flash-Lite</td>
+                <td><span class="score-ok">10/10</span></td>
+                <td class="mono-cell">
+                  <span>~3s</span>
+                  <span class="latency-bar bar-best" aria-hidden="true"><span style="width: 4.17%"></span></span>
+                </td>
+                <td>Full</td>
+                <td>Fastest fully accurate Turkish response.</td>
+              </tr>
+              <tr>
+                <td class="model-cell">Gemini Flash</td>
+                <td><span class="score-ok">10/10</span></td>
+                <td class="mono-cell">
+                  <span>~8s</span>
+                  <span class="latency-bar" aria-hidden="true"><span style="width: 11.11%"></span></span>
+                </td>
+                <td>Full</td>
+                <td>10/10 exact Turkish answers.</td>
+              </tr>
+              <tr>
+                <td class="model-cell">Gemini Pro</td>
+                <td><span class="score-ok">10/10</span></td>
+                <td class="mono-cell">
+                  <span>~44s</span>
+                  <span class="latency-bar bar-slow" aria-hidden="true"><span style="width: 61.11%"></span></span>
+                </td>
+                <td>Full</td>
+                <td>Higher latency on L1–L2 items.</td>
+              </tr>
+              <tr>
+                <td class="model-cell">Gemini 4 Neon (Reasoning)</td>
+                <td><span class="score-ok">10/10</span></td>
+                <td class="mono-cell">
+                  <span>~72s</span>
+                  <span class="latency-bar bar-slow" aria-hidden="true"><span style="width: 100%"></span></span>
+                </td>
+                <td>Full</td>
+                <td>24x latency vs Flash-Lite without extra gain on L1–L2.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-caption">
+          Latency bars scaled linearly to the slowest measured run (~72s = 100% bar width).
+        </p>
+      </div>
+
+      <!-- Instrument 02: Multimodal 16:9 Gallery -->
+      <div class="instrument-panel archive-block">
+        <div class="panel-header">
+          <span>INST-02 // MULTIMODAL PROMPT ADHERENCE (16:9)</span>
+          <span class="status-chip status-archive">4 IMAGE + 1 VIDEO</span>
+        </div>
+
+        <div class="prompt-packet">
+          <span class="packet-label">CMD // FIXED PROMPT</span>
+          <p>
+            "A first-year computer engineering student studying late at night at a minimalist wooden desk,
+            laptop showing code, glowing digital Pomodoro timer reading '25:00', warm amber desk lamp,
+            rain on dark window, cinematic realism, 16:9."
+          </p>
+        </div>
+
+        <div class="media-grid">
+          <figure class="media-frame">
+            <div class="media-viewport">
+              <img src="../../assets/week3/img-google-nano-banana.jpg" alt="Google Imagen / Nano Banana 16:9 generated study desk with crisp 25:00 timer" loading="lazy">
+            </div>
+            <figcaption>
+              <div class="media-head">
+                <strong>Google Imagen / Nano Banana</strong>
+                <span class="score-pill pill-best">5/5 · Best</span>
+              </div>
+              <p>Crisp "25:00" digital timer, readable code on laptop, rainy window, balanced warm lamp lighting.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="media-frame">
+            <div class="media-viewport">
+              <img src="../../assets/week3/img-flux-schnell.webp" alt="FLUX.1-schnell 16:9 generated study desk output missing Pomodoro timer" loading="lazy">
+            </div>
+            <figcaption>
+              <div class="media-head">
+                <strong>FLUX.1-schnell</strong>
+                <span class="score-pill pill-good">4/5</span>
+              </div>
+              <p>Strong atmosphere and clean scene composition, but omitted the requested Pomodoro timer.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="media-frame">
+            <div class="media-viewport">
+              <img src="../../assets/week3/img-sd35-turbo.webp" alt="SD 3.5 Large Turbo 16:9 generated study desk with garbled 6:0 timer" loading="lazy">
+            </div>
+            <figcaption>
+              <div class="media-head">
+                <strong>SD 3.5 Large Turbo</strong>
+                <span class="score-pill pill-mid">3/5</span>
+              </div>
+              <p>Warm lamp and laptop present, but the timer text garbled to "6:0" instead of "25:00".</p>
+            </figcaption>
+          </figure>
+
+          <figure class="media-frame">
+            <div class="media-viewport">
+              <img src="../../assets/week3/img-nvidia-sana.jpg" alt="NVIDIA SANA 16:9 generated image missing laptop and timer" loading="lazy">
+            </div>
+            <figcaption>
+              <div class="media-head">
+                <strong>NVIDIA SANA</strong>
+                <span class="score-pill pill-low">1.5/5 · Weakest</span>
+              </div>
+              <p>Blurry render missing both laptop and timer, with lighting drifting away from the night prompt.</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="video-row">
+          <figure class="media-frame">
+            <div class="media-viewport">
+              <video controls muted playsinline preload="metadata">
+                <source src="../../assets/week3/vid-ltx-video.mp4" type="video/mp4">
+                Your browser does not support HTML5 video.
+              </video>
+            </div>
+            <figcaption>
+              <div class="media-head">
+                <strong>Lightricks LTX-Video Distilled (Video · 16:9)</strong>
+                <span class="score-pill pill-low">2/5</span>
+              </div>
+              <p>Omitted the student from the desk scene, garbled the timer text to "2:0", and produced minimal motion.</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="finding-callout">
+          <strong>Telemetry Summary:</strong> On exact-text rendering ("25:00"), only Google Imagen produced the
+          correct digits. Semantic quality alone hides real failures on strict Turkish phrasing (MIHENK) and exact
+          digit rendering (multimodal outputs).
+        </div>
+      </div>
+
+      <!-- Instruments 03 & 04: 1in8b.life + Hugging Face Datasets -->
+      <div class="archive-subgrid">
+        <article class="instrument-panel archive-card">
+          <div class="panel-header">
+            <span>INST-03 // SIMULATION TEARDOWN</span>
+            <span class="panel-id">1IN8B</span>
+          </div>
+          <h3>1 in 8 Billion (<code>1in8b.life</code>)</h3>
+          <p>
+            Analysis of a zero-signup browser life simulation backed by demographic statistics from 177 countries
+            and territories (UN WPP 2024, WHO, World Bank Gini, UNESCO, UNICEF). Examines how raw probabilities
+            become year-by-year decision cards with keyboard-first controls (<code>Space</code>, <code>1–6</code>).
+          </p>
+          <a href="https://github.com/MahmutGok/nexa-fellowship-tasks/blob/main/week3/task5-1in8b-analysis.md" target="_blank" rel="noopener noreferrer" class="telemetry-link">Read Analysis Notes ↗</a>
+        </article>
+
+        <article class="instrument-panel archive-card">
+          <div class="panel-header">
+            <span>INST-04 // HUGGING FACE DATASETS</span>
+            <span class="panel-id">EVAL SETS</span>
+          </div>
+          <h3>Dataset Reference Cards</h3>
+          <ul class="dataset-list">
+            <li>
+              <div class="dataset-head">
+                <strong>TurkishMMLU</strong>
+                <a href="https://huggingface.co/datasets/AYueksel/TurkishMMLU" target="_blank" rel="noopener noreferrer" class="telemetry-link">Hugging Face ↗</a>
+              </div>
+              <p>Turkish high-school curriculum QA (9 subjects, 10k+ full / 1,845 HF test rows). Exact-match accuracy; GPT-4o 83.1% (5-shot), Social Sciences at 95.3%.</p>
+            </li>
+            <li>
+              <div class="dataset-head">
+                <strong>GSM8K</strong>
+                <a href="https://huggingface.co/datasets/openai/gsm8k" target="_blank" rel="noopener noreferrer" class="telemetry-link">Hugging Face ↗</a>
+              </div>
+              <p>8,792 English grade-school math word problems (7,473 train / 1,319 test). Regex exact match after <code>####</code>; saturated at 95–99% with known contamination notes.</p>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PHASE 04 — SYSTEMS & GROUND COMMS
+         Aşama 04 — Sistemler ve Yer İletişimi
+         ============================================================ -->
+    <section id="phase-04" class="mission-section" data-phase-code="PHASE 04 L2" data-phase-index="3">
+      <div class="section-meta">
+        <span class="phase-tag">PHASE 04 // L2 STATION &amp; GROUND COMMS</span>
+        <span class="meta-coord">ALT 1.5M KM L2 · VEL 11.2 KM/S</span>
+      </div>
+
+      <h2 class="section-title">Systems &amp; Ground Comms</h2>
+      <p class="section-intro">
+        Core technical areas currently in coursework and hands-on practice, alongside direct communication channels.
+      </p>
+
+      <!-- Skills Matrix (honest tags, no fake percentages) -->
+      <div class="instrument-panel skills-panel">
+        <div class="panel-header">
+          <span>ONBOARD SYSTEMS // SKILLS</span>
+          <span class="panel-id">SYS-10</span>
+        </div>
+        <div class="skills-groups">
+          <div class="skill-group">
+            <h3>Languages &amp; Web</h3>
+            <ul class="skill-list">
+              <li>Java</li>
+              <li>Python</li>
+              <li>JavaScript (ES6+)</li>
+              <li>HTML5 &amp; CSS3</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Core CS &amp; Tooling</h3>
+            <ul class="skill-list">
+              <li>Algorithms &amp; Data Structures</li>
+              <li>Git &amp; GitHub</li>
+              <li>Linux Basics</li>
+              <li>Cybersecurity Fundamentals</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>AI &amp; Evaluation</h3>
+            <ul class="skill-list">
+              <li>LLM Benchmarking &amp; Evals</li>
+              <li>Machine Learning Basics</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Transponder Links (all 4 canonical links) -->
+      <div class="instrument-panel comms-panel">
+        <div class="panel-header">
+          <span>GROUND COMMS // CHANNELS</span>
+          <span class="nominal-badge">OPEN</span>
+        </div>
+        <p class="comms-intro">
+          Open to collaborating on student engineering projects, discussing algorithms or cybersecurity basics,
+          and reviewing clean open-source repositories.
+        </p>
+        <div class="comms-grid">
+          <a href="https://github.com/MahmutGok" target="_blank" rel="noopener noreferrer" class="comms-link">
+            <span class="comms-channel">CH-01 // CODE</span>
+            <span class="comms-name">GitHub</span>
+            <span class="comms-handle">github.com/MahmutGok ↗</span>
+          </a>
+          <a href="https://www.linkedin.com/in/mahmut-gok" target="_blank" rel="noopener noreferrer" class="comms-link">
+            <span class="comms-channel">CH-02 // NETWORK</span>
+            <span class="comms-name">LinkedIn</span>
+            <span class="comms-handle">in/mahmut-gok ↗</span>
+          </a>
+          <a href="https://huggingface.co/GokMahm0t" target="_blank" rel="noopener noreferrer" class="comms-link">
+            <span class="comms-channel">CH-03 // EVALS</span>
+            <span class="comms-name">Hugging Face</span>
+            <span class="comms-handle">huggingface.co/GokMahm0t ↗</span>
+          </a>
+          <a href="mailto:gokmahmut11@gmail.com" class="comms-link">
+            <span class="comms-channel">CH-04 // DIRECT</span>
+            <span class="comms-name">Email</span>
+            <span class="comms-handle">gokmahmut11@gmail.com →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer with generous bottom padding so floating world-switcher never overlaps controls -->
+  <footer class="flight-footer">
+    <div class="footer-inner">
+      <p>© 2026 Mahmut Gök · Voyager Flight Deck</p>
+      <a href="#phase-01" class="telemetry-link">Return to LEO ↑</a>
+    </div>
+  </footer>
+
+  <script src="orbital.js" defer></script>
+  <!-- Shared world switcher script / Paylaşılan dünya değiştirici betiği -->
+  <script src="../../shared/world-switcher.js" defer></script>
+</body>
+</html>

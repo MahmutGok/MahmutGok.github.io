@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mahmut Gök — 1st-year Computer Engineering student portfolio styled as a pelagic ocean depth dive from 0m to 4,000m.">
+  <title>Mahmut Gök — Abyssal Dive (0–4,000m)</title>
+
+  <!-- World-local styles and shared cross-world navigation switcher -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../../shared/world-switcher.css">
+  <script src="../../shared/world-switcher.js" defer></script>
+  <script src="scuba.js" defer></script>
+</head>
+<body>
+
+  <!--
+    Fixed full-viewport background canvas (tuval).
+    scuba.js draws rising bubbles in shallow water and bioluminescent
+    marine snow in deep water, plus expanding Sonar Ping waves.
+  -->
+  <canvas id="ocean-canvas" class="ocean-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle sunlit caustic shimmer layer that fades out below 40m -->
+  <div id="surface-caustics" class="surface-caustics" aria-hidden="true"></div>
+
+  <!-- Depth progress vignette overlay darkened smoothly in JS -->
+  <div id="depth-atmosphere" class="depth-atmosphere" aria-hidden="true"></div>
+
+  <!-- Accessibility skip link (erişilebilirlik atlama bağlantısı) -->
+  <a class="skip-link" href="#zone-sunlight">Skip to dive log</a>
+
+  <!--
+    Sticky Dive Computer HUD (yapışkan dalış bilgisayarı paneli).
+    Displays real-time scroll-driven depth, ATA pressure (= 1 + depth / 10),
+    estimated water temperature, Nitrox gas mix badge, current zone,
+    depth waypoint buttons, and Sonar Ping trigger (hotkey: P).
+  -->
+  <header class="dive-hud" aria-label="Dive Computer Telemetry">
+    <div class="hud-inner">
+      <div class="hud-metrics" role="status" aria-live="polite" aria-atomic="false">
+        <div class="hud-cell hud-depth-cell">
+          <span class="hud-label">DEPTH</span>
+          <span class="hud-value" id="hud-depth">0 m</span>
+        </div>
+        <div class="hud-cell">
+          <span class="hud-label">PRESSURE</span>
+          <span class="hud-value" id="hud-pressure">1.0 ATA</span>
+        </div>
+        <div class="hud-cell hud-temp-cell">
+          <span class="hud-label">TEMP</span>
+          <span class="hud-value" id="hud-temp">22.0°C</span>
+        </div>
+        <div class="hud-cell hud-zone-cell">
+          <span class="hud-label">ZONE</span>
+          <span class="hud-value hud-zone-name" id="hud-zone">Sunlight</span>
+        </div>
+        <span
+          class="gas-badge"
+          title="Enriched Air Nitrox 32% O₂ — reference mix for shallow reef diving; deeper zones represent submersible telemetry"
+        >EAN32</span>
+      </div>
+
+      <div class="hud-controls">
+        <nav class="waypoint-nav" aria-label="Depth zone waypoints">
+          <button type="button" class="waypoint-btn is-active" data-target="zone-sunlight" data-zone-index="0">0m</button>
+          <button type="button" class="waypoint-btn" data-target="zone-twilight" data-zone-index="1">40m</button>
+          <button type="button" class="waypoint-btn" data-target="zone-midnight" data-zone-index="2">200m</button>
+          <button type="button" class="waypoint-btn" data-target="zone-abyssal" data-zone-index="3">1000m</button>
+        </nav>
+
+        <button
+          type="button"
+          id="sonar-ping-btn"
+          class="sonar-btn"
+          aria-label="Send sonar ping wave (hotkey P)"
+          title="Trigger sonar ping (press P)"
+        >
+          <span class="sonar-dot" aria-hidden="true"></span>
+          <span>Ping</span>
+          <kbd>P</kbd>
+        </button>
+      </div>
+    </div>
+
+    <!-- Thin horizontal scroll progress track along the bottom edge of the HUD -->
+    <div class="hud-progress-track" aria-hidden="true">
+      <div class="hud-progress-bar" id="hud-progress-bar"></div>
+    </div>
+  </header>
+
+  <!-- Subtle transient sonar feedback toast (never blocks clicks) -->
+  <div id="sonar-status" class="sonar-status" role="status" aria-live="polite"></div>
+
+  <!-- Side depth ruler shown only on wide screens (>= 1160px) -->
+  <aside class="depth-ruler" aria-hidden="true">
+    <div class="ruler-track">
+      <div class="ruler-marker" id="ruler-marker"></div>
+    </div>
+    <span class="ruler-tick" style="top: 0%;">0m</span>
+    <span class="ruler-tick" style="top: 30%;">40m</span>
+    <span class="ruler-tick" style="top: 58%;">200m</span>
+    <span class="ruler-tick" style="top: 84%;">1000m</span>
+    <span class="ruler-tick" style="top: 100%;">4000m</span>
+  </aside>
+
+  <main class="dive-column">
+
+    <!-- ================================================================
+         ZONE 01: 0–40m · SUNLIGHT ZONE (Epipelagic / Reef)
+         Hero & About
+    ================================================================ -->
+    <section id="zone-sunlight" class="depth-zone zone-sunlight" data-zone-index="0" data-depth-start="0" data-depth-end="40">
+      <div class="zone-header-tag">
+        <span class="zone-pill">0–40m</span>
+        <span class="zone-meta">Epipelagic · Sunlight Zone · Surface Reef</span>
+      </div>
+
+      <div class="hero-panel glass-panel">
+        <p class="hero-kicker">
+          <span class="kicker-dot" aria-hidden="true"></span>
+          DIVE LOG · WORLD 01 // ABYSSAL DIVE
+        </p>
+        <h1 class="hero-title">Mahmut Gök</h1>
+        <p class="hero-subtitle">
+          1st-year Computer Engineering student studying Java, Python, algorithms,
+          cybersecurity fundamentals, and building clean zero-dependency web applications.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#zone-twilight" class="btn btn-primary">Descend to Projects ↓</a>
+          <a href="../../projects/algolab/index.html" class="btn btn-secondary">Launch AlgoLab →</a>
+          <a href="https://github.com/MahmutGok" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub ↗</a>
+        </div>
+
+        <dl class="hero-profile-strip" aria-label="Ocean dive profile">
+          <div>
+            <dt>Surface Depth</dt>
+            <dd>0m · 1.0 ATA</dd>
+          </div>
+          <div>
+            <dt>Max Trench</dt>
+            <dd>4,000m · 401 ATA</dd>
+          </div>
+          <div>
+            <dt>Focus</dt>
+            <dd>CS Fundamentals &amp; Web</dd>
+          </div>
+          <div>
+            <dt>Sonar Key</dt>
+            <dd>Press <kbd>P</kbd></dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- About Panel -->
+      <article class="glass-panel about-panel" aria-labelledby="about-heading">
+        <div class="section-label-row">
+          <h2 id="about-heading">About · Surface Briefing</h2>
+          <span class="mono-tag">12m · 2.2 ATA</span>
+        </div>
+        <p>
+          I started studying Computer Engineering to understand how software systems actually work
+          under the hood — not just how to write syntax. Right now, I spend most of my time practicing
+          Java and Python fundamentals, tracing algorithms and data structures by hand, learning Linux
+          and cybersecurity basics, and building zero-dependency tools in the browser.
+        </p>
+        <p>
+          Earlier, during the Nexa Fellowship, I shipped a standalone focus timer (StudySprint),
+          audited an open-source desktop file toolkit (Nashi App), and ran structured Turkish and
+          multimodal AI benchmarks. Those Week 3 labs are preserved in the Midnight Zone archive below.
+        </p>
+      </article>
+
+      <!-- Compact Dive Plan Grid (navigation overview) -->
+      <div class="dive-map-grid" aria-label="Depth zone overview">
+        <a href="#zone-sunlight" class="dive-map-item glass-panel-subtle">
+          <span class="map-depth">0–40m</span>
+          <strong>Sunlight</strong>
+          <span>Identity &amp; briefing</span>
+        </a>
+        <a href="#zone-twilight" class="dive-map-item glass-panel-subtle">
+          <span class="map-depth">40–200m</span>
+          <strong>Twilight</strong>
+          <span>3 core projects</span>
+        </a>
+        <a href="#zone-midnight" class="dive-map-item glass-panel-subtle">
+          <span class="map-depth">200–1,000m</span>
+          <strong>Midnight</strong>
+          <span>Benchmarks &amp; lab archive</span>
+        </a>
+        <a href="#zone-abyssal" class="dive-map-item glass-panel-subtle">
+          <span class="map-depth">1,000–4,000m</span>
+          <strong>Abyssal</strong>
+          <span>Skills &amp; beacon contact</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ZONE 02: 40–200m · TWILIGHT ZONE (Mesopelagic)
+         Projects: AlgoLab, StudySprint, Nashi App
+    ================================================================ -->
+    <section id="zone-twilight" class="depth-zone zone-twilight" data-zone-index="1" data-depth-start="40" data-depth-end="200">
+      <div class="zone-header-tag">
+        <span class="zone-pill">40–200m</span>
+        <span class="zone-meta">Mesopelagic · Twilight Zone · Projects</span>
+      </div>
+
+      <div class="section-heading-block">
+        <h2>Projects</h2>
+        <p class="section-intro">
+          Interactive tools built from scratch with zero frameworks, alongside open-source code review notes.
+        </p>
+      </div>
+
+      <div class="project-grid">
+        <!-- Project 1: AlgoLab -->
+        <article class="glass-panel project-card project-card-featured">
+          <div class="card-top-meta">
+            <span class="mono-tag tag-accent">DEPTH 65m</span>
+            <span class="card-category">Interactive Web App</span>
+          </div>
+          <h3>AlgoLab — Interactive Pathfinding &amp; Sorting Studio</h3>
+          <p>
+            A zero-dependency algorithm visualizer designed for learning how classic graph searches
+            and sorting routines behave step by step. Run A*, Dijkstra, BFS, or DFS on a weighted 2D
+            grid, or step frame by frame through Quick, Merge, Insertion, Selection, and Bubble Sort
+            with bilingual EN/TR mentor notes.
+          </p>
+          <ul class="tag-list" aria-label="AlgoLab technologies">
+            <li>HTML5</li>
+            <li>CSS3</li>
+            <li>Vanilla JS</li>
+            <li>Algorithms</li>
+            <li>Zero Dependencies</li>
+          </ul>
+          <div class="card-links">
+            <a href="../../projects/algolab/index.html" class="link-btn link-primary">Open Live Studio →</a>
+          </div>
+        </article>
+
+        <!-- Project 2: StudySprint -->
+        <article class="glass-panel project-card">
+          <div class="card-top-meta">
+            <span class="mono-tag">DEPTH 110m</span>
+            <span class="card-category">Productivity App</span>
+          </div>
+          <h3>StudySprint — Pomodoro &amp; Session Task Timer</h3>
+          <p>
+            A focused browser timer with preset and custom durations, strict input validation,
+            browser-persisted session tasks using <code>localStorage</code>, Light/Dark theme switching,
+            keyboard shortcuts (<code>Space</code> / <code>R</code>), and gentle Web Audio API chimes.
+          </p>
+          <ul class="tag-list" aria-label="StudySprint technologies">
+            <li>HTML5</li>
+            <li>CSS3</li>
+            <li>Vanilla JS</li>
+            <li>localStorage</li>
+            <li>Light/Dark Theme</li>
+            <li>Space/R Shortcuts</li>
+            <li>Web Audio API</li>
+          </ul>
+          <div class="card-links">
+            <a href="https://study-sprint-tan.vercel.app" target="_blank" rel="noopener noreferrer" class="link-btn link-primary">Live Demo ↗</a>
+            <a href="https://github.com/MahmutGok/study-sprint" target="_blank" rel="noopener noreferrer" class="link-btn">GitHub ↗</a>
+          </div>
+        </article>
+
+        <!-- Project 3: Nashi App -->
+        <article class="glass-panel project-card">
+          <div class="card-top-meta">
+            <span class="mono-tag">DEPTH 165m</span>
+            <span class="card-category">Open-Source Audit</span>
+          </div>
+          <h3>Nashi App — Open-Source Desktop Toolkit Audit &amp; Fork</h3>
+          <p>
+            Tested and reviewed Orkun Işıtmak's offline Windows x64 (.NET 10 / WPF) file toolkit.
+            Maintained a personal fork and documented its architecture, AI-assisted pull request
+            workflow, regression test practices, and release packaging notes.
+          </p>
+          <ul class="tag-list" aria-label="Nashi App tags">
+            <li>Open Source</li>
+            <li>Code Review</li>
+            <li>Git Fork</li>
+            <li>Windows x64</li>
+          </ul>
+          <div class="card-links">
+            <a href="https://github.com/MahmutGok/nashi-app" target="_blank" rel="noopener noreferrer" class="link-btn link-primary">Fork ↗</a>
+            <a href="https://github.com/orkunisitmak/nashi-app" target="_blank" rel="noopener noreferrer" class="link-btn">Upstream ↗</a>
+            <a href="https://github.com/MahmutGok/nexa-fellowship-tasks/blob/main/week3/task1-nashi-analysis.md" target="_blank" rel="noopener noreferrer" class="link-btn">Notes ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ZONE 03: 200–1,000m · MIDNIGHT ZONE (Bathypelagic)
+         Labs & Research Archive (Sonar / Benchmarks / Multimodal Gallery / 1in8b / Datasets)
+    ================================================================ -->
+    <section id="zone-midnight" class="depth-zone zone-midnight" data-zone-index="2" data-depth-start="200" data-depth-end="1000">
+      <div class="zone-header-tag">
+        <span class="zone-pill">200–1,000m</span>
+        <span class="zone-meta">Bathypelagic · Midnight Zone · Research Archive</span>
+      </div>
+
+      <div class="section-heading-block">
+        <h2>Labs &amp; Research Archive</h2>
+        <p class="section-intro">
+          Archived NEXA Week 3 evaluation logs preserved as reproducible lab records — covering Turkish LLM
+          prompt compliance, 16:9 image/video generation checks, simulation mechanics, and public datasets.
+        </p>
+      </div>
+
+      <!-- 3A. MIHENK 5-Model Turkish Benchmark -->
+      <article class="glass-panel archive-block" aria-labelledby="mihenk-heading">
+        <div class="section-label-row">
+          <h3 id="mihenk-heading">MIHENK 10-Item Turkish LLM Benchmark</h3>
+          <span class="mono-tag">ARCHIVE · 310m</span>
+        </div>
+        <p class="archive-note">
+          Five text models evaluated on identical Turkish short-answer items (<code>quiz_public_tr.md</code>,
+          10 items) under strict format constraints. Press <kbd>P</kbd> anytime to send a sonar ping across the archive.
+        </p>
+
+        <!-- Horizontal scroll wrapper prevents page overflow at 390px mobile -->
+        <div class="table-wrap" role="region" aria-label="MIHENK benchmark results table" tabindex="0">
+          <table class="bench-table">
+            <thead>
+              <tr>
+                <th scope="col">Model</th>
+                <th scope="col">Accuracy</th>
+                <th scope="col">Time</th>
+                <th scope="col">Format</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>GPT-OSS 20B</strong> <span class="muted-inline">(OVH / Pollinations)</span></td>
+                <td><span class="score-warn">8/10 strict</span><br><span class="muted-inline">10/10 semantic</span></td>
+                <td class="mono-cell">4.86s</td>
+                <td>Full</td>
+                <td>Answered Q2 ("hypothesis") &amp; Q4 ("mitochondria") in English.</td>
+              </tr>
+              <tr>
+                <td><strong>Gemini Flash-Lite</strong></td>
+                <td><span class="score-good">10/10</span></td>
+                <td class="mono-cell">~3s</td>
+                <td>Full</td>
+                <td>Fastest fully accurate Turkish response.</td>
+              </tr>
+              <tr>
+                <td><strong>Gemini Flash</strong></td>
+                <td><span class="score-good">10/10</span></td>
+                <td class="mono-cell">~8s</td>
+                <td>Full</td>
+                <td>10/10 exact Turkish answers.</td>
+              </tr>
+              <tr>
+                <td><strong>Gemini Pro</strong></td>
+                <td><span class="score-good">10/10</span></td>
+                <td class="mono-cell">~44s</td>
+                <td>Full</td>
+                <td>Higher latency on L1–L2 items.</td>
+              </tr>
+              <tr>
+                <td><strong>Gemini 4 Neon</strong> <span class="muted-inline">(Reasoning)</span></td>
+                <td><span class="score-good">10/10</span></td>
+                <td class="mono-cell">~72s</td>
+                <td>Full</td>
+                <td>24x latency vs Flash-Lite without extra gain on L1–L2.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Measured latency visual scale derived directly from the table above -->
+        <div class="latency-chart" aria-label="Measured response time comparison">
+          <p class="latency-title">Measured Response Time (same 10 items, lower is faster)</p>
+          <div class="latency-row">
+            <span class="latency-name">Gemini Flash-Lite</span>
+            <div class="latency-bar-track"><div class="latency-bar bar-fast" style="width: 4.2%;"></div></div>
+            <span class="latency-val">~3s</span>
+          </div>
+          <div class="latency-row">
+            <span class="latency-name">GPT-OSS 20B</span>
+            <div class="latency-bar-track"><div class="latency-bar bar-fast" style="width: 6.8%;"></div></div>
+            <span class="latency-val">4.86s</span>
+          </div>
+          <div class="latency-row">
+            <span class="latency-name">Gemini Flash</span>
+            <div class="latency-bar-track"><div class="latency-bar bar-mid" style="width: 11.1%;"></div></div>
+            <span class="latency-val">~8s</span>
+          </div>
+          <div class="latency-row">
+            <span class="latency-name">Gemini Pro</span>
+            <div class="latency-bar-track"><div class="latency-bar bar-slow" style="width: 61.1%;"></div></div>
+            <span class="latency-val">~44s</span>
+          </div>
+          <div class="latency-row">
+            <span class="latency-name">Gemini 4 Neon</span>
+            <div class="latency-bar-track"><div class="latency-bar bar-slow" style="width: 100%;"></div></div>
+            <span class="latency-val">~72s</span>
+          </div>
+        </div>
+
+        <div class="card-links">
+          <a href="https://github.com/gorkemergune/mihenk-benchmark" target="_blank" rel="noopener noreferrer" class="link-btn">MIHENK Reference Repo ↗</a>
+          <a href="https://github.com/MahmutGok/nexa-fellowship-tasks/blob/main/week3/task3-benchmark-results.md" target="_blank" rel="noopener noreferrer" class="link-btn">Full Benchmark Results ↗</a>
+        </div>
+      </article>
+
+      <!-- 3B. Multimodal 16:9 Gallery -->
+      <article class="glass-panel archive-block" aria-labelledby="gallery-heading">
+        <div class="section-label-row">
+          <h3 id="gallery-heading">Multimodal 16:9 Prompt Gallery</h3>
+          <span class="mono-tag">ARCHIVE · 540m</span>
+        </div>
+        <p class="archive-note">
+          Fixed prompt: <em>"A first-year computer engineering student studying late at night at a minimalist wooden desk,
+          laptop showing code, glowing digital Pomodoro timer reading '25:00', warm amber desk lamp, rain on dark window,
+          cinematic realism, 16:9."</em>
+        </p>
+
+        <div class="media-grid">
+          <figure class="media-card">
+            <div class="media-frame">
+              <img
+                src="../../assets/week3/img-google-nano-banana.jpg"
+                alt="Google Imagen / Nano Banana 16:9 study desk output showing crisp 25:00 timer and code on laptop"
+                loading="lazy"
+              >
+            </div>
+            <figcaption>
+              <div class="fig-header">
+                <strong>Google Imagen / Nano Banana</strong>
+                <span class="rating-pill rating-best">5/5 · Best</span>
+              </div>
+              <p>Crisp "25:00" timer, readable code on laptop, warm amber lamp, and rainy night window.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="media-card">
+            <div class="media-frame">
+              <img
+                src="../../assets/week3/img-flux-schnell.webp"
+                alt="FLUX.1-schnell 16:9 study desk output with strong lighting but no Pomodoro timer"
+                loading="lazy"
+              >
+            </div>
+            <figcaption>
+              <div class="fig-header">
+                <strong>FLUX.1-schnell</strong>
+                <span class="rating-pill rating-good">4/5</span>
+              </div>
+              <p>Strong atmosphere and realistic lighting, but omitted the "25:00" timer.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="media-card">
+            <div class="media-frame">
+              <img
+                src="../../assets/week3/img-sd35-turbo.webp"
+                alt="Stable Diffusion 3.5 Large Turbo 16:9 study desk output with garbled 6:0 timer text"
+                loading="lazy"
+              >
+            </div>
+            <figcaption>
+              <div class="fig-header">
+                <strong>SD 3.5 Large Turbo</strong>
+                <span class="rating-pill rating-mid">3/5</span>
+              </div>
+              <p>Warm lamp and laptop present, but the timer text garbled to "6:0".</p>
+            </figcaption>
+          </figure>
+
+          <figure class="media-card">
+            <div class="media-frame">
+              <img
+                src="../../assets/week3/img-nvidia-sana.jpg"
+                alt="NVIDIA SANA 16:9 study desk output, blurry and missing laptop and timer"
+                loading="lazy"
+              >
+            </div>
+            <figcaption>
+              <div class="fig-header">
+                <strong>NVIDIA SANA</strong>
+                <span class="rating-pill rating-low">1.5/5 · Weakest</span>
+              </div>
+              <p>Blurry render, missing laptop and timer, daylight window instead of night rain.</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="video-feature">
+          <figure class="media-card media-card-video">
+            <div class="media-frame">
+              <video controls muted playsinline preload="metadata">
+                <source src="../../assets/week3/vid-ltx-video.mp4" type="video/mp4">
+                Your browser does not support HTML5 video.
+              </video>
+            </div>
+            <figcaption>
+              <div class="fig-header">
+                <strong>Lightricks LTX-Video Distilled (16:9 Video)</strong>
+                <span class="rating-pill rating-low">2/5</span>
+              </div>
+              <p>Omitted the student, garbled the timer text to "2:0", and produced minimal motion.</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <p class="takeaway-box">
+          <strong>Key Observation:</strong> Text accuracy separated every model on the same prompt — only
+          Google Imagen rendered exact "25:00" digits, while faster open models dropped or garbled the timer.
+          On Turkish L1–L2 questions, every LLM understood the meaning, yet strict Turkish grading flagged
+          GPT-OSS 20B for answering two items in English.
+        </p>
+      </article>
+
+      <!-- 3C. 1in8b.life Analysis & Hugging Face Dataset Cards -->
+      <div class="archive-subgrid">
+        <article class="glass-panel archive-card">
+          <div class="card-top-meta">
+            <span class="mono-tag">DEPTH 760m</span>
+            <span class="card-category">Simulation Review</span>
+          </div>
+          <h3>1 in 8 Billion (<code>1in8b.life</code>)</h3>
+          <p>
+            Analysis of a zero-signup browser life simulation built on demographic data across 177
+            countries and territories (UN WPP 2024, WHO, World Bank Gini, UNESCO, UNICEF). Examines how
+            raw probability tables become readable year-by-year decision cards with keyboard-first flow.
+          </p>
+          <div class="card-links">
+            <a href="https://github.com/MahmutGok/nexa-fellowship-tasks/blob/main/week3/task5-1in8b-analysis.md" target="_blank" rel="noopener noreferrer" class="link-btn">Read Analysis ↗</a>
+          </div>
+        </article>
+
+        <article class="glass-panel archive-card">
+          <div class="card-top-meta">
+            <span class="mono-tag">DEPTH 890m</span>
+            <span class="card-category">Dataset · HF</span>
+          </div>
+          <h3>TurkishMMLU</h3>
+          <p>
+            Turkish high-school curriculum QA dataset covering 9 subjects (10k+ full items, 1,845 Hugging Face
+            test rows). Scored by exact-match accuracy to measure Turkish subject-level knowledge.
+          </p>
+          <div class="card-links">
+            <a href="https://huggingface.co/datasets/AYueksel/TurkishMMLU" target="_blank" rel="noopener noreferrer" class="link-btn">View Dataset ↗</a>
+          </div>
+        </article>
+
+        <article class="glass-panel archive-card">
+          <div class="card-top-meta">
+            <span class="mono-tag">DEPTH 940m</span>
+            <span class="card-category">Dataset · HF</span>
+          </div>
+          <h3>GSM8K</h3>
+          <p>
+            8,792 English grade-school math word problems (7,473 train / 1,319 test) evaluated via regex
+            exact match after <code>####</code>. Commonly studied alongside contamination checks such as GSM1k.
+          </p>
+          <div class="card-links">
+            <a href="https://huggingface.co/datasets/openai/gsm8k" target="_blank" rel="noopener noreferrer" class="link-btn">View Dataset ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ZONE 04: 1,000–4,000m · ABYSSAL TRENCH (Abyssopelagic)
+         Skills & Contact Black-Box Beacon
+    ================================================================ -->
+    <section id="zone-abyssal" class="depth-zone zone-abyssal" data-zone-index="3" data-depth-start="1000" data-depth-end="4000">
+      <div class="zone-header-tag">
+        <span class="zone-pill zone-pill-abyss">1,000–4,000m</span>
+        <span class="zone-meta">Abyssopelagic · Abyssal Trench · Skills &amp; Beacon</span>
+      </div>
+
+      <!-- Skills Panel -->
+      <article class="glass-panel skills-panel" aria-labelledby="skills-heading">
+        <div class="section-label-row">
+          <h2 id="skills-heading">Skills &amp; Core Coursework</h2>
+          <span class="mono-tag">1,800m · 181 ATA</span>
+        </div>
+        <p class="section-intro">
+          Tools, languages, and fundamentals I am actively studying and applying in coursework and small projects.
+        </p>
+        <ul class="skills-grid" aria-label="Technical skills">
+          <li class="skill-chip">Java</li>
+          <li class="skill-chip">Python</li>
+          <li class="skill-chip">JavaScript (ES6+)</li>
+          <li class="skill-chip">HTML5 &amp; CSS3</li>
+          <li class="skill-chip">Algorithms &amp; Data Structures</li>
+          <li class="skill-chip">Git &amp; GitHub</li>
+          <li class="skill-chip">Linux Basics</li>
+          <li class="skill-chip">Cybersecurity Fundamentals</li>
+          <li class="skill-chip">LLM Benchmarking &amp; Evals</li>
+          <li class="skill-chip">Machine Learning Basics</li>
+        </ul>
+      </article>
+
+      <!-- Black-Box Contact Beacon -->
+      <article class="glass-panel beacon-panel" aria-labelledby="contact-heading">
+        <div class="beacon-header">
+          <div class="beacon-pulse-wrap" aria-hidden="true">
+            <span class="beacon-ring"></span>
+            <span class="beacon-core"></span>
+          </div>
+          <div>
+            <p class="beacon-kicker">BLACK-BOX BEACON · 4,000m · 401.0 ATA</p>
+            <h2 id="contact-heading">Contact &amp; Surface Uplink</h2>
+          </div>
+        </div>
+        <p class="beacon-copy">
+          Found something interesting or want to talk about algorithms, open source, or student projects?
+          Reach out through any channel below.
+        </p>
+
+        <div class="contact-grid">
+          <a href="https://github.com/MahmutGok" target="_blank" rel="noopener noreferrer" class="contact-btn">
+            <span class="contact-channel">CODE</span>
+            <strong>GitHub ↗</strong>
+            <span class="contact-handle">@MahmutGok</span>
+          </a>
+          <a href="https://www.linkedin.com/in/mahmut-gok" target="_blank" rel="noopener noreferrer" class="contact-btn">
+            <span class="contact-channel">NETWORK</span>
+            <strong>LinkedIn ↗</strong>
+            <span class="contact-handle">/in/mahmut-gok</span>
+          </a>
+          <a href="https://huggingface.co/GokMahm0t" target="_blank" rel="noopener noreferrer" class="contact-btn">
+            <span class="contact-channel">MODELS &amp; DATA</span>
+            <strong>Hugging Face ↗</strong>
+            <span class="contact-handle">@GokMahm0t</span>
+          </a>
+          <a href="mailto:gokmahmut11@gmail.com" class="contact-btn contact-btn-email">
+            <span class="contact-channel">DIRECT</span>
+            <strong>Email →</strong>
+            <span class="contact-handle">gokmahmut11@gmail.com</span>
+          </a>
+        </div>
+
+        <div class="beacon-footer-actions">
+          <button type="button" id="surface-btn" class="btn btn-secondary">↑ Return to Surface (0m)</button>
+          <button type="button" id="beacon-ping-btn" class="btn btn-ghost">Emit Sonar Ping [P]</button>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <footer class="dive-footer">
+    <p>© 2026 Mahmut Gök · World 01: Abyssal Dive (0–4,000m)</p>
+  </footer>
+
+</body>
+</html>

@@ -3,53 +3,239 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mahmut Gök — Computer Engineering Student</title>
+  <title>Mahmut Gök — Portfolio Hub &amp; Theme Lab</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="shared/world-switcher.css">
+  <script src="shared/world-switcher.js" defer></script>
 </head>
 <body>
 
-  <header class="container">
-    <nav class="navbar">
-      <a href="#" class="logo">Mahmut Gök</a>
+  <header class="site-header">
+    <nav class="container navbar" aria-label="Main navigation">
+      <a href="#top" class="logo">Mahmut Gök <span class="logo-badge">00</span></a>
       <ul class="nav-links">
-        <li><a href="#about">About</a></li>
+        <li><a href="#worlds">Themes</a></li>
         <li><a href="#projects">Projects</a></li>
-        <li><a href="#week3">Week 3</a></li>
+        <li><a href="#labs">Labs</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
   </header>
 
-  <main class="container">
-    <section id="hero" class="hero">
+  <main id="top" class="container">
+    <!-- Hero Section -->
+    <section class="hero">
+      <p class="eyebrow">Portfolio Hub · Classic Minimal</p>
       <h1>Hi, I'm Mahmut Gök.</h1>
       <p class="subtitle">
-        1st-year Computer Engineering student learning Java, Python, and Machine Learning fundamentals.
-        Currently building practical web tools at Nexa Fellowship.
+        1st-year Computer Engineering student studying Java, Python, algorithms, and cybersecurity
+        fundamentals — and building clean, zero-dependency web applications.
+      </p>
+      <div class="hero-actions">
+        <a href="#worlds" class="btn btn-primary">Explore Theme Lab ↓</a>
+        <a href="projects/algolab/index.html" class="btn btn-secondary">Launch AlgoLab →</a>
+      </div>
+      <p class="shortcut-note">
+        Tip: Use the floating <strong>World Switcher</strong> in the bottom-right corner or press
+        <kbd>Alt+0</kbd>–<kbd>Alt+5</kbd> to jump between themes and AlgoLab.
       </p>
     </section>
 
-    <section id="about" class="section">
-      <h2>About</h2>
-      <p>
-        I started studying Computer Engineering to understand how software systems work under the hood,
-        not just how to write syntax. Right now, I am focusing on programming fundamentals,
-        Git workflows, evaluating LLM benchmarks, and building clean, working projects from scratch.
-      </p>
-      <p class="about-note">
-        During the Nexa Fellowship, I built and shipped my first standalone web application (StudySprint),
-        audited open-source desktop software (Nashi), and compared text/multimodal AI models using reproducible prompts.
-      </p>
+    <!-- Showcase Launcher: 4 Interactive Portfolio Worlds -->
+    <section id="worlds" class="section">
+      <div class="section-head">
+        <h2>Theme Lab — Interactive Worlds</h2>
+        <p class="section-intro">
+          The same portfolio facts reimagined as four distinct, zero-dependency front-end worlds.
+          Pick any card to launch it directly.
+        </p>
+      </div>
+
+      <div class="worlds-grid">
+        <!-- 01 · Abyssal Dive -->
+        <a href="themes/scuba/index.html" class="world-card world-scuba">
+          <div class="world-preview preview-scuba" aria-hidden="true">
+            <div class="pv-hud">
+              <span>DEPTH 142m</span>
+              <span>EAN32</span>
+            </div>
+            <div class="pv-sonar">
+              <span class="pv-ring r1"></span>
+              <span class="pv-ring r2"></span>
+              <span class="pv-ping-dot"></span>
+            </div>
+            <div class="pv-bubbles">
+              <span class="b1"></span>
+              <span class="b2"></span>
+              <span class="b3"></span>
+            </div>
+            <div class="pv-depth-scale">
+              <span>0m</span>
+              <span>40m</span>
+              <span>200m</span>
+              <span>4,000m</span>
+            </div>
+          </div>
+          <div class="world-body">
+            <div class="world-meta">
+              <span class="world-code">01 · Scuba Theme</span>
+              <span class="world-key">Alt+1</span>
+            </div>
+            <h3>Abyssal Dive</h3>
+            <p>
+              Ocean depth zones from 0–4,000m with a sticky dive computer HUD, rising bubbles,
+              bioluminescent snow, and a sonar ping trigger.
+            </p>
+            <span class="world-cta">Enter Abyssal Dive →</span>
+          </div>
+        </a>
+
+        <!-- 02 · Tactical Hangar -->
+        <a href="themes/bunker/index.html" class="world-card world-bunker">
+          <div class="world-preview preview-bunker" aria-hidden="true">
+            <div class="pv-split-wayne">
+              <span class="pv-tag amber">WAYNE // B1</span>
+              <div class="pv-plate"></div>
+              <div class="pv-plate short"></div>
+            </div>
+            <div class="pv-split-stark">
+              <span class="pv-tag cyan">STARK // PH</span>
+              <div class="pv-arc"></div>
+            </div>
+            <div class="pv-cmd-chip">/ Command Palette</div>
+          </div>
+          <div class="world-body">
+            <div class="world-meta">
+              <span class="world-code">02 · Dual-Mode HUD</span>
+              <span class="world-key">Alt+2</span>
+            </div>
+            <h3>Tactical Hangar</h3>
+            <p>
+              Switch live between Wayne Bunker (amber/obsidian) and Stark Penthouse (cyan/titanium),
+              with a freight elevator HUD and <code>/</code> command palette.
+            </p>
+            <span class="world-cta">Enter Tactical Hangar →</span>
+          </div>
+        </a>
+
+        <!-- 03 · Voyager Flight Deck -->
+        <a href="themes/orbital/index.html" class="world-card world-orbital">
+          <div class="world-preview preview-orbital" aria-hidden="true">
+            <div class="pv-stars"></div>
+            <div class="pv-planet"></div>
+            <div class="pv-orbit">
+              <span class="pv-craft"></span>
+            </div>
+            <div class="pv-telemetry">
+              <span>ALT 408 km</span>
+              <span>VEL 7.66 km/s</span>
+            </div>
+          </div>
+          <div class="world-body">
+            <div class="world-meta">
+              <span class="world-code">03 · Orbital Telemetry</span>
+              <span class="world-key">Alt+3</span>
+            </div>
+            <h3>Voyager Flight Deck</h3>
+            <p>
+              Anti-Gravity starfield canvas paired with an SVG orbital trajectory tracker,
+              mission sector waypoints, and flight telemetry readouts.
+            </p>
+            <span class="world-cta">Enter Flight Deck →</span>
+          </div>
+        </a>
+
+        <!-- 04 · Drafting Blueprint -->
+        <a href="themes/architect/index.html" class="world-card world-architect">
+          <div class="world-preview preview-architect" aria-hidden="true">
+            <div class="pv-vellum">
+              <span class="pv-sheet-tag">A3 · 1:50</span>
+              <div class="pv-crosshair"></div>
+            </div>
+            <div class="pv-crt">
+              <span class="pv-crt-tag">CRT // LIVE</span>
+              <svg class="pv-wave" viewBox="0 0 120 40" fill="none">
+                <path d="M0 20 Q15 4, 30 20 T60 20 T90 20 T120 20" stroke="#4ade80" stroke-width="2" />
+              </svg>
+            </div>
+          </div>
+          <div class="world-body">
+            <div class="world-meta">
+              <span class="world-code">04 · Dual Drafting Mode</span>
+              <span class="world-key">Alt+4</span>
+            </div>
+            <h3>Drafting Blueprint</h3>
+            <p>
+              Vellum architectural engineering drawing mode paired with a Night CRT oscilloscope
+              canvas and clean technical drafting typography.
+            </p>
+            <span class="world-cta">Enter Blueprint →</span>
+          </div>
+        </a>
+      </div>
     </section>
 
+    <!-- Featured Project + Projects Grid -->
     <section id="projects" class="section">
-      <h2>Projects</h2>
-      <div class="project-grid">
-        <article class="card">
-          <h3>StudySprint — Pomodoro &amp; Task Timer</h3>
+      <div class="section-head">
+        <h2>Projects</h2>
+        <p class="section-intro">
+          Zero-dependency web applications and open-source analysis notes built with plain HTML, CSS, and JavaScript.
+        </p>
+      </div>
+
+      <!-- Featured Project Spotlight: AlgoLab -->
+      <article class="spotlight-card">
+        <div class="spotlight-content">
+          <div class="spotlight-badges">
+            <span class="badge-featured">★ Featured Project</span>
+            <span class="badge-key">Alt+5</span>
+          </div>
+          <h3>AlgoLab — Interactive Pathfinding &amp; Sorting Studio</h3>
           <p>
-            A focused study timer with preset/custom durations (1–180 min), strict input validation,
+            A standalone client-side visualizer for learning graph traversal and sorting step by step.
+            Draw walls or weighted terrain (cost 5), drag start/target nodes, generate mazes,
+            single-step through frames with <strong>Step +1</strong>, toggle Web Audio pitch tones,
+            and read bilingual EN/TR mentor notes alongside Big-O complexity cards.
+          </p>
+          <div class="tag-row">
+            <span>A* / Dijkstra / BFS / DFS</span>
+            <span>Quick / Merge / Insertion / Selection / Bubble</span>
+            <span>EN / TR Notes</span>
+            <span>Vanilla JS</span>
+          </div>
+          <div class="card-links">
+            <a href="projects/algolab/index.html" class="btn btn-primary btn-sm">Open AlgoLab Studio →</a>
+          </div>
+        </div>
+
+        <!-- Pure CSS Mini Visual Preview (AlgoLab motif) -->
+        <div class="spotlight-visual" aria-hidden="true">
+          <div class="mini-grid">
+            <span class="c start"></span><span class="c path"></span><span class="c path"></span><span class="c wall"></span><span class="c"></span>
+            <span class="c vis"></span><span class="c vis"></span><span class="c path"></span><span class="c wall"></span><span class="c"></span>
+            <span class="c"></span><span class="c weight"></span><span class="c path"></span><span class="c path"></span><span class="c end"></span>
+          </div>
+          <div class="mini-bars">
+            <span style="height: 36%"></span>
+            <span style="height: 62%"></span>
+            <span class="bar-active" style="height: 48%"></span>
+            <span class="bar-swap" style="height: 84%"></span>
+            <span style="height: 28%"></span>
+            <span style="height: 70%"></span>
+            <span class="bar-done" style="height: 92%"></span>
+            <span class="bar-done" style="height: 100%"></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Other Canonical Projects -->
+      <div class="project-grid two-col">
+        <article class="card">
+          <h3>StudySprint — Pomodoro &amp; Session Task Timer</h3>
+          <p>
+            A focused study timer with preset and custom durations (1–180 min), strict input validation,
             browser-persisted session tasks, light/dark theme toggle, and keyboard shortcuts (Space / R).
           </p>
           <div class="tag-row">
@@ -60,17 +246,13 @@
             <span>Web Audio API</span>
           </div>
           <div class="card-links">
-            <a href="https://study-sprint-tan.vercel.app" target="_blank" rel="noopener noreferrer">
-              Live Demo →
-            </a>
-            <a href="https://github.com/MahmutGok/study-sprint" target="_blank" rel="noopener noreferrer">
-              View on GitHub →
-            </a>
+            <a href="https://study-sprint-tan.vercel.app" target="_blank" rel="noopener noreferrer">Live Demo →</a>
+            <a href="https://github.com/MahmutGok/study-sprint" target="_blank" rel="noopener noreferrer">GitHub →</a>
           </div>
         </article>
 
         <article class="card">
-          <h3>Nashi App — Open-Source Fork &amp; Review</h3>
+          <h3>Nashi App — Open-Source Desktop Toolkit Audit &amp; Fork</h3>
           <p>
             Tested and reviewed Orkun Işıtmak's open-source offline file toolkit (Windows x64 .NET 10 / WPF),
             analyzing its AI-assisted PR workflow, regression test practices, and release packaging.
@@ -82,49 +264,57 @@
             <span>Git Fork</span>
           </div>
           <div class="card-links">
-            <a href="https://github.com/MahmutGok/nashi-app" target="_blank" rel="noopener noreferrer">
-              My Fork →
-            </a>
-            <a href="https://github.com/orkunisitmak/nashi-app" target="_blank" rel="noopener noreferrer">
-              Upstream Repo →
-            </a>
-            <a href="https://github.com/MahmutGok/nexa-fellowship-tasks/blob/main/week3/task1-nashi-analysis.md" target="_blank" rel="noopener noreferrer">
-              Analysis Notes →
-            </a>
-          </div>
-        </article>
-
-        <article class="card">
-          <h3>Nexa Fellowship Tasks</h3>
-          <p>
-            Weekly engineering notes covering Git workflows, open-source reviews, LLM evaluation design,
-            TurkishMMLU &amp; GSM8K benchmark analyses, and game mechanics teardown (1in8b.life).
-          </p>
-          <div class="tag-row">
-            <span>Git</span>
-            <span>LLM Evals</span>
-            <span>Documentation</span>
-          </div>
-          <div class="card-links">
-            <a href="https://github.com/MahmutGok/nexa-fellowship-tasks" target="_blank" rel="noopener noreferrer">
-              View on GitHub →
-            </a>
+            <a href="https://github.com/MahmutGok/nashi-app" target="_blank" rel="noopener noreferrer">My Fork →</a>
+            <a href="https://github.com/orkunisitmak/nashi-app" target="_blank" rel="noopener noreferrer">Upstream →</a>
+            <a href="https://github.com/MahmutGok/nexa-fellowship-tasks/blob/main/week3/task1-nashi-analysis.md" target="_blank" rel="noopener noreferrer">Analysis Notes →</a>
           </div>
         </article>
       </div>
     </section>
 
-    <section id="week3" class="section">
-      <h2>Week 3 — Benchmarks &amp; Research</h2>
-      <p class="section-intro">
-        Open-source review, LLM benchmark analysis, and cross-model prompt evaluation outputs.
-      </p>
+    <!-- About Section -->
+    <section id="about" class="section">
+      <h2>About</h2>
+      <div class="prose">
+        <p>
+          I started studying Computer Engineering to understand how software systems work under the hood,
+          not just how to write syntax. Right now, I focus on Java, Python, algorithms and data structures,
+          cybersecurity fundamentals, and building small, dependable web apps without heavy frameworks.
+        </p>
+        <p>
+          My past NEXA Fellowship work (preserved below in the Labs &amp; Research Archive) gave me hands-on
+          practice shipping StudySprint, auditing an open-source desktop repository, and designing reproducible
+          text and multimodal AI evaluation prompts.
+        </p>
+      </div>
+    </section>
 
-      <div class="week3-block">
-        <h3>Prompt Benchmark (Task 3)</h3>
+    <!-- Preserved NEXA Week 3: Labs & Research Archive -->
+    <section id="labs" class="section">
+      <div class="section-head">
+        <h2>Labs &amp; Research Archive</h2>
+        <p class="section-intro">
+          Preserved evaluation outputs from earlier NEXA Week 3 labs — Turkish LLM benchmarking,
+          multimodal prompt testing, and software/dataset reviews.
+        </p>
+      </div>
+
+      <!-- Filter Tabs (Sekmeli Filtreleme) -->
+      <div class="tab-bar" role="tablist" aria-label="Filter research archive">
+        <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-filter="all">All</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter="benchmarks">Benchmarks</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter="multimodal">Multimodal</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter="reviews">Reviews</button>
+      </div>
+
+      <!-- Group: Benchmarks -->
+      <div class="lab-block" data-lab-group="benchmarks">
+        <h3>MIHENK Turkish Prompt Benchmark (5 Models · 10 Items)</h3>
         <p class="muted-small">
-          Reference benchmark: <a href="https://github.com/gorkemergune/mihenk-benchmark" target="_blank" rel="noopener noreferrer">MIHENK (quiz_public_tr.md — 10 items)</a> ·
-          Text models evaluated under identical prompt &amp; formatting constraints.
+          Reference benchmark:
+          <a href="https://github.com/gorkemergune/mihenk-benchmark" target="_blank" rel="noopener noreferrer">MIHENK (quiz_public_tr.md)</a>
+          · Full write-up:
+          <a href="https://github.com/MahmutGok/nexa-fellowship-tasks/blob/main/week3/task3-benchmark-results.md" target="_blank" rel="noopener noreferrer">task3-benchmark-results.md</a>
         </p>
         <div class="table-wrap">
           <table class="bench-table">
@@ -133,7 +323,7 @@
                 <th>Model</th>
                 <th>Accuracy</th>
                 <th>Time</th>
-                <th>Format Compliance</th>
+                <th>Format</th>
                 <th>Notes</th>
               </tr>
             </thead>
@@ -143,7 +333,7 @@
                 <td>8/10 strict (10/10 semantic)</td>
                 <td>4.86s</td>
                 <td>Full</td>
-                <td>Free · Strict format followed; answered Q2 ("hypothesis") &amp; Q4 ("mitochondria") in English despite Turkish prompt.</td>
+                <td>Answered Q2 ("hypothesis") &amp; Q4 ("mitochondria") in English despite Turkish prompt.</td>
               </tr>
               <tr>
                 <td>Gemini Flash-Lite</td>
@@ -157,103 +347,106 @@
                 <td>10/10</td>
                 <td>~8s</td>
                 <td>Full</td>
-                <td>10/10 exact Turkish answers; strictly respected short-answer constraint.</td>
+                <td>10/10 exact Turkish answers; respected short-answer constraint.</td>
               </tr>
               <tr>
                 <td>Gemini Pro</td>
                 <td>10/10</td>
                 <td>~44s</td>
                 <td>Full</td>
-                <td>10/10 exact Turkish answers; highest latency overhead on straightforward L1–L2 items.</td>
+                <td>Higher latency on straightforward L1–L2 items.</td>
               </tr>
               <tr>
                 <td>Gemini 4 Neon (Reasoning)</td>
                 <td>10/10</td>
                 <td>~72s</td>
                 <td>Full</td>
-                <td>10/10 exact Turkish answers; deepest reasoning added 24x latency over Flash-Lite without extra gain on short L1–L2 items.</td>
+                <td>24x latency vs Flash-Lite without extra gain on short L1–L2 items.</td>
               </tr>
             </tbody>
           </table>
         </div>
       </div>
 
-      <div class="week3-block">
-        <h3>Multimodal Image &amp; Video Benchmark (16:9)</h3>
+      <!-- Group: Multimodal -->
+      <div class="lab-block" data-lab-group="multimodal">
+        <h3>Multimodal Image &amp; Video Gallery (16:9)</h3>
         <p class="muted-small">
           Fixed prompt: <em>"A first-year computer engineering student studying late at night at a minimalist wooden desk, laptop showing code, glowing digital Pomodoro timer reading '25:00', warm amber desk lamp, rain on dark window, cinematic realism, 16:9."</em>
         </p>
         <div class="media-grid">
           <figure class="media-card">
-            <img src="assets/week3/img-google-nano-banana.jpg" alt="Google Imagen / Nano Banana 16:9 study desk output">
+            <img src="assets/week3/img-google-nano-banana.jpg" alt="Google Imagen / Nano Banana 16:9 study desk output" loading="lazy">
             <figcaption>
-              <strong>Photo 1 · Google Imagen / Nano Banana (Best · 5/5)</strong> — Crisp "25:00" digital timer, readable code on laptop, warm amber lamp, dark rainy window, natural hands and anatomy.
+              <strong>Google Imagen / Nano Banana · 5/5 (Best)</strong> — Crisp "25:00" timer, readable code on laptop, warm amber lamp, rainy dark window.
             </figcaption>
           </figure>
           <figure class="media-card">
-            <img src="assets/week3/img-flux-schnell.webp" alt="Black Forest Labs FLUX.1-schnell 16:9 study desk output">
+            <img src="assets/week3/img-flux-schnell.webp" alt="Black Forest Labs FLUX.1-schnell 16:9 study desk output" loading="lazy">
             <figcaption>
-              <strong>Photo 2 · FLUX.1-schnell (5.51s · 4/5)</strong> — Cinematic lighting, real code on laptop, rainy night window, clean hands; however, it completely omitted the "25:00" Pomodoro timer.
+              <strong>FLUX.1-schnell · 4/5</strong> — Strong lighting and atmosphere with code on laptop, but omitted the "25:00" Pomodoro timer.
             </figcaption>
           </figure>
           <figure class="media-card">
-            <img src="assets/week3/img-sd35-turbo.webp" alt="Stability AI SD 3.5 Large Turbo 16:9 study desk output">
+            <img src="assets/week3/img-sd35-turbo.webp" alt="Stability AI SD 3.5 Large Turbo 16:9 study desk output" loading="lazy">
             <figcaption>
-              <strong>Photo 3 · Stable Diffusion 3.5 Large Turbo (5.34s · 3/5)</strong> — Warm lamp and laptop present, but the timer text garbled into "6:0" instead of "25:00" and the screen faces away.
+              <strong>SD 3.5 Large Turbo · 3/5</strong> — Warm lamp and laptop present, but timer text garbled to "6:0" and screen faces away.
             </figcaption>
           </figure>
           <figure class="media-card">
-            <img src="assets/week3/img-nvidia-sana.jpg" alt="NVIDIA SANA 16:9 study desk output">
+            <img src="assets/week3/img-nvidia-sana.jpg" alt="NVIDIA SANA 16:9 study desk output" loading="lazy">
             <figcaption>
-              <strong>Photo 4 · NVIDIA SANA (4.07s · Weakest · 1.5/5)</strong> — Fast and free, but blurry render, no laptop/code, no "25:00" timer, daylight window instead of night rain, minor hand distortion.
+              <strong>NVIDIA SANA · 1.5/5 (Weakest)</strong> — Blurry render, missing laptop/code and timer, daylight window instead of night rain.
             </figcaption>
           </figure>
         </div>
 
-        <h4 class="sub-heading">Video Outputs (16:9 · 3s)</h4>
-        <div class="media-grid">
+        <h4 class="sub-heading">Video Output (16:9 · 3s)</h4>
+        <div class="media-grid video-row">
           <figure class="media-card">
             <video controls muted playsinline preload="metadata">
               <source src="assets/week3/vid-ltx-video.mp4" type="video/mp4">
               Your browser does not support HTML5 video.
             </video>
             <figcaption>
-              <strong>Video 1 · Lightricks LTX-Video Distilled (10s render · 2/5)</strong> — Rendered wooden desk, warm lamp, and laptop, but omitted the student, garbled screen text ("2:0" instead of "25:00"), and produced minimal motion.
+              <strong>Lightricks LTX-Video Distilled · 2/5</strong> — Wooden desk, lamp, and laptop rendered, but omitted the student, garbled "2:0", and produced minimal motion.
             </figcaption>
           </figure>
         </div>
+
         <p class="bench-commentary">
-          <strong>Key Takeaway:</strong> On 10 Turkish MIHENK L1–L2 items, every model understood the questions semantically, yet exact-match Turkish evaluation caught a real regression in GPT-OSS 20B (answering Q2 and Q4 in English), while smaller Gemini Flash-Lite matched larger models in 3 seconds. On image generation, prompt adherence diverged sharply on text rendering ("25:00"): only Google Imagen rendered the exact digits, FLUX.1-schnell nailed atmosphere but skipped the timer, SD 3.5 garbled it to "6:0", and NVIDIA SANA lost both laptop and timer. On fast open text-to-video (LTX-Video Distilled), text fidelity and scene motion remained noticeably behind image models.
+          <strong>Takeaway:</strong> Exact-match Turkish evaluation caught a language regression in GPT-OSS 20B (Q2 &amp; Q4 in English), while Gemini Flash-Lite matched heavier models in ~3s. On image generation, only Google Imagen rendered exact "25:00" text reliably; open fast video (LTX-Video Distilled) lagged noticeably on text fidelity and motion.
         </p>
       </div>
 
-      <div class="week3-block">
-        <h3>Game Mechanics Analysis (Task 5 · 1in8b.life)</h3>
-        <article class="card compact">
-          <h4>1 in 8 Billion (<code>1in8b.life</code> v0.10.60 beta)</h4>
-          <p>
-            Zero-signup browser life simulation backed by real demographic statistics from 177 countries and territories
-            (UN WPP 2024, WHO, World Bank Gini, UNESCO, UNICEF). Translates raw probabilities into year-by-year decision cards,
-            keyboard-first controls (<code>Space</code>, <code>1–6</code>), and transparent AI-assisted development.
-          </p>
-          <a href="https://github.com/MahmutGok/nexa-fellowship-tasks/blob/main/week3/task5-1in8b-analysis.md" target="_blank" rel="noopener noreferrer">Read Full 1-Page Analysis →</a>
-        </article>
-      </div>
-
-      <div class="week3-block">
-        <h3>Dataset Reviews (Task 7 · Hugging Face)</h3>
+      <!-- Group: Reviews -->
+      <div class="lab-block" data-lab-group="reviews">
+        <h3>App Analysis &amp; Dataset Reviews</h3>
         <div class="project-grid two-col">
+          <article class="card compact">
+            <h4>1 in 8 Billion (<code>1in8b.life</code>)</h4>
+            <p>
+              Zero-signup browser life simulation backed by demographic statistics across 177 countries and
+              territories (UN WPP 2024, WHO, World Bank Gini, UNESCO, UNICEF). Translates probabilities into
+              decision cards with keyboard-first controls (<code>Space</code>, <code>1–6</code>).
+            </p>
+            <a href="https://github.com/MahmutGok/nexa-fellowship-tasks/blob/main/week3/task5-1in8b-analysis.md" target="_blank" rel="noopener noreferrer">Read Full Analysis →</a>
+          </article>
+
           <article class="card compact">
             <h4>TurkishMMLU</h4>
             <p>
-              Turkish high-school curriculum QA (9 subjects, 10k+ full / 1,845 HF test rows). Exact-match accuracy; GPT-4o 83.1% (5-shot), Social Sciences near saturation (95.3%).
+              Turkish high-school curriculum QA (9 subjects, 10k+ full / 1,845 Hugging Face test rows).
+              Exact-match accuracy; GPT-4o 83.1% (5-shot), Social Sciences near saturation (95.3%).
             </p>
             <a href="https://huggingface.co/datasets/AYueksel/TurkishMMLU" target="_blank" rel="noopener noreferrer">View on Hugging Face →</a>
           </article>
+
           <article class="card compact">
             <h4>GSM8K</h4>
             <p>
-              8,792 English grade-school math problems (7,473 train / 1,319 test). Regex exact match after <code>####</code>. Saturated at 95–99% with known contamination (drops on GSM1k).
+              8,792 English grade-school math problems (7,473 train / 1,319 test). Regex exact match after
+              <code>####</code>. Saturated at 95–99% with known contamination concerns (drops on GSM1k).
             </p>
             <a href="https://huggingface.co/datasets/openai/gsm8k" target="_blank" rel="noopener noreferrer">View on Hugging Face →</a>
           </article>
@@ -261,21 +454,27 @@
       </div>
     </section>
 
+    <!-- Skills Section -->
     <section id="skills" class="section">
       <h2>Skills &amp; Learning</h2>
       <ul class="skills-list">
         <li>Java</li>
         <li>Python</li>
+        <li>JavaScript (ES6+)</li>
+        <li>HTML5 &amp; CSS3</li>
+        <li>Algorithms &amp; Data Structures</li>
         <li>Git &amp; GitHub</li>
-        <li>HTML &amp; CSS</li>
-        <li>JavaScript (Basics)</li>
-        <li>Machine Learning (Basics)</li>
+        <li>Linux Basics</li>
+        <li>Cybersecurity Fundamentals</li>
+        <li>LLM Benchmarking &amp; Evals</li>
+        <li>Machine Learning Basics</li>
       </ul>
     </section>
 
+    <!-- Contact Section -->
     <section id="contact" class="section">
       <h2>Contact</h2>
-      <p>You can reach me through the links below:</p>
+      <p class="section-intro">You can reach me through any of the links below:</p>
       <div class="contact-links">
         <a href="https://github.com/MahmutGok" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.linkedin.com/in/mahmut-gok" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -286,8 +485,57 @@
   </main>
 
   <footer class="container footer">
-    <p>© 2026 Mahmut Gök</p>
+    <p>© 2026 Mahmut Gök · Built with plain HTML, CSS &amp; JavaScript</p>
   </footer>
+
+  <!-- Lightweight inline tab filter controller (Arşiv filtre sekmeleri) -->
+  <script>
+    (function () {
+      "use strict";
+      const tabs = Array.from(document.querySelectorAll(".tab-btn[data-filter]"));
+      const groups = Array.from(document.querySelectorAll("[data-lab-group]"));
+
+      if (!tabs.length || !groups.length) {
+        return;
+      }
+
+      function applyFilter(filterKey) {
+        tabs.forEach(function (btn) {
+          const isMatch = btn.getAttribute("data-filter") === filterKey;
+          btn.classList.toggle("is-active", isMatch);
+          btn.setAttribute("aria-selected", String(isMatch));
+        });
+
+        groups.forEach(function (group) {
+          const groupKey = group.getAttribute("data-lab-group");
+          const show = filterKey === "all" || groupKey === filterKey;
+          if (show) {
+            group.removeAttribute("hidden");
+          } else {
+            group.setAttribute("hidden", "");
+          }
+        });
+      }
+
+      tabs.forEach(function (btn, index) {
+        btn.addEventListener("click", function () {
+          applyFilter(btn.getAttribute("data-filter"));
+        });
+
+        // Arrow-key navigation between tabs (Klavye ile sekme geçişi)
+        btn.addEventListener("keydown", function (event) {
+          if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") {
+            return;
+          }
+          event.preventDefault();
+          const step = event.key === "ArrowRight" ? 1 : -1;
+          const nextIndex = (index + step + tabs.length) % tabs.length;
+          tabs[nextIndex].focus();
+          applyFilter(tabs[nextIndex].getAttribute("data-filter"));
+        });
+      });
+    })();
+  </script>
 
 </body>
 </html>
