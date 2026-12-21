@@ -841,9 +841,17 @@
       recoilZ: 0,
       recoilVz: 0,
       breathPhase: 0,
+      gazeX: 0,
+      gazeY: 0,
       blinkTimer: 2.8,
       isBlinking: false,
     };
+
+    function getBodyElevation() {
+      const speed = Math.hypot(body.vx, body.vy);
+      const bobAmp = reducedMotion ? 0 : speed < 14 ? 1.2 : 1.75;
+      return config.bodyElevation + body.recoilZ + Math.sin(body.breathPhase) * bobAmp;
+    }
 
     const target = {
       x: startX + 20,
@@ -1273,8 +1281,8 @@
       const motionFactor = reducedMotion ? 0.45 : 1.0;
       const speedScale = clamp(config.speed, 0.25, 3.0) * motionFactor;
       const maxSpeed = 240 * speedScale;
-      const stiffness = 10.5 * speedScale;
-      const damping = 6.8 * Math.sqrt(speedScale);
+      const stiffness = 10.2 * speedScale;
+      const damping = 7.2 * Math.sqrt(speedScale);
 
       const dx = desiredX - body.x;
       const dy = desiredY - body.y;
@@ -1284,10 +1292,10 @@
       let ax = dx * stiffness - body.vx * damping;
       let ay = dy * stiffness - body.vy * damping;
 
-      // Gentle deadzone stop when right on cursor target
+      // Gentle deadzone settle when right on cursor target
       if (dist < 10 && config.mode === "cursor") {
-        ax = -body.vx * 11;
-        ay = -body.vy * 11;
+        ax = -body.vx * 11.5;
+        ay = -body.vy * 11.5;
       }
 
       body.vx += ax * dt;
@@ -1306,20 +1314,52 @@
       // Smooth heading follows velocity (or target angle when nearly stationary)
       if (curSpeed > 18) {
         const moveAngle = Math.atan2(body.vy, body.vx);
-        body.angle = lerpAngle(body.angle, moveAngle, clamp(dt * 7.5, 0, 1));
+        body.angle = lerpAngle(body.angle, moveAngle, clamp(dt * 7.2, 0, 1));
       } else if (dist > 28) {
         const lookAngle = Math.atan2(dy, dx);
-        body.angle = lerpAngle(body.angle, lookAngle, clamp(dt * 3.0, 0, 1));
+        body.angle = lerpAngle(body.angle, lookAngle, clamp(dt * 3.2, 0, 1));
       }
 
+      // Smooth optical eye gaze tracking in body-local space
+      const lookX =
+        config.mode === "links" && currentLinkTarget
+          ? currentLinkTarget.docX
+          : config.mode === "roam" && roamTarget
+          ? roamTarget.x
+          : desiredX;
+      const lookY =
+        config.mode === "links" && currentLinkTarget
+          ? currentLinkTarget.docY
+          : config.mode === "roam" && roamTarget
+          ? roamTarget.y
+          : desiredY;
+      const gx = lookX - body.x;
+      const gy = lookY - body.y;
+      const gDist = Math.hypot(gx, gy);
+      let targetGazeX = 0;
+      let targetGazeY = 0;
+      if (gDist > 8) {
+        const cosA = Math.cos(-body.angle);
+        const sinA = Math.sin(-body.angle);
+        const localX = (gx * cosA - gy * sinA) / gDist;
+        const localY = (gx * sinA + gy * cosA) / gDist;
+        targetGazeX = clamp(localX, -1, 1);
+        targetGazeY = clamp(localY, -1, 1);
+      }
+      const gazeRate = clamp(dt * 9.5, 0, 1);
+      body.gazeX = lerp(body.gazeX, targetGazeX, gazeRate);
+      body.gazeY = lerp(body.gazeY, targetGazeY, gazeRate);
+
       // Subtle vertical landing recoil spring (adım basma yaylanması)
-      const recoilAcc = -body.recoilZ * 150 - body.recoilVz * 14;
+      const recoilAcc = -body.recoilZ * 145 - body.recoilVz * 15.5;
       body.recoilVz += recoilAcc * dt;
       body.recoilZ += body.recoilVz * dt;
       body.recoilZ = clamp(body.recoilZ, -10, 6);
 
-      // Idle breathing & eye blinking
-      body.breathPhase += dt * (reducedMotion ? 1.1 : 2.5);
+      // Idle breathing & eye blinking (disabled bob under reduced motion)
+      if (!reducedMotion) {
+        body.breathPhase += dt * (curSpeed < 14 ? 2.1 : 3.4);
+      }
       body.blinkTimer -= dt;
       if (body.blinkTimer <= 0) {
         body.isBlinking = !body.isBlinking;
@@ -1544,10 +1584,7 @@
       const speedFactor = clamp(config.speed, 0.25, 3.0) * (reducedMotion ? 0.55 : 1.0);
       const baseStepThreshold = 34 * clamp(config.limbScale, 0.7, 1.5);
       const velocityLeadTime = clamp(0.14 / Math.max(0.5, speedFactor * 0.5), 0.08, 0.28);
-      const elevation =
-        config.bodyElevation +
-        body.recoilZ +
-        Math.sin(body.breathPhase) * (reducedMotion ? 0.8 : 2.1);
+      const elevation = getBodyElevation();
 
       // 1. Advance currently stepping legs
       const steppingLegs = [];
@@ -1860,37 +1897,103 @@
       ctx.restore();
     }
 
+    /**
+     * Draw a smooth tapered mechanical limb capsule from (x1,y1,r1) to (x2,y2,r2).
+     */
+    function traceTaperedSegment(x1, y1, r1, x2, y2, r2) {
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const len = Math.hypot(dx, dy);
+      if (len < 0.001) {
+        ctx.beginPath();
+        ctx.arc(x1, y1, Math.max(r1, r2), 0, Math.PI * 2);
+        return;
+      }
+      const angle = Math.atan2(dy, dx);
+      ctx.beginPath();
+      ctx.arc(x1, y1, r1, angle + Math.PI * 0.5, angle - Math.PI * 0.5, false);
+      ctx.arc(x2, y2, r2, angle - Math.PI * 0.5, angle + Math.PI * 0.5, false);
+      ctx.closePath();
+    }
+
     function drawShadows(origin) {
-      const elevation = Math.max(8, config.bodyElevation + body.recoilZ);
+      const elevation = Math.max(6, getBodyElevation());
       const scale = clamp(config.limbScale, 0.65, 1.6);
+      const elevRatio = clamp(elevation / 44, 0.15, 1.25);
 
       ctx.save();
-      // Chassis ground shadow at z = 0
-      const shadowCenter = toScreen(body.x + 2, body.y + 4, 0, origin);
+      // Chassis ground shadow dynamically scaled by hover elevation (z)
+      const shadowOffsetX = 2 + elevation * 0.22;
+      const shadowOffsetY = 4 + elevation * 0.34;
+      const shadowCenter = toScreen(
+        body.x + shadowOffsetX,
+        body.y + shadowOffsetY,
+        0,
+        origin
+      );
+      const shadowAlpha = (palette.isLight ? 0.2 : 0.42) * (1.05 - elevRatio * 0.32);
+
       ctx.save();
       ctx.translate(shadowCenter.x, shadowCenter.y);
       ctx.rotate(body.angle);
-      ctx.fillStyle = palette.shadow;
+      ctx.fillStyle = hexToRgba("#020617", clamp(shadowAlpha, 0.1, 0.48));
       ctx.beginPath();
-      ctx.ellipse(-6 * scale, 0, (24 + elevation * 0.25) * scale, (14 + elevation * 0.14) * scale, 0, 0, Math.PI * 2);
+      ctx.ellipse(
+        -5.5 * scale,
+        0,
+        (23 + elevation * 0.38) * scale,
+        (13.5 + elevation * 0.22) * scale,
+        0,
+        0,
+        Math.PI * 2
+      );
       ctx.fill();
       ctx.restore();
 
-      // Soft leg ground shadow lines
-      ctx.strokeStyle = hexToRgba("#020617", palette.isLight ? 0.14 : 0.28);
+      // Elevation-scaled leg shadows + lifting claw contact dots at z = 0
+      const baseLegAlpha = palette.isLight ? 0.16 : 0.3;
       ctx.lineCap = "round";
       for (let i = 0; i < legs.length; i += 1) {
-        const s = legs[i].solved;
+        const leg = legs[i];
+        const s = leg.solved;
         if (!s) continue;
-        const hp = toScreen(s.hip.x, s.hip.y, 0, origin);
-        const kp = toScreen(s.knee.x, s.knee.y, 0, origin);
-        const fp = toScreen(s.foot.x, s.foot.y, 0, origin);
-        ctx.lineWidth = 3.2 * scale;
+
+        const footLiftRatio = clamp(s.foot.z / Math.max(12, config.stepHeight), 0, 1);
+        const avgZ = (s.hip.z + s.knee.z + s.foot.z) / 3;
+        const heightFade = clamp(1 - avgZ / 95, 0.35, 1);
+
+        const hp = toScreen(s.hip.x + s.hip.z * 0.12, s.hip.y + s.hip.z * 0.18, 0, origin);
+        const kp = toScreen(s.knee.x + s.knee.z * 0.12, s.knee.y + s.knee.z * 0.18, 0, origin);
+        const fp = toScreen(s.foot.x + s.foot.z * 0.12, s.foot.y + s.foot.z * 0.18, 0, origin);
+
+        // Femur ground shadow
+        ctx.strokeStyle = hexToRgba("#020617", baseLegAlpha * heightFade);
+        ctx.lineWidth = (2.8 + elevation * 0.04) * scale;
         ctx.beginPath();
         ctx.moveTo(hp.x, hp.y);
         ctx.lineTo(kp.x, kp.y);
+        ctx.stroke();
+
+        // Tibia ground shadow (softens as foot lifts during swing)
+        ctx.strokeStyle = hexToRgba(
+          "#020617",
+          baseLegAlpha * heightFade * (1 - footLiftRatio * 0.4)
+        );
+        ctx.lineWidth = (2.0 + footLiftRatio * 1.4) * scale;
+        ctx.beginPath();
+        ctx.moveTo(kp.x, kp.y);
         ctx.lineTo(fp.x, fp.y);
         ctx.stroke();
+
+        // Claw ground contact shadow ellipse (sharp when planted, softer when lifted)
+        const clawShadowR = (2.6 + footLiftRatio * 2.8) * scale;
+        ctx.fillStyle = hexToRgba(
+          "#020617",
+          (palette.isLight ? 0.2 : 0.36) * (1 - footLiftRatio * 0.58)
+        );
+        ctx.beginPath();
+        ctx.ellipse(fp.x, fp.y, clawShadowR * 1.2, clawShadowR * 0.85, 0, 0, Math.PI * 2);
+        ctx.fill();
       }
       ctx.restore();
     }
@@ -1898,7 +2001,7 @@
     function drawLegs(origin) {
       const scale = clamp(config.limbScale, 0.65, 1.6);
 
-      // Draw far/back-half legs cleanly (all ordered by screen hip Y for depth)
+      // Depth-sort legs by hip Y so overlapping limbs layer naturally
       const ordered = legs.slice().sort(function (a, b) {
         return (a.solved ? a.solved.hip.y : 0) - (b.solved ? b.solved.hip.y : 0);
       });
@@ -1918,65 +2021,108 @@
           ctx.strokeStyle = hexToRgba(palette.primary, 0.52);
           ctx.lineWidth = 1.2;
           ctx.beginPath();
-          ctx.arc(fp.x, fp.y, 4.2, 0, Math.PI * 2);
+          ctx.arc(fp.x, fp.y, 4.4 * Math.min(1.2, scale), 0, Math.PI * 2);
           ctx.stroke();
           ctx.restore();
         }
 
-        // Femur segment (L1) — darker armored casing + crisp specular edge
         ctx.save();
-        ctx.lineCap = "round";
-        ctx.lineJoin = "round";
 
-        ctx.strokeStyle = config.xray
-          ? hexToRgba(palette.secondary, 0.92)
-          : palette.legOuter;
-        ctx.lineWidth = (config.xray ? 2.4 : 5.4) * scale;
-        ctx.beginPath();
-        ctx.moveTo(hp.x, hp.y);
-        ctx.lineTo(kp.x, kp.y);
-        ctx.stroke();
+        if (config.xray) {
+          // Faint silhouette under crisp X-Ray bone vectors
+          traceTaperedSegment(hp.x, hp.y, 3.0 * scale, kp.x, kp.y, 2.0 * scale);
+          ctx.fillStyle = hexToRgba(palette.secondary, 0.14);
+          ctx.fill();
 
-        if (!config.xray) {
-          ctx.strokeStyle = palette.legInner;
-          ctx.lineWidth = 1.8 * scale;
+          traceTaperedSegment(kp.x, kp.y, 1.9 * scale, fp.x, fp.y, 0.8 * scale);
+          ctx.fillStyle = hexToRgba(palette.primary, 0.14);
+          ctx.fill();
+
+          ctx.lineCap = "round";
+          ctx.strokeStyle = hexToRgba(palette.secondary, 0.95);
+          ctx.lineWidth = 2.2 * scale;
           ctx.beginPath();
           ctx.moveTo(hp.x, hp.y);
           ctx.lineTo(kp.x, kp.y);
           ctx.stroke();
-        }
 
-        // Tibia segment (L2) — slender claw strut
-        ctx.strokeStyle = config.xray
-          ? hexToRgba(palette.primary, 0.95)
-          : palette.legOuter;
-        ctx.lineWidth = (config.xray ? 2.0 : 3.8) * scale;
-        ctx.beginPath();
-        ctx.moveTo(kp.x, kp.y);
-        ctx.lineTo(fp.x, fp.y);
-        ctx.stroke();
-
-        if (!config.xray) {
-          ctx.strokeStyle = hexToRgba(palette.primary, 0.72);
-          ctx.lineWidth = 1.2 * scale;
+          ctx.strokeStyle = hexToRgba(palette.primary, 0.95);
+          ctx.lineWidth = 1.8 * scale;
           ctx.beginPath();
           ctx.moveTo(kp.x, kp.y);
           ctx.lineTo(fp.x, fp.y);
           ctx.stroke();
+        } else {
+          // 1. Coxa / hip pivot socket ring
+          ctx.beginPath();
+          ctx.arc(hp.x, hp.y, 3.6 * scale, 0, Math.PI * 2);
+          ctx.fillStyle = palette.bodyFill;
+          ctx.fill();
+          ctx.strokeStyle = hexToRgba(palette.legInner, 0.85);
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+
+          // 2. Tapered armored femur (L1: thicker coxa → narrower knee)
+          traceTaperedSegment(hp.x, hp.y, 3.8 * scale, kp.x, kp.y, 2.5 * scale);
+          ctx.fillStyle = palette.legOuter;
+          ctx.fill();
+          ctx.strokeStyle = hexToRgba(palette.primary, 0.35);
+          ctx.lineWidth = 0.85;
+          ctx.stroke();
+
+          // Specular ridge along femur upper edge
+          const fdx = kp.x - hp.x;
+          const fdy = kp.y - hp.y;
+          const flen = Math.max(1, Math.hypot(fdx, fdy));
+          const fnx = -fdy / flen;
+          const fny = fdx / flen;
+          ctx.strokeStyle = hexToRgba(palette.legInner, 0.72);
+          ctx.lineWidth = 1.1 * scale;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(hp.x + fnx * 0.9 * scale, hp.y + fny * 0.9 * scale);
+          ctx.lineTo(kp.x + fnx * 0.6 * scale, kp.y + fny * 0.6 * scale);
+          ctx.stroke();
+
+          // 3. Tapered slender tibia (L2: knee → sharp claw tip)
+          traceTaperedSegment(kp.x, kp.y, 2.4 * scale, fp.x, fp.y, 0.85 * scale);
+          ctx.fillStyle = palette.legOuter;
+          ctx.fill();
+          ctx.strokeStyle = hexToRgba(palette.primary, 0.68);
+          ctx.lineWidth = 0.95;
+          ctx.stroke();
         }
 
-        // Knee servo cap (diz eklemi)
+        // 4. Articulated knee servo cap + center pin (diz eklemi)
+        const kneeR = (config.xray ? 4.3 : 4.0) * scale;
         ctx.beginPath();
-        ctx.arc(kp.x, kp.y, (config.xray ? 4.2 : 3.8) * scale, 0, Math.PI * 2);
+        ctx.arc(kp.x, kp.y, kneeR, 0, Math.PI * 2);
         ctx.fillStyle = palette.bodyFill;
         ctx.fill();
         ctx.strokeStyle = leg.isStepping ? palette.secondary : palette.primary;
-        ctx.lineWidth = 1.5;
+        ctx.lineWidth = 1.45;
         ctx.stroke();
 
-        // Foot claw tip
         ctx.beginPath();
-        ctx.arc(fp.x, fp.y, 2.3 * scale, 0, Math.PI * 2);
+        ctx.arc(kp.x, kp.y, 1.3 * scale, 0, Math.PI * 2);
+        ctx.fillStyle = leg.isStepping ? palette.secondary : palette.primary;
+        ctx.fill();
+
+        // 5. Sharp triangular tarsus claw tip pointing into foothold
+        const tAngle = Math.atan2(fp.y - kp.y, fp.x - kp.x);
+        const clawLen = 4.2 * scale;
+        const clawW = 1.8 * scale;
+        ctx.beginPath();
+        ctx.moveTo(fp.x + Math.cos(tAngle) * clawLen * 0.45, fp.y + Math.sin(tAngle) * clawLen * 0.45);
+        ctx.lineTo(
+          fp.x - Math.cos(tAngle) * clawLen + Math.sin(tAngle) * clawW,
+          fp.y - Math.sin(tAngle) * clawLen - Math.cos(tAngle) * clawW
+        );
+        ctx.lineTo(
+          fp.x - Math.cos(tAngle) * clawLen - Math.sin(tAngle) * clawW,
+          fp.y - Math.sin(tAngle) * clawLen + Math.cos(tAngle) * clawW
+        );
+        ctx.closePath();
         ctx.fillStyle = leg.isStepping ? palette.secondary : palette.primary;
         ctx.fill();
 
@@ -2003,10 +2149,7 @@
     }
 
     function drawChassis(origin) {
-      const elevation =
-        config.bodyElevation +
-        body.recoilZ +
-        Math.sin(body.breathPhase) * (reducedMotion ? 0.8 : 2.1);
+      const elevation = getBodyElevation();
       const scale = clamp(config.limbScale, 0.65, 1.6);
       const center = toScreen(body.x, body.y, elevation, origin);
 
@@ -2052,7 +2195,7 @@
 
       ctx.beginPath();
       ctx.arc(-18 * scale, 0, 3.2 * scale, 0, Math.PI * 2);
-      ctx.fillStyle = hexToRgba(palette.primary, 0.85);
+      ctx.fillStyle = hexToRgba(palette.primary, 0.88);
       ctx.shadowColor = palette.primary;
       ctx.shadowBlur = config.xray ? 12 : 8;
       ctx.fill();
@@ -2068,28 +2211,65 @@
       ctx.stroke();
 
       // Inner metallic ridge line
-      ctx.strokeStyle = hexToRgba(palette.secondary, 0.45);
+      ctx.strokeStyle = hexToRgba(palette.secondary, 0.48);
       ctx.lineWidth = 1.2;
       ctx.beginPath();
       ctx.ellipse(1 * scale, 0, 9.5 * scale, 7 * scale, 0, 0, Math.PI * 2);
       ctx.stroke();
 
-      // Sensor eye cluster facing forward (parlayan sensör gözler)
-      const eyeH = body.isBlinking ? 0.8 * scale : 2.3 * scale;
-      ctx.fillStyle = palette.eye;
-      ctx.shadowColor = palette.eye;
-      ctx.shadowBlur = 9;
-      ctx.beginPath();
-      ctx.ellipse(12 * scale, -4 * scale, 2.3 * scale, eyeH, 0, 0, Math.PI * 2);
-      ctx.ellipse(12 * scale, 4 * scale, 2.3 * scale, eyeH, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.shadowBlur = 0;
+      // Twin tracking optical sensor eyes (hedefi takip eden optik gözler)
+      const eyeSocketH = body.isBlinking ? 0.9 * scale : 2.9 * scale;
+      const eyeSocketW = 2.9 * scale;
+      const pupilShiftX = body.gazeX * 1.15 * scale;
+      const pupilShiftY = body.gazeY * 1.15 * scale;
 
-      // Mini secondary optics
+      for (let side = -1; side <= 1; side += 2) {
+        const ex = 11.4 * scale;
+        const ey = side * 4.3 * scale;
+
+        // Dark socket bezel
+        ctx.fillStyle = palette.isLight ? "rgba(15, 23, 42, 0.9)" : "#020617";
+        ctx.beginPath();
+        ctx.ellipse(ex, ey, eyeSocketW * 1.18, Math.max(1.2 * scale, eyeSocketH * 1.18), 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Glowing iris tracking target
+        ctx.fillStyle = palette.eye;
+        ctx.shadowColor = palette.eye;
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        ctx.ellipse(
+          ex + pupilShiftX * 0.55,
+          ey + pupilShiftY * 0.55,
+          eyeSocketW * 0.86,
+          eyeSocketH * 0.86,
+          0,
+          0,
+          Math.PI * 2
+        );
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        // Tiny bright specular catchlight / pupil when open
+        if (!body.isBlinking) {
+          ctx.fillStyle = "#f8fafc";
+          ctx.beginPath();
+          ctx.arc(
+            ex + pupilShiftX + 0.55 * scale,
+            ey + pupilShiftY - 0.35 * scale,
+            0.9 * scale,
+            0,
+            Math.PI * 2
+          );
+          ctx.fill();
+        }
+      }
+
+      // Secondary corner optics tracking subtly
       ctx.fillStyle = palette.secondary;
       ctx.beginPath();
-      ctx.arc(10 * scale, -7.8 * scale, 1.3 * scale, 0, Math.PI * 2);
-      ctx.arc(10 * scale, 7.8 * scale, 1.3 * scale, 0, Math.PI * 2);
+      ctx.arc(9.8 * scale + pupilShiftX * 0.3, -8.0 * scale + pupilShiftY * 0.25, 1.3 * scale, 0, Math.PI * 2);
+      ctx.arc(9.8 * scale + pupilShiftX * 0.3, 8.0 * scale + pupilShiftY * 0.25, 1.3 * scale, 0, Math.PI * 2);
       ctx.fill();
 
       ctx.restore();

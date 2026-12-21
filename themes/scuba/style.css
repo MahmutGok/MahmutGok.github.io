@@ -716,8 +716,61 @@ code {
   color: var(--text-primary);
 }
 
-.about-panel {
+.about-panel,
+.rules-panel {
   margin-bottom: 1.25rem;
+}
+
+.rules-intro {
+  margin-bottom: 1rem;
+}
+
+.rules-subheading {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-teal);
+  margin: 0 0 0.75rem;
+}
+
+.rules-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+@media (min-width: 700px) {
+  .rules-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.rule-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.rule-num {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--accent-cyan);
+}
+
+.rule-card strong {
+  color: var(--text-primary);
+  font-size: 0.96rem;
+}
+
+.rule-card p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
 }
 
 .dive-map-grid {
@@ -1127,12 +1180,52 @@ code {
   background: var(--accent-coral);
 }
 
-.video-feature {
+.bench-honesty-note {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  padding: 0.72rem 0.9rem;
+  border-left: 2px solid var(--accent-amber);
+  background: rgba(251, 191, 36, 0.07);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin: 0 0 0.9rem;
+}
+
+.baseline-strip {
+  margin-bottom: 1rem;
+  border-color: rgba(125, 211, 252, 0.22);
+}
+
+.baseline-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.35rem;
+}
+
+.baseline-header strong {
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.baseline-strip p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
   margin-bottom: 1rem;
 }
 
-.media-card-video {
-  max-width: 680px;
+@media (min-width: 700px) {
+  .video-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .takeaway-box {

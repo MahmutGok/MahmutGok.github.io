@@ -27,11 +27,13 @@ Personal portfolio website for **Mahmut Gök** (1st-year Computer Engineering st
 - **`projects/algolab/` — `AlgoLab Studio` (Secondary Project)**  
   Standalone, client-side **Pathfinding & Sorting Studio** with interactive 2D grid drawing (walls, weighted terrain, draggable start/target, mazes), sorting presets, **Step +1** playback, Web Audio pitch tones, Big-O complexity cards, and bilingual **EN / TR** mentor notes.
 
-- **`shared/` — Floating World Switcher & DOMCrawler Overlay Engine**  
-  `world-switcher.css` and `world-switcher.js` inject a compact, accessible bottom-right dock across every page. It derives `ROOT_URL` dynamically from its own `<script>` `src` so relative navigation works identically on `file:///`, `http://127.0.0.1:8090/`, and `https://mahmutgok.github.io/`. Includes keyboard shortcuts `Alt+0` through `Alt+6`, `Esc` / outside-click close, `aria-current="page"` highlighting, and lazy-loading for `shared/dom-crawler.{css,js}` via any `[data-release-crawler]` button or **`Alt+C`**.
+- **`shared/` — Floating World Switcher, Polish Layer & DOMCrawler Overlay Engine**  
+  - `world-switcher.css` and `world-switcher.js` inject a compact, accessible bottom-right dock across every page. It derives `ROOT_URL` dynamically from its own `<script>` `src` so relative navigation works identically on `file:///`, `http://127.0.0.1:8090/`, and `https://mahmutgok.github.io/`. Includes keyboard shortcuts `Alt+0` through `Alt+6`, `Esc` / outside-click close, `aria-current="page"` highlighting, and lazy-loading for `shared/dom-crawler.{css,js}` via any `[data-release-crawler]` button or **`Alt+C`**.
+  - `favicon.svg` provides the custom geometric `MG` monogram + IK node emblem.
+  - `polish.css` and `polish.js` (auto-injected once by `world-switcher.js` across all 7 pages) add cross-document **View Transitions** (`@view-transition`), a world-accent top **Scroll-Progress Bar**, an accessible full-resolution **Gallery Lightbox** (`←` / `→` / `Esc`), and one-click **Copy Email** buttons beside `mailto:gokmahmut11@gmail.com` links with toast feedback.
 
-- **`assets/week3/` — Preserved Research Media**  
-  Generated 16:9 image and video outputs used in the Multimodal Benchmark gallery across the Hub and theme worlds.
+- **`assets/week3/` — Preserved & Fresh Research Media**  
+  Generated 16:9 image and video outputs (`img-*`, `vid-ltx-video.mp4`, `vid-video2.mp4`) plus the raw **`cs-tr-10-dec2026.json`** benchmark record used across the Hub and theme worlds.
 
 ## Keyboard Shortcuts
 
@@ -46,12 +48,13 @@ Personal portfolio website for **Mahmut Gök** (1st-year Computer Engineering st
 | `Alt+6` | AlgoLab Studio (`projects/algolab/index.html`) |
 | `Alt+C` | Release / Dock DOMCrawler overlay on the current portfolio page |
 
-## Preserved Labs & Research Archive
+## Labs & Research Archive
 
-Earlier NEXA Week 3 outputs are preserved and labeled clearly as archived labs:
+Fresh **Dec 2026** reruns sit alongside preserved **Nov 2026** NEXA Week 3 outputs:
 
-- **MIHENK Turkish Prompt Benchmark** — 5-model comparison across 10 items (`GPT-OSS 20B`, `Gemini Flash-Lite`, `Gemini Flash`, `Gemini Pro`, `Gemini 4 Neon`).
-- **Multimodal 16:9 Gallery** — Google Imagen / Nano Banana, FLUX.1-schnell, SD 3.5 Large Turbo, NVIDIA SANA, and Lightricks LTX-Video Distilled.
+- **CS-TR-10 Turkish Engineering Benchmark (Dec 2026)** — 10 objective debugging & systems items verified in Python 3.13.5 and `javac`/`java`, tested live across 5 models (`Gemini Helium Low` 10/10 in 4s, `Gemini Hydrogen Low` 9/10 in 5s, `Gemini Neon High` 10/10 in 18s, `Gemini Hydrogen XHigh` 10/10 in 31s, `Gemini Carbon High` 10/10 in 69s). Full log + honestly noted unavailable endpoints: `assets/week3/cs-tr-10-dec2026.json`.
+- **MIHENK Turkish Prompt Benchmark (Nov 2026 Baseline)** — 5-model comparison across 10 items (`GPT-OSS 20B` 8/10 strict, `Gemini Flash-Lite`, `Gemini Flash`, `Gemini Pro`, `Gemini 4 Neon`).
+- **Multimodal 16:9 Gallery** — Google Imagen / Nano Banana, FLUX.1-schnell, SD 3.5 Large Turbo, NVIDIA SANA, plus side-by-side videos: **Video 1** (`vid-ltx-video.mp4` — Lightricks LTX-Video Distilled T2V, 2/5) and **Video 2** (`vid-video2.mp4` — Lightricks LTX-2.3 I2V seeded with Google Imagen's output, 4/5, 44.5s, with audio).
 - **Reviews & Datasets** — `1 in 8 Billion (1in8b.life)` analysis, `TurkishMMLU`, and `GSM8K`.
 
 ## Run Locally

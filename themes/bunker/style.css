@@ -774,6 +774,51 @@ kbd {
   color: var(--text-secondary);
 }
 
+/* Active Directive & 3 Engineering Protocols (Dec 2026) */
+.directive-frame {
+  margin-top: 18px;
+}
+
+.directive-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.directive-summary {
+  margin: 0 0 16px;
+  max-width: 72ch;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.protocols-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.protocol-card {
+  padding: 14px 16px;
+  border: 1px solid var(--border-steel);
+  background: var(--bg-inset);
+}
+
+.protocol-card h4 {
+  margin: 6px 0 4px;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  color: var(--text-primary);
+}
+
+.protocol-card p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
 /* --- 9. LVL B2 — Active Projects (2x2 balanced grid for 4 bays) --- */
 .projects-grid {
   display: grid;
@@ -1084,6 +1129,55 @@ kbd {
   color: var(--accent-bright);
 }
 
+.cell-mono {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.model-id {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+/* Subtle proportional latency bar (gecikme karşılaştırma çubuğu) */
+.lat-bar {
+  display: block;
+  width: 64px;
+  height: 4px;
+  margin-top: 5px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-steel);
+  overflow: hidden;
+}
+
+.lat-fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.archive-subnote {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--border-strong);
+  background: var(--bg-inset);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.archive-subnote p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.archive-subnote strong {
+  color: var(--text-primary);
+}
+
 /* Multimodal 16:9 Gallery */
 .prompt-callout {
   margin: 16px 0 18px;
@@ -1120,6 +1214,22 @@ kbd {
 
 .media-card-video {
   grid-column: 1 / -1;
+}
+
+.sub-gallery-label {
+  margin: 20px 0 12px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--accent-bright);
+}
+
+/* Side-by-side 2-video grid (T2V vs I2V karşılaştırma ızgarası) */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
 }
 
 .media-viewport {
@@ -1644,6 +1754,8 @@ kbd {
 
   .projects-grid,
   .media-grid,
+  .video-grid,
+  .protocols-grid,
   .dataset-grid,
   .skills-matrix {
     grid-template-columns: 1fr;

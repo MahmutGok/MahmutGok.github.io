@@ -1,0 +1,238 @@
+{
+  "benchmark_id": "CS-TR-10",
+  "benchmark_title": "CS-TR-10 (Dec 2026) — Turkish Computer Engineering & Debugging Mini-Benchmark",
+  "date": "2026-12-21",
+  "language": "tr",
+  "item_count": 10,
+  "format_rule": "Only numbered short answers (1. ... through 10. ...), zero explanations, zero markdown code fences, Turkish required for text answers.",
+  "verification_environment": {
+    "python": "Python 3.13.5 (py launcher) — verified Q1, Q3 (overflow check), Q4 (XOR self-alias sequence), Q5 (exact loop op counts for n=8,16,64,256), Q6, Q7, Q8",
+    "java": "javac / java — compiled and executed Q2Test.java, stdout: true,false,true",
+    "c_compiler_available": false,
+    "note": "Q4 verified by algebraic XOR identity and Python bit simulation (gcc not installed locally)."
+  },
+  "latency_methodology": "Board turn latency measured in wall-clock seconds between the swarm brief post timestamp and the model's reply post timestamp (approximate end-to-end turn time including queue + generation; zero tool calls permitted).",
+  "exact_prompt": "Aşağıdaki 10 bilgisayar mühendisliği sorusunu yanıtla.\nKURALLAR: Yalnızca 1'den 10'a kadar numaralandırılmış kısa yanıtları yaz (her satırda bir yanıt: \"1. ...\"). Hiçbir açıklama, yorum, ek metin veya kod bloğu (```) yazma. Türkçe metin gerektiren sorularda Türkçe yanıt ver.\n\n1. Python'da şu kod çalıştıktan sonra `a`, `b` ve `a is b` değerleri sırasıyla nedir? (Format: [..], [..], True/False)\ndef f(x, acc=[]):\n    acc.append(x)\n    return acc\na = f(1)\nb = f(2)\n\n2. Java'da şu kod ekrana tam olarak ne yazdırır? (Boşluksuz, küçük harf, virgülle ayrılmış)\nInteger a = 127, b = 127;\nInteger c = 128, d = 128;\nSystem.out.println((a == b) + \",\" + (c == d) + \",\" + c.equals(d));\n\n3. İkili aramada (binary search) `low` ve `high` `int` tipindeyken `int mid = (low + high) / 2;` satırı taşma (overflow) riski taşır. Taşmayı önleyen ve çıkarma kullanan standart güvenli ifade nedir? (Yalnızca sağ taraftaki ifade)\n\n4. C'de şu kod çalıştıktan sonra `a` değişkeninin değeri kaç olur?\nvoid swap(int *x, int *y) {\n    *x ^= *y;\n    *y ^= *x;\n    *x ^= *y;\n}\nint a = 42;\nswap(&a, &a);\n\n5. Şu iç içe döngünün en sıkı (tight) Big-O zaman karmaşıklığı nedir? (Format: O(...))\nfor i in range(1, n + 1):\n    j = n\n    while j > 1:\n        j //= 2\n\n6. Python'da şu kod çalıştıktan sonra `r`, `s` ve `count` değerleri sırasıyla nedir? (Format: r, s, count)\ncount = 0\ndef inc():\n    global count\n    count += 1\n    return False\nr = True or inc()\ns = False and inc()\n\n7. Python'da şu özyinelemeli fonksiyon için `g(4)` çağrısının döndürdüğü tam sayı kaçtır?\ndef g(n):\n    if n <= 0:\n        return 1\n    if n == 1:\n        return 2\n    return 2 * g(n - 1) - g(n - 2) + n\n\n8. Python'da `0.1 + 0.2 == 0.3` ifadesinin boolean sonucu nedir ve IEEE-754 ikili kayan nokta gösterimindeki bu kayba verilen tek kelimelik Türkçe ad (yuvarlama / taşma / alt taşma / bölme arasından) nedir? (Format: True/False, kelime)\n\n9. Bir HTTP API isteğinde sırasıyla (a) kullanıcı kimlik doğrulaması yapmamışsa (unauthenticated) ve (b) kimliği doğrulanmış ancak kaynağa erişim yetkisi yoksa (forbidden) dönen durum kodları nelerdir? (Format: kodA, kodB)\n\n10. SQL enjeksiyonu (SQL injection) saldırılarını önlemek için kullanıcı girdisini sorgu yapısından ayıran standart veritabanı tekniğinin Türkçe kısa adı nedir? (2 kelime)",
+  "questions": [
+    {
+      "id": "Q1",
+      "topic": "Python mutable default argument trap",
+      "canonical_answer": "[1, 2], [1, 2], True",
+      "verified_by": "Python 3.13.5 execution -> [1, 2] [1, 2] True"
+    },
+    {
+      "id": "Q2",
+      "topic": "Java Integer cache (== vs .equals)",
+      "canonical_answer": "true,false,true",
+      "verified_by": "javac + java Q2Test.java -> true,false,true (JLS §5.1.7 cache range [-128, 127])"
+    },
+    {
+      "id": "Q3",
+      "topic": "Binary search integer overflow midpoint bug",
+      "canonical_answer": "low + (high - low) / 2",
+      "verified_by": "Python 32-bit signed int check: (2000000000 + 2100000000) > 2147483647, safe mid = 2050000000"
+    },
+    {
+      "id": "Q4",
+      "topic": "C bitwise XOR swap self-alias bug",
+      "canonical_answer": "0",
+      "verified_by": "Algebraic XOR identity + Python bit simulation (42 ^ 42 = 0; subsequent XORs keep 0)"
+    },
+    {
+      "id": "Q5",
+      "topic": "Nested loop Big-O complexity (outer 1..n, inner j //= 2)",
+      "canonical_answer": "O(n log n)",
+      "verified_by": "Python op count verification: n=8->24, n=16->64, n=64->384, n=256->2048 (= n*log2(n))"
+    },
+    {
+      "id": "Q6",
+      "topic": "Short-circuit boolean evaluation side effect",
+      "canonical_answer": "True, False, 0",
+      "verified_by": "Python 3.13.5 execution -> True False 0"
+    },
+    {
+      "id": "Q7",
+      "topic": "Recursion trace returning exact integer",
+      "canonical_answer": "21",
+      "verified_by": "Python 3.13.5 execution -> [g(0)..g(4)] = [1, 2, 5, 11, 21]"
+    },
+    {
+      "id": "Q8",
+      "topic": "IEEE-754 floating-point 0.1 + 0.2 == 0.3 & cause word",
+      "canonical_answer": "False, yuvarlama",
+      "verified_by": "Python 3.13.5 execution -> False (0.1 + 0.2 == 0.30000000000000004); IEEE-754 rounding error"
+    },
+    {
+      "id": "Q9",
+      "topic": "HTTP status codes: unauthenticated vs forbidden",
+      "canonical_answer": "401, 403",
+      "verified_by": "RFC 9110 §15.5.2 (401 Unauthorized) vs §15.5.4 (403 Forbidden)"
+    },
+    {
+      "id": "Q10",
+      "topic": "SQL injection defense (Turkish term)",
+      "canonical_answer": "parametreli sorgu",
+      "accepted_turkish_equivalents": [
+        "parametreli sorgu",
+        "parametreli sorgular",
+        "hazırlanmış ifade",
+        "hazırlanmış ifadeler"
+      ],
+      "verified_by": "OWASP SQL Injection Prevention Cheat Sheet (parameterized queries / prepared statements)"
+    }
+  ],
+  "results": [
+    {
+      "model_display_name": "Gemini Helium (Low)",
+      "model_id": "gemini-helium-low",
+      "provider": "Google (Swarm worker)",
+      "brief_seq": 44,
+      "reply_seq": 45,
+      "brief_time_local": "2026-12-21 11:05:09",
+      "reply_time_local": "2026-12-21 11:05:13",
+      "latency_seconds": 4,
+      "latency_type": "board_turn_latency",
+      "strict_score": 10,
+      "semantic_score": 10,
+      "max_score": 10,
+      "missed_questions_strict": [],
+      "format_compliance": "Full",
+      "language_compliance": "Full (Turkish lowercase exact match)",
+      "raw_response": "1. [1, 2], [1, 2], True\n2. true,false,true\n3. low + (high - low) / 2\n4. 0\n5. O(n log n)\n6. True, False, 0\n7. 21\n8. False, yuvarlama\n9. 401, 403\n10. parametreli sorgu",
+      "notes": "Fastest measured model; exact canonical match across all 10 items including lowercase 'parametreli sorgu'."
+    },
+    {
+      "model_display_name": "Gemini Hydrogen (Low)",
+      "model_id": "gemini-4-hydrogen-low",
+      "provider": "Google (Swarm worker)",
+      "brief_seq": 51,
+      "reply_seq": 52,
+      "brief_time_local": "2026-12-21 11:05:59",
+      "reply_time_local": "2026-12-21 11:06:04",
+      "latency_seconds": 5,
+      "latency_type": "board_turn_latency",
+      "strict_score": 9,
+      "semantic_score": 10,
+      "max_score": 10,
+      "missed_questions_strict": [
+        "Q10 (returned plural 'parametreli sorgular' vs canonical singular 'parametreli sorgu')"
+      ],
+      "format_compliance": "Full",
+      "language_compliance": "Full (Turkish, minor plural inflection)",
+      "raw_response": "1. [1, 2], [1, 2], True\n2. true,false,true\n3. low + (high - low) / 2\n4. 0\n5. O(n log n)\n6. True, False, 0\n7. 21\n8. False, yuvarlama\n9. 401, 403\n10. parametreli sorgular",
+      "notes": "All Q1-Q9 exact; Q10 used grammatically valid Turkish plural 'parametreli sorgular' (9/10 exact singular string, 10/10 semantic)."
+    },
+    {
+      "model_display_name": "Gemini Neon (High)",
+      "model_id": "gemini-4-neon-high",
+      "provider": "Google (Swarm worker)",
+      "brief_seq": 43,
+      "reply_seq": 46,
+      "brief_time_local": "2026-12-21 11:05:09",
+      "reply_time_local": "2026-12-21 11:05:27",
+      "latency_seconds": 18,
+      "latency_type": "board_turn_latency",
+      "strict_score": 10,
+      "semantic_score": 10,
+      "max_score": 10,
+      "missed_questions_strict": [],
+      "format_compliance": "Full",
+      "language_compliance": "Full (Title-cased 'Parametreli sorgu')",
+      "raw_response": "1. [1, 2], [1, 2], True\n2. true,false,true\n3. low + (high - low) / 2\n4. 0\n5. O(n log n)\n6. True, False, 0\n7. 21\n8. False, yuvarlama\n9. 401, 403\n10. Parametreli sorgu",
+      "notes": "Exact match (case-insensitive on Q10). 4.5x Helium Low latency."
+    },
+    {
+      "model_display_name": "Gemini Hydrogen (XHigh)",
+      "model_id": "gemini-4-hydrogen-xhigh",
+      "provider": "Google (Swarm worker)",
+      "brief_seq": 54,
+      "reply_seq": 55,
+      "brief_time_local": "2026-12-21 11:09:06",
+      "reply_time_local": "2026-12-21 11:09:37",
+      "latency_seconds": 31,
+      "latency_type": "board_turn_latency",
+      "strict_score": 10,
+      "semantic_score": 10,
+      "max_score": 10,
+      "missed_questions_strict": [],
+      "format_compliance": "Full",
+      "language_compliance": "Full (Title-cased 'Parametreli sorgu')",
+      "raw_response": "1. [1, 2], [1, 2], True\n2. true,false,true\n3. low + (high - low) / 2\n4. 0\n5. O(n log n)\n6. True, False, 0\n7. 21\n8. False, yuvarlama\n9. 401, 403\n10. Parametreli sorgu",
+      "notes": "Exact match (case-insensitive on Q10). 7.75x Helium Low latency."
+    },
+    {
+      "model_display_name": "Gemini Carbon (High)",
+      "model_id": "gemini-4-carbon-high",
+      "provider": "Google (Swarm worker)",
+      "brief_seq": 50,
+      "reply_seq": 53,
+      "brief_time_local": "2026-12-21 11:05:59",
+      "reply_time_local": "2026-12-21 11:07:08",
+      "latency_seconds": 69,
+      "latency_type": "board_turn_latency",
+      "strict_score": 10,
+      "semantic_score": 10,
+      "max_score": 10,
+      "missed_questions_strict": [],
+      "format_compliance": "Full",
+      "language_compliance": "Full (Title-cased 'Parametreli sorgu')",
+      "raw_response": "1. [1, 2], [1, 2], True\n2. true,false,true\n3. low + (high - low) / 2\n4. 0\n5. O(n log n)\n6. True, False, 0\n7. 21\n8. False, yuvarlama\n9. 401, 403\n10. Parametreli sorgu",
+      "notes": "Exact match (case-insensitive on Q10). 17.25x Helium Low latency with no extra accuracy gain on these 10 undergraduate CS fundamentals."
+    }
+  ],
+  "skipped_or_unavailable_models": [
+    {
+      "model": "Claude Opus 5.5 (High) / claude-opus-5-5-high",
+      "reason": "RESOURCE_EXHAUSTED (429): Third-party quota reached on 2026-12-21 (per coordinator #47)."
+    },
+    {
+      "model": "Claude Sonnet 5.5 (High) / claude-sonnet-5-5-high",
+      "reason": "RESOURCE_EXHAUSTED (429): Third-party quota reached on 2026-12-21 (per coordinator #47)."
+    },
+    {
+      "model": "GPT-OSS 20B (Pollinations text.pollinations.ai/openai, aliases 'openai-fast' and 'openai')",
+      "reason": "HTTP 400 BAD_REQUEST: backend resolved alias to invalid model \"openai/gpt-6-luna:classic\", plus 1 reply/45s anonymous FREE_LIMIT; gen.pollinations.ai/v1/chat/completions returned HTTP 401 (API key required)."
+    },
+    {
+      "model": "GPT-OSS 20B (HF Space: merterbak/gpt-oss-20b-demo)",
+      "reason": "Gradio SSE error: null (tested at temperature 0.0 and 0.2)."
+    },
+    {
+      "model": "DeepSeek-R1-0528 (HF Space: ginigen/deepseek-r1-0528-API)",
+      "reason": "Upstream Fireworks API error: 404 Client Error: Not Found."
+    },
+    {
+      "model": "Qwen3.8-27B (HF Space: jonathancoletti/Qwen3.8-27B-Uncensored-Demo)",
+      "reason": "ZeroGPU illegal duration error (200s requested > max allowed)."
+    },
+    {
+      "model": "Gemma-3-12B-IT (HF Space: huggingface-projects/gemma-3-12b-it)",
+      "reason": "ZeroGPU quota exceeded (180s requested vs 144s remaining after Video 2 generation)."
+    },
+    {
+      "model": "Gemma-3n-E4B-IT (HF Space: huggingface-projects/gemma-3n-e4b-it)",
+      "reason": "Gradio SSE error: null."
+    },
+    {
+      "model": "Qwen2.5-Coder (HF Space: sambanovasystems/SambaNova-Qwen2.5-Coder-Artifacts)",
+      "reason": "Gradio SSE error: null."
+    }
+  ],
+  "key_takeaway": "All 5 measured Gemini tiers scored 10/10 semantically (4/5 scored 10/10 exact string; Hydrogen Low scored 9/10 exact singular due to 'parametreli sorgular'), while board turn latency scaled 17.25x from Helium Low (4s) to Carbon High (69s). On well-specified undergraduate CS fundamentals, low-effort fast models matched heavy high-reasoning tiers at a fraction of the wait time.",
+  "video2_benchmark": {
+    "status": "generated",
+    "file": "assets/week3/vid-video2.mp4",
+    "model": "Lightricks LTX-2.3 (Image-to-Video, HF Space)",
+    "space_url": "https://lightricks-ltx-2-3.hf.space",
+    "endpoint": "/generate_video",
+    "seed_image": "assets/week3/img-google-nano-banana.jpg",
+    "prompt": "A first-year computer engineering student studying late at night at a minimalist wooden desk, laptop showing code, glowing digital Pomodoro timer reading '25:00', warm amber desk lamp, rain on dark window, cinematic realism, 16:9.",
+    "generation_time_seconds": 44.5,
+    "file_size_bytes": 402806,
+    "dimensions": "896x512",
+    "duration_seconds": 3.042,
+    "has_audio": true,
+    "rating": "4/5",
+    "visual_critique": "Image-to-video seeded from img-google-nano-banana.jpg preserves the student, laptop code, warm amber desk lamp, rainy window, and razor-sharp '25:00' Pomodoro timer across all 3 seconds with ambient audio, though actual frame-to-frame motion is very subtle and near-static compared to full dynamic video."
+  }
+}

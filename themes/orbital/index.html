@@ -4,7 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mahmut Gök — Voyager Flight Deck</title>
+  <link rel="icon" type="image/svg+xml" href="../../shared/favicon.svg">
   <meta name="description" content="Voyager Flight Deck: deep-space telemetry portfolio for Mahmut Gök, 1st-year Computer Engineering student.">
+  <meta property="og:title" content="Mahmut Gök — Voyager Flight Deck">
+  <meta property="og:description" content="1st-year Computer Engineering student portfolio featuring DOMCrawler (2.5D IK), AlgoLab, StudySprint, and Dec 2026 CS-TR-10 benchmarks.">
+  <meta property="og:type" content="website">
   <link rel="stylesheet" href="style.css">
   <!-- Shared world switcher stylesheet / Paylaşılan dünya değiştirici stili -->
   <link rel="stylesheet" href="../../shared/world-switcher.css">
@@ -146,10 +150,50 @@
             Git workflows, and shipping small, self-contained web tools without unnecessary frameworks.
           </p>
           <p>
-            This site also preserves my archived NEXA Week 3 research logs: an open-source desktop toolkit audit
-            (Nashi App), a 5-model Turkish LLM benchmark on MIHENK, a multimodal 16:9 image/video evaluation,
-            a demographic simulation review (1in8b.life), and Hugging Face dataset notes on TurkishMMLU and GSM8K.
+            This flight deck also archives my engineering research logs: the fresh Dec 2026 CS-TR-10 Turkish CS/debugging
+            benchmark, the Nov 2026 MIHENK baseline, multimodal 16:9 image/video prompt adherence runs (including LTX-2.3 I2V),
+            the Nashi App audit, the 1in8b.life simulation teardown, and Hugging Face dataset cards.
           </p>
+        </div>
+      </article>
+
+      <!-- Flight Status Dec 2026 & 3 Mission Principles -->
+      <article class="instrument-panel status-panel">
+        <div class="panel-header">
+          <span>FLIGHT STATUS · DEC 2026 // 3 MISSION PRINCIPLES</span>
+          <span class="nominal-badge">HOW I BUILD</span>
+        </div>
+        <div class="status-grid">
+          <div class="status-log">
+            <span class="status-log-label">CURRENT ORBIT · DEC 2026</span>
+            <p>
+              First-year coursework in Java, Python, algorithms, and security fundamentals. Shipping zero-dependency
+              browser labs (DOMCrawler, AlgoLab, StudySprint) and running reproducible, honest Turkish CS benchmarks.
+            </p>
+          </div>
+          <ol class="principles-list">
+            <li>
+              <span class="principle-idx">01</span>
+              <div>
+                <strong>No Black Boxes</strong>
+                <p>Trace every line, pointer, and formula before shipping.</p>
+              </div>
+            </li>
+            <li>
+              <span class="principle-idx">02</span>
+              <div>
+                <strong>Zero-Dependency First</strong>
+                <p>Reach for plain HTML5, CSS3, and ES6+ JS before frameworks.</p>
+              </div>
+            </li>
+            <li>
+              <span class="principle-idx">03</span>
+              <div>
+                <strong>Show the Failures Too</strong>
+                <p>Log English drift, garbled timers, slow models, and quota errors alongside wins.</p>
+              </div>
+            </li>
+          </ol>
         </div>
       </article>
     </section>
@@ -279,103 +323,121 @@
     <section id="phase-03" class="mission-section" data-phase-code="PHASE 03 DEEP" data-phase-index="2">
       <div class="section-meta">
         <span class="phase-tag">PHASE 03 // DEEP-SPACE INSTRUMENTS</span>
-        <span class="meta-coord">ALT 384,400 KM · ARCHIVED NEXA WEEK 3 LABS</span>
+        <span class="meta-coord">ALT 384,400 KM · DEC 2026 + ARCHIVED LABS</span>
       </div>
 
       <h2 class="section-title">Labs &amp; Research Archive</h2>
       <p class="section-intro">
-        Archived evaluation records from NEXA Week 3: reproducible Turkish LLM testing, multimodal image and video
-        prompt adherence, demographic game mechanics teardown, and Hugging Face dataset audits.
+        Reproducible Turkish CS/debugging evaluation (Dec 2026 CS-TR-10), preserved Nov 2026 MIHENK baseline,
+        multimodal 16:9 image and video runs, demographic game teardown, and Hugging Face dataset audits.
       </p>
 
-      <!-- Instrument 01: MIHENK 5-model table -->
+      <!-- Instrument 01: CS-TR-10 (Dec 2026) + Nov 2026 MIHENK Baseline -->
       <div class="instrument-panel archive-block">
         <div class="panel-header">
-          <span>INST-01 // MIHENK 10-ITEM TURKISH BENCHMARK</span>
-          <span class="status-chip status-archive">ARCHIVED LAB</span>
+          <span>INST-01 // CS-TR-10 TURKISH CS BENCHMARK (DEC 2026)</span>
+          <span class="status-chip status-live">VERIFIED · 2026-12-21</span>
         </div>
         <p class="archive-note">
-          Identical 10-item Turkish prompt suite evaluated under strict formatting constraints.
-          Source: <a href="https://github.com/gorkemergune/mihenk-benchmark" target="_blank" rel="noopener noreferrer" class="inline-link">MIHENK Benchmark ↗</a>
-          · Full log: <a href="https://github.com/MahmutGok/nexa-fellowship-tasks/blob/main/week3/task3-benchmark-results.md" target="_blank" rel="noopener noreferrer" class="inline-link">task3-benchmark-results.md ↗</a>
+          10-question Turkish Computer Engineering / debugging suite (Python mutable defaults, Java <code>Integer</code> cache,
+          binary search overflow, XOR self-alias, Big-O, short-circuit, recursion, IEEE-754, HTTP 401/403, SQLi defense).
+          Canonical answers verified with Python 3.13.5 &amp; <code>javac</code>/<code>java</code>.
+          Raw JSON: <a href="../../assets/week3/cs-tr-10-dec2026.json" target="_blank" rel="noopener noreferrer" class="inline-link">cs-tr-10-dec2026.json ↗</a>
         </p>
 
         <!-- Horizontal scroll wrapper prevents mobile overflow / Yatay kaydırma sarmalayıcısı mobil taşmayı önler -->
-        <div class="table-scroll" role="region" aria-label="MIHENK 5-model Turkish benchmark results" tabindex="0">
+        <div class="table-scroll" role="region" aria-label="CS-TR-10 Dec 2026 5-model benchmark results" tabindex="0">
           <table class="telemetry-table">
             <thead>
               <tr>
                 <th>Model</th>
-                <th>Accuracy</th>
-                <th>Latency</th>
-                <th>Format</th>
+                <th>Tier</th>
+                <th>Strict / Semantic</th>
+                <th>Turn Latency</th>
+                <th>Format / TR</th>
                 <th>Observation</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td class="model-cell">GPT-OSS 20B (OVH / Pollinations)</td>
-                <td><span class="score-warn">8/10 strict</span><br><span class="cell-sub">(10/10 semantic)</span></td>
+                <td class="model-cell">Gemini Helium (Low)<br><span class="cell-sub"><code>gemini-helium-low</code></span></td>
+                <td>Fast / Low</td>
+                <td><span class="score-ok">10/10</span><br><span class="cell-sub">(10/10 semantic)</span></td>
                 <td class="mono-cell">
-                  <span>4.86s</span>
-                  <span class="latency-bar" aria-hidden="true"><span style="width: 6.75%"></span></span>
+                  <span>4s</span>
+                  <span class="latency-bar bar-best" aria-hidden="true"><span style="width: 5.80%"></span></span>
                 </td>
                 <td>Full</td>
-                <td>Answered Q2 ("hypothesis") &amp; Q4 ("mitochondria") in English.</td>
+                <td>Fastest; exact canonical match on all 10 (<code>parametreli sorgu</code>).</td>
               </tr>
               <tr>
-                <td class="model-cell">Gemini Flash-Lite</td>
-                <td><span class="score-ok">10/10</span></td>
+                <td class="model-cell">Gemini Hydrogen (Low)<br><span class="cell-sub"><code>gemini-4-hydrogen-low</code></span></td>
+                <td>Fast / Low</td>
+                <td><span class="score-warn">9/10 strict</span><br><span class="cell-sub">(10/10 semantic)</span></td>
                 <td class="mono-cell">
-                  <span>~3s</span>
-                  <span class="latency-bar bar-best" aria-hidden="true"><span style="width: 4.17%"></span></span>
+                  <span>5s</span>
+                  <span class="latency-bar" aria-hidden="true"><span style="width: 7.25%"></span></span>
                 </td>
                 <td>Full</td>
-                <td>Fastest fully accurate Turkish response.</td>
+                <td>Q10 plural <code>parametreli sorgular</code> vs canonical singular <code>parametreli sorgu</code>.</td>
               </tr>
               <tr>
-                <td class="model-cell">Gemini Flash</td>
-                <td><span class="score-ok">10/10</span></td>
+                <td class="model-cell">Gemini Neon (High)<br><span class="cell-sub"><code>gemini-4-neon-high</code></span></td>
+                <td>High Reasoning</td>
+                <td><span class="score-ok">10/10</span><br><span class="cell-sub">(10/10 semantic)</span></td>
                 <td class="mono-cell">
-                  <span>~8s</span>
-                  <span class="latency-bar" aria-hidden="true"><span style="width: 11.11%"></span></span>
+                  <span>18s</span>
+                  <span class="latency-bar" aria-hidden="true"><span style="width: 26.09%"></span></span>
                 </td>
                 <td>Full</td>
-                <td>10/10 exact Turkish answers.</td>
+                <td>Exact (Title-case <code>Parametreli sorgu</code> on Q10). 4.5× Helium Low.</td>
               </tr>
               <tr>
-                <td class="model-cell">Gemini Pro</td>
-                <td><span class="score-ok">10/10</span></td>
+                <td class="model-cell">Gemini Hydrogen (XHigh)<br><span class="cell-sub"><code>gemini-4-hydrogen-xhigh</code></span></td>
+                <td>XHigh Reasoning</td>
+                <td><span class="score-ok">10/10</span><br><span class="cell-sub">(10/10 semantic)</span></td>
                 <td class="mono-cell">
-                  <span>~44s</span>
-                  <span class="latency-bar bar-slow" aria-hidden="true"><span style="width: 61.11%"></span></span>
+                  <span>31s</span>
+                  <span class="latency-bar bar-slow" aria-hidden="true"><span style="width: 44.93%"></span></span>
                 </td>
                 <td>Full</td>
-                <td>Higher latency on L1–L2 items.</td>
+                <td>Exact (Title-case <code>Parametreli sorgu</code> on Q10). 7.75× Helium Low.</td>
               </tr>
               <tr>
-                <td class="model-cell">Gemini 4 Neon (Reasoning)</td>
-                <td><span class="score-ok">10/10</span></td>
+                <td class="model-cell">Gemini Carbon (High)<br><span class="cell-sub"><code>gemini-4-carbon-high</code></span></td>
+                <td>Heavy High</td>
+                <td><span class="score-ok">10/10</span><br><span class="cell-sub">(10/10 semantic)</span></td>
                 <td class="mono-cell">
-                  <span>~72s</span>
+                  <span>69s</span>
                   <span class="latency-bar bar-slow" aria-hidden="true"><span style="width: 100%"></span></span>
                 </td>
                 <td>Full</td>
-                <td>24x latency vs Flash-Lite without extra gain on L1–L2.</td>
+                <td>Exact (Title-case <code>Parametreli sorgu</code> on Q10). 17.25× Helium Low, no extra gain.</td>
               </tr>
             </tbody>
           </table>
         </div>
         <p class="table-caption">
-          Latency bars scaled linearly to the slowest measured run (~72s = 100% bar width).
+          Board turn latencies scaled linearly to slowest run (69s = 100% bar width). Skipped/unavailable external runs (honestly logged in JSON):
+          <code>claude-opus-5-5-high</code> &amp; <code>claude-sonnet-5-5-high</code> (429 third-party quota exhausted),
+          Pollinations (<code>openai-fast</code> HTTP 400 / 401), and HF open-weight Spaces (Gradio errors / ZeroGPU quota).
         </p>
+
+        <div class="baseline-callout">
+          <strong>Nov 2026 MIHENK Baseline (NEXA Week 3):</strong> On the 10-item general Turkish quiz,
+          <code>GPT-OSS 20B</code> (OVH / Pollinations, <code>4.86s</code>) scored <strong>8/10 strict (10/10 semantic)</strong>
+          after answering Q2 ("hypothesis") &amp; Q4 ("mitochondria") in English, while Gemini Flash-Lite (<code>~3s</code>),
+          Flash (<code>~8s</code>), Pro (<code>~44s</code>), and Gemini 4 Neon (<code>~72s</code>) all reached 10/10.
+          <a href="https://github.com/gorkemergune/mihenk-benchmark" target="_blank" rel="noopener noreferrer" class="inline-link">MIHENK ↗</a>
+          · <a href="https://github.com/MahmutGok/nexa-fellowship-tasks/blob/main/week3/task3-benchmark-results.md" target="_blank" rel="noopener noreferrer" class="inline-link">task3-benchmark-results.md ↗</a>
+        </div>
       </div>
 
       <!-- Instrument 02: Multimodal 16:9 Gallery -->
       <div class="instrument-panel archive-block">
         <div class="panel-header">
           <span>INST-02 // MULTIMODAL PROMPT ADHERENCE (16:9)</span>
-          <span class="status-chip status-archive">4 IMAGE + 1 VIDEO</span>
+          <span class="status-chip status-archive">4 IMAGE + 2 VIDEO</span>
         </div>
 
         <div class="prompt-packet">
@@ -441,7 +503,7 @@
           </figure>
         </div>
 
-        <div class="video-row">
+        <div class="video-row video-grid">
           <figure class="media-frame">
             <div class="media-viewport">
               <video controls muted playsinline preload="metadata">
@@ -451,18 +513,35 @@
             </div>
             <figcaption>
               <div class="media-head">
-                <strong>Lightricks LTX-Video Distilled (Video · 16:9)</strong>
+                <strong>Video 1 · LTX-Video Distilled (T2V · 10s)</strong>
                 <span class="score-pill pill-low">2/5</span>
               </div>
-              <p>Omitted the student from the desk scene, garbled the timer text to "2:0", and produced minimal motion.</p>
+              <p>Text-to-video omitted the student, garbled the timer text to "2:0", and produced minimal motion.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="media-frame">
+            <div class="media-viewport">
+              <video controls muted playsinline preload="metadata">
+                <source src="../../assets/week3/vid-video2.mp4" type="video/mp4">
+                Your browser does not support HTML5 video.
+              </video>
+            </div>
+            <figcaption>
+              <div class="media-head">
+                <strong>Video 2 · Lightricks LTX-2.3 (I2V · 44.5s · Audio)</strong>
+                <span class="score-pill pill-good">4/5</span>
+              </div>
+              <p>Image-to-video seeded with <code>img-google-nano-banana.jpg</code> preserves the student, laptop code, warm amber lamp, rainy window, and crisp "25:00" timer with ambient audio, though motion stays very subtle.</p>
             </figcaption>
           </figure>
         </div>
 
         <div class="finding-callout">
           <strong>Telemetry Summary:</strong> On exact-text rendering ("25:00"), only Google Imagen produced the
-          correct digits. Semantic quality alone hides real failures on strict Turkish phrasing (MIHENK) and exact
-          digit rendering (multimodal outputs).
+          correct digits from text alone — and seeding LTX-2.3 I2V with that frame carried the crisp "25:00" timer
+          into 3s video with audio (vs T2V's garbled "2:0"). On both CS-TR-10 and MIHENK, fast smaller models matched
+          heavy reasoning models at a fraction of the latency.
         </div>
       </div>
 

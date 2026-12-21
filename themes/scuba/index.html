@@ -4,8 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Mahmut Gök — 1st-year Computer Engineering student portfolio styled as a pelagic ocean depth dive from 0m to 4,000m.">
+  <meta property="og:title" content="Mahmut Gök — Abyssal Dive (0–4,000m)">
+  <meta property="og:description" content="1st-year Computer Engineering student portfolio styled as a pelagic ocean depth dive from 0m to 4,000m — featuring DOMCrawler, AlgoLab, CS-TR-10 benchmarks, and multimodal labs.">
+  <meta property="og:type" content="website">
   <title>Mahmut Gök — Abyssal Dive (0–4,000m)</title>
 
+  <link rel="icon" type="image/svg+xml" href="../../shared/favicon.svg">
   <!-- World-local styles and shared cross-world navigation switcher -->
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="../../shared/world-switcher.css">
@@ -178,6 +182,38 @@
           audited an open-source desktop file toolkit (Nashi App), and ran structured Turkish and
           multimodal AI benchmarks. Those Week 3 labs are preserved in the Midnight Zone archive below.
         </p>
+      </article>
+
+      <!-- Current Dive Log & 3 Dive Rules (How I Build) -->
+      <article class="glass-panel rules-panel" aria-labelledby="dive-log-heading">
+        <div class="section-label-row">
+          <h2 id="dive-log-heading">Current Dive Log · Dec 2026</h2>
+          <span class="mono-tag tag-accent">LOG · DEC 2026</span>
+        </div>
+        <p class="rules-intro">
+          Right now I am finishing core 1st-year CS fundamentals in Java, Python, algorithms, and
+          cybersecurity basics, shipping zero-dependency interactive browser labs (DOMCrawler &amp;
+          AlgoLab), and logging reproducible Turkish LLM and image-to-video checks without cherry-picking.
+        </p>
+
+        <h3 class="rules-subheading">3 Dive Rules · How I Build</h3>
+        <ol class="rules-grid">
+          <li class="rule-card glass-panel-subtle">
+            <span class="rule-num">RULE 01</span>
+            <strong>No Black Boxes</strong>
+            <p>Trace every line, pointer, and formula by hand before trusting it or shipping it.</p>
+          </li>
+          <li class="rule-card glass-panel-subtle">
+            <span class="rule-num">RULE 02</span>
+            <strong>Zero-Dependency First</strong>
+            <p>Reach for plain HTML5, CSS3, and ES6+ JavaScript before pulling in any framework.</p>
+          </li>
+          <li class="rule-card glass-panel-subtle">
+            <span class="rule-num">RULE 03</span>
+            <strong>Show the Failures Too</strong>
+            <p>Log English drift, garbled timers, slow models, and quota errors right alongside wins.</p>
+          </li>
+        </ol>
       </article>
 
       <!-- Compact Dive Plan Grid (navigation overview) -->
@@ -354,102 +390,133 @@
         </p>
       </div>
 
-      <!-- 3A. MIHENK 5-Model Turkish Benchmark -->
-      <article class="glass-panel archive-block" aria-labelledby="mihenk-heading">
+      <!-- 3A. CS-TR-10 (Dec 2026) Benchmark & Nov 2026 MIHENK Baseline -->
+      <article class="glass-panel archive-block" aria-labelledby="bench-heading">
         <div class="section-label-row">
-          <h3 id="mihenk-heading">MIHENK 10-Item Turkish LLM Benchmark</h3>
-          <span class="mono-tag">ARCHIVE · 310m</span>
+          <h3 id="bench-heading">CS-TR-10 Turkish CS Benchmark (Dec 2026)</h3>
+          <span class="mono-tag tag-accent">LIVE RUN · 310m</span>
         </div>
         <p class="archive-note">
-          Five text models evaluated on identical Turkish short-answer items (<code>quiz_public_tr.md</code>,
-          10 items) under strict format constraints. Press <kbd>P</kbd> anytime to send a sonar ping across the archive.
+          Ten Turkish Computer Science questions covering Python/Java semantics, binary search overflow,
+          XOR swap aliasing, Big-O complexity, recursion, IEEE-754 rounding, HTTP status codes, and SQL
+          injection defenses — measured on 2026-12-21 with Python 3.13.5 &amp; <code>javac</code>/<code>java</code> verification.
+          Press <kbd>P</kbd> anytime to send a sonar ping across the archive.
         </p>
 
         <!-- Horizontal scroll wrapper prevents page overflow at 390px mobile -->
-        <div class="table-wrap" role="region" aria-label="MIHENK benchmark results table" tabindex="0">
+        <div class="table-wrap" role="region" aria-label="CS-TR-10 Dec 2026 benchmark results table" tabindex="0">
           <table class="bench-table">
             <thead>
               <tr>
                 <th scope="col">Model</th>
-                <th scope="col">Accuracy</th>
-                <th scope="col">Time</th>
-                <th scope="col">Format</th>
+                <th scope="col">Tier</th>
+                <th scope="col">Latency</th>
+                <th scope="col">Strict / Semantic</th>
+                <th scope="col">Format / TR</th>
                 <th scope="col">Notes</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>GPT-OSS 20B</strong> <span class="muted-inline">(OVH / Pollinations)</span></td>
-                <td><span class="score-warn">8/10 strict</span><br><span class="muted-inline">10/10 semantic</span></td>
-                <td class="mono-cell">4.86s</td>
+                <td><strong>Gemini Helium (Low)</strong><br><span class="muted-inline">gemini-helium-low</span></td>
+                <td>Fast / Low</td>
+                <td class="mono-cell">4s</td>
+                <td><span class="score-good">10/10</span><br><span class="muted-inline">10/10 semantic</span></td>
                 <td>Full</td>
-                <td>Answered Q2 ("hypothesis") &amp; Q4 ("mitochondria") in English.</td>
+                <td>Fastest; exact canonical match on all 10 (<code>parametreli sorgu</code>).</td>
               </tr>
               <tr>
-                <td><strong>Gemini Flash-Lite</strong></td>
-                <td><span class="score-good">10/10</span></td>
-                <td class="mono-cell">~3s</td>
+                <td><strong>Gemini Hydrogen (Low)</strong><br><span class="muted-inline">gemini-4-hydrogen-low</span></td>
+                <td>Fast / Low</td>
+                <td class="mono-cell">5s</td>
+                <td><span class="score-warn">9/10</span><br><span class="muted-inline">10/10 semantic</span></td>
                 <td>Full</td>
-                <td>Fastest fully accurate Turkish response.</td>
+                <td>Q10 plural <code>parametreli sorgular</code> vs canonical singular <code>parametreli sorgu</code>.</td>
               </tr>
               <tr>
-                <td><strong>Gemini Flash</strong></td>
-                <td><span class="score-good">10/10</span></td>
-                <td class="mono-cell">~8s</td>
+                <td><strong>Gemini Neon (High)</strong><br><span class="muted-inline">gemini-4-neon-high</span></td>
+                <td>High Reasoning</td>
+                <td class="mono-cell">18s</td>
+                <td><span class="score-good">10/10</span><br><span class="muted-inline">10/10 semantic</span></td>
                 <td>Full</td>
-                <td>10/10 exact Turkish answers.</td>
+                <td>Exact (Title-case <code>Parametreli sorgu</code> on Q10). 4.5× Helium Low.</td>
               </tr>
               <tr>
-                <td><strong>Gemini Pro</strong></td>
-                <td><span class="score-good">10/10</span></td>
-                <td class="mono-cell">~44s</td>
+                <td><strong>Gemini Hydrogen (XHigh)</strong><br><span class="muted-inline">gemini-4-hydrogen-xhigh</span></td>
+                <td>XHigh Reasoning</td>
+                <td class="mono-cell">31s</td>
+                <td><span class="score-good">10/10</span><br><span class="muted-inline">10/10 semantic</span></td>
                 <td>Full</td>
-                <td>Higher latency on L1–L2 items.</td>
+                <td>Exact (Title-case <code>Parametreli sorgu</code> on Q10). 7.75× Helium Low.</td>
               </tr>
               <tr>
-                <td><strong>Gemini 4 Neon</strong> <span class="muted-inline">(Reasoning)</span></td>
-                <td><span class="score-good">10/10</span></td>
-                <td class="mono-cell">~72s</td>
+                <td><strong>Gemini Carbon (High)</strong><br><span class="muted-inline">gemini-4-carbon-high</span></td>
+                <td>Heavy High</td>
+                <td class="mono-cell">69s</td>
+                <td><span class="score-good">10/10</span><br><span class="muted-inline">10/10 semantic</span></td>
                 <td>Full</td>
-                <td>24x latency vs Flash-Lite without extra gain on L1–L2.</td>
+                <td>Exact (Title-case <code>Parametreli sorgu</code> on Q10). 17.25× Helium Low, no extra gain.</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <!-- Measured latency visual scale derived directly from the table above -->
-        <div class="latency-chart" aria-label="Measured response time comparison">
-          <p class="latency-title">Measured Response Time (same 10 items, lower is faster)</p>
+        <!-- Measured board turn latency visual scale derived directly from the table above -->
+        <div class="latency-chart" aria-label="CS-TR-10 measured response time comparison">
+          <p class="latency-title">Measured Board Turn Latency (CS-TR-10, lower is faster)</p>
           <div class="latency-row">
-            <span class="latency-name">Gemini Flash-Lite</span>
-            <div class="latency-bar-track"><div class="latency-bar bar-fast" style="width: 4.2%;"></div></div>
-            <span class="latency-val">~3s</span>
+            <span class="latency-name">Gemini Helium Low</span>
+            <div class="latency-bar-track"><div class="latency-bar bar-fast" style="width: 5.8%;"></div></div>
+            <span class="latency-val">4s</span>
           </div>
           <div class="latency-row">
-            <span class="latency-name">GPT-OSS 20B</span>
-            <div class="latency-bar-track"><div class="latency-bar bar-fast" style="width: 6.8%;"></div></div>
-            <span class="latency-val">4.86s</span>
+            <span class="latency-name">Gemini Hydrogen Low</span>
+            <div class="latency-bar-track"><div class="latency-bar bar-fast" style="width: 7.2%;"></div></div>
+            <span class="latency-val">5s</span>
           </div>
           <div class="latency-row">
-            <span class="latency-name">Gemini Flash</span>
-            <div class="latency-bar-track"><div class="latency-bar bar-mid" style="width: 11.1%;"></div></div>
-            <span class="latency-val">~8s</span>
+            <span class="latency-name">Gemini Neon High</span>
+            <div class="latency-bar-track"><div class="latency-bar bar-mid" style="width: 26.1%;"></div></div>
+            <span class="latency-val">18s</span>
           </div>
           <div class="latency-row">
-            <span class="latency-name">Gemini Pro</span>
-            <div class="latency-bar-track"><div class="latency-bar bar-slow" style="width: 61.1%;"></div></div>
-            <span class="latency-val">~44s</span>
+            <span class="latency-name">Gemini Hydrogen XHigh</span>
+            <div class="latency-bar-track"><div class="latency-bar bar-slow" style="width: 44.9%;"></div></div>
+            <span class="latency-val">31s</span>
           </div>
           <div class="latency-row">
-            <span class="latency-name">Gemini 4 Neon</span>
+            <span class="latency-name">Gemini Carbon High</span>
             <div class="latency-bar-track"><div class="latency-bar bar-slow" style="width: 100%;"></div></div>
-            <span class="latency-val">~72s</span>
+            <span class="latency-val">69s</span>
           </div>
         </div>
 
+        <p class="bench-honesty-note">
+          <strong>Skipped / Unavailable External Runs (Dec 2026):</strong> <code>claude-opus-5-5-high</code> &amp;
+          <code>claude-sonnet-5-5-high</code> hit 429 third-party quota exhaustion; Pollinations returned HTTP 400
+          invalid alias / 401 API key required; HF open-weight Spaces errored out (<code>gpt-oss-20b</code>,
+          <code>gemma-3n-e4b-it</code>, <code>Qwen2.5-Coder</code>, <code>deepseek-r1</code>, <code>Qwen3.8-27B</code>,
+          <code>gemma-3-12b-it</code> ZeroGPU quota exceeded). Every skip is logged transparently in the raw JSON.
+        </p>
+
+        <div class="baseline-strip glass-panel-subtle">
+          <div class="baseline-header">
+            <strong>Nov 2026 Baseline · MIHENK (10 Turkish L1–L2 Items)</strong>
+            <span class="mono-tag">ARCHIVED</span>
+          </div>
+          <p>
+            Earlier Week 3 baseline where <strong>GPT-OSS 20B (OVH / Pollinations)</strong> scored
+            <code>8/10 strict</code> (<code>10/10 semantic</code>) in <code>4.86s</code> after answering
+            Q2 (<code>"hypothesis"</code>) &amp; Q4 (<code>"mitochondria"</code>) in English, while
+            Gemini Flash-Lite (<code>~3s</code>), Flash (<code>~8s</code>), Pro (<code>~44s</code>), and
+            4 Neon (<code>~72s</code>) all scored <code>10/10</code> strict Turkish.
+          </p>
+        </div>
+
         <div class="card-links">
+          <a href="../../assets/week3/cs-tr-10-dec2026.json" target="_blank" rel="noopener noreferrer" class="link-btn link-primary">CS-TR-10 Raw JSON ↗</a>
           <a href="https://github.com/gorkemergune/mihenk-benchmark" target="_blank" rel="noopener noreferrer" class="link-btn">MIHENK Reference Repo ↗</a>
-          <a href="https://github.com/MahmutGok/nexa-fellowship-tasks/blob/main/week3/task3-benchmark-results.md" target="_blank" rel="noopener noreferrer" class="link-btn">Full Benchmark Results ↗</a>
+          <a href="https://github.com/MahmutGok/nexa-fellowship-tasks/blob/main/week3/task3-benchmark-results.md" target="_blank" rel="noopener noreferrer" class="link-btn">Nov 2026 Full Results ↗</a>
         </div>
       </article>
 
@@ -535,8 +602,8 @@
           </figure>
         </div>
 
-        <div class="video-feature">
-          <figure class="media-card media-card-video">
+        <div class="video-grid">
+          <figure class="media-card">
             <div class="media-frame">
               <video controls muted playsinline preload="metadata">
                 <source src="../../assets/week3/vid-ltx-video.mp4" type="video/mp4">
@@ -545,19 +612,37 @@
             </div>
             <figcaption>
               <div class="fig-header">
-                <strong>Lightricks LTX-Video Distilled (16:9 Video)</strong>
+                <strong>Video 1 · LTX-Video Distilled (T2V · 10s)</strong>
                 <span class="rating-pill rating-low">2/5</span>
               </div>
-              <p>Omitted the student, garbled the timer text to "2:0", and produced minimal motion.</p>
+              <p>Text-to-video omitted the student, garbled the timer text to "2:0", and produced minimal motion.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="media-card">
+            <div class="media-frame">
+              <video controls muted playsinline preload="metadata">
+                <source src="../../assets/week3/vid-video2.mp4" type="video/mp4">
+                Your browser does not support HTML5 video.
+              </video>
+            </div>
+            <figcaption>
+              <div class="fig-header">
+                <strong>Video 2 · Lightricks LTX-2.3 (I2V · 44.5s)</strong>
+                <span class="rating-pill rating-good">4/5</span>
+              </div>
+              <p>Image-to-video seeded with <code>img-google-nano-banana.jpg</code> (896×512, 3.04s, AAC audio). Preserves the student, code, amber lamp, rainy window, and crisp "25:00" timer, though frame-to-frame motion stays subtle and near-static.</p>
             </figcaption>
           </figure>
         </div>
 
         <p class="takeaway-box">
-          <strong>Key Observation:</strong> Text accuracy separated every model on the same prompt — only
-          Google Imagen rendered exact "25:00" digits, while faster open models dropped or garbled the timer.
-          On Turkish L1–L2 questions, every LLM understood the meaning, yet strict Turkish grading flagged
-          GPT-OSS 20B for answering two items in English.
+          <strong>Key Observation:</strong> On both <strong>CS-TR-10 (Dec 2026)</strong> and the
+          <strong>MIHENK baseline (Nov 2026)</strong>, fast low-latency models matched heavy reasoning tiers
+          on short factual CS items while running 17×–24× faster — strict grading caught minor drift like
+          singular vs plural Turkish phrasing (<code>parametreli sorgular</code>) and English substitutions.
+          For media generation, seeding <strong>LTX-2.3 I2V</strong> with Imagen's sharp frame jumped quality
+          from 2/5 to 4/5 and kept <code>"25:00"</code> readable across all 3 seconds, though motion remains modest.
         </p>
       </article>
 

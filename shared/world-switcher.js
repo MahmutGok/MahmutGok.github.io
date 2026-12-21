@@ -137,6 +137,41 @@
     }
   }
 
+  // Expose active world accent globally for shared/polish.css progress bar & UI
+  document.documentElement.style.setProperty("--mg-accent", activeWorld.color);
+
+  /**
+   * Auto-inject shared visual polish assets (`favicon.svg`, `polish.css`,
+   * `polish.js`) once across all 7 pages so no individual page needs manual wiring.
+   */
+  function ensurePolishAssets() {
+    if (document.head) {
+      if (!document.querySelector('link[rel~="icon"]')) {
+        const iconLink = document.createElement("link");
+        iconLink.rel = "icon";
+        iconLink.type = "image/svg+xml";
+        iconLink.href = ROOT_URL + "shared/favicon.svg";
+        document.head.appendChild(iconLink);
+      }
+
+      if (!document.querySelector('link[href*="polish.css"]')) {
+        const polishCss = document.createElement("link");
+        polishCss.rel = "stylesheet";
+        polishCss.href = ROOT_URL + "shared/polish.css";
+        document.head.appendChild(polishCss);
+      }
+
+      if (!document.querySelector('script[src*="polish.js"]')) {
+        const polishScript = document.createElement("script");
+        polishScript.src = ROOT_URL + "shared/polish.js";
+        polishScript.defer = true;
+        document.head.appendChild(polishScript);
+      }
+    }
+  }
+
+  ensurePolishAssets();
+
   /* ------------------------------------------------------------------------
      DOMCrawler Lazy Loader & State Sync (Tembel Yükleme ve Durum Eşitleme)
      Only loads shared/dom-crawler.{css,js} on demand when a user clicks a
