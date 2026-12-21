@@ -7,7 +7,7 @@ Personal portfolio website for **Mahmut Gök** (1st-year Computer Engineering st
 ## Structure
 
 - **`index.html` / `style.css` — `00 · Hub & Classic`**  
-  Root Showcase Launcher introducing all four interactive portfolio themes, spotlighting **AlgoLab**, displaying core projects, and preserving the **Labs & Research Archive** behind filter tabs (`All`, `Benchmarks`, `Multimodal`, `Reviews`).
+  Root Showcase Launcher introducing all four interactive portfolio themes, spotlighting **DOMCrawler** as the #1 flagship project, displaying secondary projects (**AlgoLab**, **StudySprint**, **Nashi App**), and preserving the **Labs & Research Archive** behind filter tabs (`All`, `Benchmarks`, `Multimodal`, `Reviews`).
 
 - **`themes/scuba/` — `01 · Abyssal Dive`**  
   Scuba & ocean depth-zone portfolio scrolling from `0m` to `4,000m` with a sticky dive computer HUD (`ATA` pressure, water temperature, `EAN32` gas mix), bubble/marine-snow canvas, and sonar ping trigger.
@@ -21,11 +21,14 @@ Personal portfolio website for **Mahmut Gök** (1st-year Computer Engineering st
 - **`themes/architect/` — `04 · Drafting Blueprint`**  
   Dual drafting interface pairing a light architectural vellum sheet view with a Night CRT oscilloscope mode.
 
-- **`projects/algolab/` — `★ AlgoLab Studio`**  
+- **`projects/dom-crawler/` — `★ DOMCrawler IK Lab` (#1 Flagship Project)**  
+  Standalone procedural Inverse-Kinematics web-walker lab where a spider-bot indexes real DOM words and links into a 2D Spatial Hash Grid and walks across their bounding boxes using 2.5D analytical two-bone IK (`Law of Cosines`). Includes 4 terrain presets (including live custom text), `4/6/8/10` legs, `Tripod / Ripple / Wave` gaits, **X-Ray Debug** skeleton overlay, silk strands, glitch impacts, servo audio, and bilingual **EN / TR** mentor notes.
+
+- **`projects/algolab/` — `AlgoLab Studio` (Secondary Project)**  
   Standalone, client-side **Pathfinding & Sorting Studio** with interactive 2D grid drawing (walls, weighted terrain, draggable start/target, mazes), sorting presets, **Step +1** playback, Web Audio pitch tones, Big-O complexity cards, and bilingual **EN / TR** mentor notes.
 
-- **`shared/` — Floating World Switcher**  
-  `world-switcher.css` and `world-switcher.js` inject a compact, accessible bottom-right dock across every page. It derives `ROOT_URL` dynamically from its own `<script>` `src` so relative navigation works identically on `file:///`, `http://127.0.0.1:8090/`, and `https://mahmutgok.github.io/`. Includes keyboard shortcuts `Alt+0` through `Alt+5`, `Esc` / outside-click close, and `aria-current="page"` highlighting.
+- **`shared/` — Floating World Switcher & DOMCrawler Overlay Engine**  
+  `world-switcher.css` and `world-switcher.js` inject a compact, accessible bottom-right dock across every page. It derives `ROOT_URL` dynamically from its own `<script>` `src` so relative navigation works identically on `file:///`, `http://127.0.0.1:8090/`, and `https://mahmutgok.github.io/`. Includes keyboard shortcuts `Alt+0` through `Alt+6`, `Esc` / outside-click close, `aria-current="page"` highlighting, and lazy-loading for `shared/dom-crawler.{css,js}` via any `[data-release-crawler]` button or **`Alt+C`**.
 
 - **`assets/week3/` — Preserved Research Media**  
   Generated 16:9 image and video outputs used in the Multimodal Benchmark gallery across the Hub and theme worlds.
@@ -39,7 +42,9 @@ Personal portfolio website for **Mahmut Gök** (1st-year Computer Engineering st
 | `Alt+2` | Tactical Hangar (`themes/bunker/index.html`) |
 | `Alt+3` | Voyager Flight Deck (`themes/orbital/index.html`) |
 | `Alt+4` | Drafting Blueprint (`themes/architect/index.html`) |
-| `Alt+5` | AlgoLab Studio (`projects/algolab/index.html`) |
+| `Alt+5` | DOMCrawler IK Lab (`projects/dom-crawler/index.html`) |
+| `Alt+6` | AlgoLab Studio (`projects/algolab/index.html`) |
+| `Alt+C` | Release / Dock DOMCrawler overlay on the current portfolio page |
 
 ## Preserved Labs & Research Archive
 

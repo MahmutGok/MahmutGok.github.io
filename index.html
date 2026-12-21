@@ -34,11 +34,12 @@
       </p>
       <div class="hero-actions">
         <a href="#worlds" class="btn btn-primary">Explore Theme Lab ↓</a>
-        <a href="projects/algolab/index.html" class="btn btn-secondary">Launch AlgoLab →</a>
+        <a href="projects/dom-crawler/index.html" class="btn btn-secondary">Open DOMCrawler Lab →</a>
+        <button type="button" class="btn btn-crawler" data-release-crawler data-idle-label="🕷 Release Crawler" data-active-label="✕ Dock Crawler" aria-pressed="false">🕷 Release Crawler</button>
       </div>
       <p class="shortcut-note">
-        Tip: Use the floating <strong>World Switcher</strong> in the bottom-right corner or press
-        <kbd>Alt+0</kbd>–<kbd>Alt+5</kbd> to jump between themes and AlgoLab.
+        Tip: Use the floating <strong>World Switcher</strong> in the bottom-right corner, press
+        <kbd>Alt+0</kbd>–<kbd>Alt+6</kbd> to switch themes &amp; labs, or press <kbd>Alt+C</kbd> to release/dock the DOMCrawler spider-bot on this page.
       </p>
     </section>
 
@@ -185,53 +186,107 @@
         </p>
       </div>
 
-      <!-- Featured Project Spotlight: AlgoLab -->
-      <article class="spotlight-card">
+      <!-- Featured Project Spotlight #1: DOMCrawler -->
+      <article class="spotlight-card spotlight-crawler">
         <div class="spotlight-content">
           <div class="spotlight-badges">
-            <span class="badge-featured">★ Featured Project</span>
+            <span class="badge-featured badge-crawler">★ Featured Project</span>
             <span class="badge-key">Alt+5</span>
+            <span class="badge-key">Alt+C Overlay</span>
           </div>
-          <h3>AlgoLab — Interactive Pathfinding &amp; Sorting Studio</h3>
+          <h3>DOMCrawler — Procedural IK Web-Walker Engine</h3>
           <p>
-            A standalone client-side visualizer for learning graph traversal and sorting step by step.
-            Draw walls or weighted terrain (cost 5), drag start/target nodes, generate mazes,
-            single-step through frames with <strong>Step +1</strong>, toggle Web Audio pitch tones,
-            and read bilingual EN/TR mentor notes alongside Big-O complexity cards.
+            A zero-dependency procedural spider-bot that indexes real DOM words and links into a
+            2D Spatial Hash Grid and literally walks across their bounding boxes using 2.5D analytical
+            two-bone Inverse Kinematics (Law of Cosines). Toggle live X-Ray skeletons, catenary silk
+            strands, word glitch impacts, servo audio, and custom text terrain presets.
           </p>
           <div class="tag-row">
-            <span>A* / Dijkstra / BFS / DFS</span>
-            <span>Quick / Merge / Insertion / Selection / Bubble</span>
-            <span>EN / TR Notes</span>
+            <span>2.5D Inverse Kinematics</span>
+            <span>Spatial Hash Grid</span>
+            <span>Tripod / Ripple / Wave Gait</span>
+            <span>X-Ray Debug</span>
             <span>Vanilla JS</span>
           </div>
           <div class="card-links">
-            <a href="projects/algolab/index.html" class="btn btn-primary btn-sm">Open AlgoLab Studio →</a>
+            <a href="projects/dom-crawler/index.html" class="btn btn-crawler-primary btn-sm">Open DOMCrawler Lab →</a>
+            <button type="button" class="btn btn-crawler btn-sm" data-release-crawler data-idle-label="🕷 Release Crawler" data-active-label="✕ Dock Crawler" aria-pressed="false">🕷 Release Crawler</button>
           </div>
         </div>
 
-        <!-- Pure CSS Mini Visual Preview (AlgoLab motif) -->
-        <div class="spotlight-visual" aria-hidden="true">
-          <div class="mini-grid">
-            <span class="c start"></span><span class="c path"></span><span class="c path"></span><span class="c wall"></span><span class="c"></span>
-            <span class="c vis"></span><span class="c vis"></span><span class="c path"></span><span class="c wall"></span><span class="c"></span>
-            <span class="c"></span><span class="c weight"></span><span class="c path"></span><span class="c path"></span><span class="c end"></span>
+        <!-- Pure CSS + Inline SVG Mini Visual Preview (DOMCrawler motif) -->
+        <div class="spotlight-visual crawler-visual" aria-hidden="true">
+          <div class="cv-words">
+            <span class="cv-word cv-w1">index()</span>
+            <span class="cv-word cv-w2 cv-hit">href</span>
+            <span class="cv-word cv-w3">spatial</span>
+            <span class="cv-word cv-w4 cv-hit">grid</span>
+            <span class="cv-word cv-w5">acos()</span>
+            <span class="cv-word cv-w6">gait</span>
           </div>
-          <div class="mini-bars">
-            <span style="height: 36%"></span>
-            <span style="height: 62%"></span>
-            <span class="bar-active" style="height: 48%"></span>
-            <span class="bar-swap" style="height: 84%"></span>
-            <span style="height: 28%"></span>
-            <span style="height: 70%"></span>
-            <span class="bar-done" style="height: 92%"></span>
-            <span class="bar-done" style="height: 100%"></span>
+          <svg class="cv-spider" viewBox="0 0 220 120" fill="none">
+            <!-- Faint X-ray silk lines -->
+            <line x1="62" y1="26" x2="146" y2="88" stroke="rgba(56,189,248,0.28)" stroke-dasharray="3 3" />
+            <line x1="158" y1="30" x2="72" y2="92" stroke="rgba(56,189,248,0.28)" stroke-dasharray="3 3" />
+            <!-- Left 4 IK legs -->
+            <polyline points="104,58 76,34 42,26" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <polyline points="102,62 66,48 28,50" stroke="#f43f5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <polyline points="102,66 68,78 36,92" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <polyline points="106,70 84,96 64,108" stroke="#f43f5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Right 4 IK legs -->
+            <polyline points="116,58 144,34 178,26" stroke="#f43f5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <polyline points="118,62 154,48 192,50" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <polyline points="118,66 152,78 184,92" stroke="#f43f5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <polyline points="114,70 136,96 156,108" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Knee joints -->
+            <circle cx="76" cy="34" r="3" fill="#0b1120" stroke="#38bdf8" stroke-width="1.5" />
+            <circle cx="66" cy="48" r="3" fill="#0b1120" stroke="#f43f5e" stroke-width="1.5" />
+            <circle cx="68" cy="78" r="3" fill="#0b1120" stroke="#38bdf8" stroke-width="1.5" />
+            <circle cx="144" cy="34" r="3" fill="#0b1120" stroke="#f43f5e" stroke-width="1.5" />
+            <circle cx="154" cy="48" r="3" fill="#0b1120" stroke="#38bdf8" stroke-width="1.5" />
+            <circle cx="152" cy="78" r="3" fill="#0b1120" stroke="#f43f5e" stroke-width="1.5" />
+            <!-- Foot anchors -->
+            <circle cx="42" cy="26" r="2.6" fill="#38bdf8" />
+            <circle cx="178" cy="26" r="2.6" fill="#f43f5e" />
+            <circle cx="28" cy="50" r="2.6" fill="#f43f5e" />
+            <circle cx="192" cy="50" r="2.6" fill="#38bdf8" />
+            <circle cx="36" cy="92" r="2.6" fill="#38bdf8" />
+            <circle cx="184" cy="92" r="2.6" fill="#f43f5e" />
+            <!-- Segmented chassis & glowing eyes -->
+            <ellipse cx="110" cy="64" rx="14" ry="11" fill="#0f172a" stroke="#f43f5e" stroke-width="2" />
+            <circle cx="105" cy="61" r="2.2" fill="#38bdf8" />
+            <circle cx="115" cy="61" r="2.2" fill="#38bdf8" />
+          </svg>
+          <div class="cv-caption">
+            <span>IK: 8 LEGS</span>
+            <span>θ₁ / θ₂ LIVE</span>
           </div>
         </div>
       </article>
 
-      <!-- Other Canonical Projects -->
-      <div class="project-grid two-col">
+      <!-- Secondary Projects Grid (AlgoLab, StudySprint, Nashi App) -->
+      <div class="project-grid three-col">
+        <article class="card card-algolab">
+          <div class="card-top-row">
+            <h3>AlgoLab — Pathfinding &amp; Sorting Studio</h3>
+            <span class="badge-key">Alt+6</span>
+          </div>
+          <p>
+            Interactive visualizer for A*, Dijkstra, BFS, DFS, and 5 sorting algorithms. Draw walls or
+            weight-5 terrain, generate mazes, step frame-by-frame with <strong>Step +1</strong>, toggle
+            Web Audio tones, and read bilingual EN/TR mentor notes.
+          </p>
+          <div class="tag-row">
+            <span>A* / Dijkstra</span>
+            <span>Sorting</span>
+            <span>EN / TR</span>
+            <span>Vanilla JS</span>
+          </div>
+          <div class="card-links">
+            <a href="projects/algolab/index.html">Open AlgoLab →</a>
+          </div>
+        </article>
+
         <article class="card">
           <h3>StudySprint — Pomodoro &amp; Session Task Timer</h3>
           <p>

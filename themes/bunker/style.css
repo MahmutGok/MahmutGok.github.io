@@ -636,6 +636,33 @@ kbd {
   background: var(--bg-inset);
 }
 
+/* DOMCrawler Release / Dock button (örümcek-bot aktif/pasif stili) */
+.hud-btn-crawler {
+  border-color: var(--accent-border);
+  background: var(--accent-dim);
+  color: var(--accent-bright);
+}
+
+.hud-btn-crawler:hover {
+  border-color: var(--accent-bright);
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.hud-btn-crawler.is-crawler-active,
+.hud-link-crawler.is-crawler-active {
+  border-color: #fb7185;
+  background: rgba(244, 63, 94, 0.22);
+  color: #ffe4e6;
+}
+
+.hud-btn-crawler.is-crawler-active:hover,
+.hud-link-crawler.is-crawler-active:hover {
+  border-color: #fda4af;
+  background: rgba(244, 63, 94, 0.36);
+  color: #ffffff;
+}
+
 .hud-btn-compact {
   padding: 7px 14px;
   font-size: 0.74rem;
@@ -747,11 +774,40 @@ kbd {
   color: var(--text-secondary);
 }
 
-/* --- 9. LVL B2 — Active Projects --- */
+/* --- 9. LVL B2 — Active Projects (2x2 balanced grid for 4 bays) --- */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
+}
+
+.project-frame-featured {
+  background: var(--accent-border);
+}
+
+.project-frame-featured .armor-panel {
+  background:
+    linear-gradient(145deg, var(--accent-dim) 0%, transparent 48%),
+    var(--bg-surface);
+}
+
+.bay-status-flagship {
+  border-color: var(--accent-border);
+  background: var(--accent-dim);
+  color: var(--accent-bright);
+}
+
+.hud-link-crawler {
+  border-color: var(--accent-border);
+  background: var(--bg-elevated);
+  color: var(--accent-bright);
+  cursor: pointer;
+}
+
+.hud-link-crawler:hover {
+  border-color: var(--accent-bright);
+  background: var(--accent-dim);
+  color: var(--text-primary);
 }
 
 .project-panel {

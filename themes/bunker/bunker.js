@@ -281,7 +281,7 @@
       group: "FLOOR",
       label: "LVL B2 — Active Projects",
       hint: "#lvl-b2",
-      keywords: "projects bays algolab studysprint nashi",
+      keywords: "projects bays domcrawler crawler algolab studysprint nashi",
       run: () => jumpToFloor("lvl-b2"),
     },
     {
@@ -361,6 +361,25 @@
       hint: "Hugging Face",
       keywords: "dataset turkishmmlu gsm8k huggingface",
       run: () => openDrawerAndJump("drawer-datasets"),
+    },
+    {
+      group: "PROJECT",
+      label: "DOMCrawler IK Lab",
+      hint: "Flagship App",
+      keywords: "domcrawler crawler spider ik inverse kinematics lab prototype",
+      run: () => openUrl("../../projects/dom-crawler/index.html", false),
+    },
+    {
+      group: "CRAWLER",
+      label: "Release / Dock DOMCrawler",
+      hint: "Alt+C",
+      keywords: "release dock toggle spider crawler overlay bot",
+      run: () => {
+        const trigger = document.querySelector("[data-release-crawler]");
+        if (trigger) {
+          trigger.click();
+        }
+      },
     },
     {
       group: "PROJECT",

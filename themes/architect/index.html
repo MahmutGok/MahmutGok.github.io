@@ -98,7 +98,15 @@
             </p>
 
             <div class="hero-actions">
-              <a href="../../projects/algolab/index.html" class="btn btn-primary">Open AlgoLab Studio →</a>
+              <a href="../../projects/dom-crawler/index.html" class="btn btn-primary">Open DOMCrawler Lab →</a>
+              <button
+                type="button"
+                class="btn btn-crawler"
+                data-release-crawler
+                data-idle-label="🕷 Release Crawler"
+                data-active-label="✕ Dock Crawler"
+                aria-pressed="false"
+              >🕷 Release Crawler</button>
               <a href="#dwg-02" class="btn btn-outline">Inspect Modules</a>
               <a href="#dwg-03" class="btn btn-outline">Lab Archive</a>
             </div>
@@ -259,11 +267,44 @@
           </header>
 
           <div class="modules-grid">
-            <!-- MOD-01: AlgoLab -->
+            <!-- MOD-01: DOMCrawler -->
             <article class="plate-card module-card is-featured">
               <div class="module-head">
                 <span class="part-no">MOD-01</span>
                 <span class="module-badge badge-primary">FLAGSHIP LAB</span>
+              </div>
+              <h3 class="module-title">DOMCrawler — Procedural IK Web-Walker Engine</h3>
+              <p class="module-desc">
+                Zero-dependency 2.5D spider-bot driven by analytical Law of Cosines inverse kinematics (ters kinematik)
+                that indexes real DOM words and links into a spatial hash grid and walks across bounding boxes with
+                configurable tripod/ripple/wave gaits, X-Ray debug view, silk strands, and custom text terrain.
+              </p>
+              <div class="chip-row" aria-label="Technologies used">
+                <span>HTML5 Canvas</span>
+                <span>Vanilla JS</span>
+                <span>2.5D IK</span>
+                <span>Spatial Hash</span>
+                <span>Gait Cycle</span>
+                <span>X-Ray Debug</span>
+              </div>
+              <div class="module-links">
+                <a href="../../projects/dom-crawler/index.html" class="mod-link mod-link-main">Open IK Lab →</a>
+                <button
+                  type="button"
+                  class="mod-link mod-link-crawler"
+                  data-release-crawler
+                  data-idle-label="Release on Page"
+                  data-active-label="✕ Dock Crawler"
+                  aria-pressed="false"
+                >Release on Page</button>
+              </div>
+            </article>
+
+            <!-- MOD-02: AlgoLab -->
+            <article class="plate-card module-card">
+              <div class="module-head">
+                <span class="part-no">MOD-02</span>
+                <span class="module-badge">INTERACTIVE LAB</span>
               </div>
               <h3 class="module-title">AlgoLab — Interactive Pathfinding &amp; Sorting Studio</h3>
               <p class="module-desc">
@@ -282,10 +323,10 @@
               </div>
             </article>
 
-            <!-- MOD-02: StudySprint -->
+            <!-- MOD-03: StudySprint -->
             <article class="plate-card module-card">
               <div class="module-head">
-                <span class="part-no">MOD-02</span>
+                <span class="part-no">MOD-03</span>
                 <span class="module-badge">WEB APP</span>
               </div>
               <h3 class="module-title">StudySprint — Pomodoro &amp; Session Task Timer</h3>
@@ -308,10 +349,10 @@
               </div>
             </article>
 
-            <!-- MOD-03: Nashi App -->
+            <!-- MOD-04: Nashi App -->
             <article class="plate-card module-card">
               <div class="module-head">
-                <span class="part-no">MOD-03</span>
+                <span class="part-no">MOD-04</span>
                 <span class="module-badge">CODE AUDIT</span>
               </div>
               <h3 class="module-title">Nashi App — Open-Source Desktop Toolkit Audit &amp; Fork</h3>

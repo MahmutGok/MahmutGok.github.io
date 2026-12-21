@@ -129,7 +129,15 @@
 
         <div class="hero-actions">
           <a href="#zone-twilight" class="btn btn-primary">Descend to Projects ↓</a>
-          <a href="../../projects/algolab/index.html" class="btn btn-secondary">Launch AlgoLab →</a>
+          <a href="../../projects/dom-crawler/index.html" class="btn btn-secondary">DOMCrawler Lab →</a>
+          <button
+            type="button"
+            class="btn btn-crawler"
+            data-release-crawler
+            data-idle-label="🕷 Release Crawler"
+            data-active-label="✕ Dock Crawler"
+            aria-pressed="false"
+          >🕷 Release Crawler</button>
           <a href="https://github.com/MahmutGok" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub ↗</a>
         </div>
 
@@ -182,7 +190,7 @@
         <a href="#zone-twilight" class="dive-map-item glass-panel-subtle">
           <span class="map-depth">40–200m</span>
           <strong>Twilight</strong>
-          <span>3 core projects</span>
+          <span>4 core projects</span>
         </a>
         <a href="#zone-midnight" class="dive-map-item glass-panel-subtle">
           <span class="map-depth">200–1,000m</span>
@@ -215,10 +223,44 @@
       </div>
 
       <div class="project-grid">
-        <!-- Project 1: AlgoLab -->
+        <!-- Project 1: DOMCrawler (Flagship) -->
         <article class="glass-panel project-card project-card-featured">
           <div class="card-top-meta">
-            <span class="mono-tag tag-accent">DEPTH 65m</span>
+            <span class="mono-tag tag-crawler">PROJECT 01 · 55m</span>
+            <span class="card-category">Procedural IK Engine</span>
+          </div>
+          <h3>DOMCrawler — Procedural IK Web-Walker Engine</h3>
+          <p>
+            A zero-dependency mechanical spider-bot that indexes live DOM words and links into a
+            2D spatial hash grid, then walks across their bounding boxes using 2.5D Law of Cosines
+            inverse kinematics, configurable gait cycles (tripod, ripple, wave), silk strands, and
+            an interactive X-Ray Debug overlay.
+          </p>
+          <ul class="tag-list" aria-label="DOMCrawler technologies">
+            <li>Vanilla JS</li>
+            <li>2.5D IK</li>
+            <li>Law of Cosines</li>
+            <li>Spatial Hash Grid</li>
+            <li>Gait Cycle</li>
+            <li>X-Ray Debug</li>
+          </ul>
+          <div class="card-links">
+            <a href="../../projects/dom-crawler/index.html" class="link-btn link-primary">Open IK Lab →</a>
+            <button
+              type="button"
+              class="link-btn link-crawler"
+              data-release-crawler
+              data-idle-label="Release on Page"
+              data-active-label="✕ Dock Crawler"
+              aria-pressed="false"
+            >Release on Page</button>
+          </div>
+        </article>
+
+        <!-- Project 2: AlgoLab -->
+        <article class="glass-panel project-card">
+          <div class="card-top-meta">
+            <span class="mono-tag tag-accent">PROJECT 02 · 85m</span>
             <span class="card-category">Interactive Web App</span>
           </div>
           <h3>AlgoLab — Interactive Pathfinding &amp; Sorting Studio</h3>
@@ -240,10 +282,10 @@
           </div>
         </article>
 
-        <!-- Project 2: StudySprint -->
+        <!-- Project 3: StudySprint -->
         <article class="glass-panel project-card">
           <div class="card-top-meta">
-            <span class="mono-tag">DEPTH 110m</span>
+            <span class="mono-tag">PROJECT 03 · 125m</span>
             <span class="card-category">Productivity App</span>
           </div>
           <h3>StudySprint — Pomodoro &amp; Session Task Timer</h3>
@@ -267,10 +309,10 @@
           </div>
         </article>
 
-        <!-- Project 3: Nashi App -->
+        <!-- Project 4: Nashi App -->
         <article class="glass-panel project-card">
           <div class="card-top-meta">
-            <span class="mono-tag">DEPTH 165m</span>
+            <span class="mono-tag">PROJECT 04 · 170m</span>
             <span class="card-category">Open-Source Audit</span>
           </div>
           <h3>Nashi App — Open-Source Desktop Toolkit Audit &amp; Fork</h3>

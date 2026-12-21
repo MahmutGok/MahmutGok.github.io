@@ -451,7 +451,8 @@ html[data-mode="night"] .hw-switch-thumb {
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.65rem;
+  gap: 0.6rem;
+  max-width: 460px;
 }
 
 .btn {
@@ -500,6 +501,35 @@ html[data-mode="night"] .btn-primary:hover {
 .btn-outline:hover {
   border-color: var(--accent);
   color: var(--accent);
+}
+
+/* Interactive DOMCrawler Release button (örümcek bot başlatma düğmesi) */
+.btn-crawler {
+  background: var(--accent-bg);
+  color: var(--accent);
+  border-color: var(--accent);
+  cursor: pointer;
+}
+
+.btn-crawler:hover {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+html[data-mode="night"] .btn-crawler:hover {
+  color: #161002;
+}
+
+.btn-crawler.is-crawler-active {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-bg);
+}
+
+html[data-mode="night"] .btn-crawler.is-crawler-active {
+  color: #161002;
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.35);
 }
 
 /* Oscilloscope unit panel (osiloskop cihaz modülü) */
@@ -900,9 +930,10 @@ html[data-mode="night"] .dwg-code {
 /* ==========================================================================
    DWG-02: Assembly Modules (Projects)
    ========================================================================== */
+/* 2x2 balanced assembly plate on desktop/tablet (2×2 dengeli pafta ızgarası) */
 .modules-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.15rem;
 }
 
@@ -1004,6 +1035,25 @@ html[data-mode="night"] .dwg-code {
 .mod-link-main {
   border-color: var(--ink-primary);
   color: var(--ink-primary);
+}
+
+.mod-link-crawler {
+  cursor: pointer;
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-bg);
+}
+
+.mod-link-crawler:hover,
+.mod-link-crawler.is-crawler-active {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+html[data-mode="night"] .mod-link-crawler:hover,
+html[data-mode="night"] .mod-link-crawler.is-crawler-active {
+  color: #161002;
 }
 
 /* ==========================================================================

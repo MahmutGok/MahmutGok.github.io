@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOMCrawler — Procedural IK Web-Walker Lab</title>
+  <meta name="description" content="Interactive 2.5D procedural Inverse Kinematics (IK) web crawler laboratory. Watch a multi-legged spider-bot index real DOM words, solve Law of Cosines joints, and walk across headings, code tokens, word islands, or your own custom text.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../../shared/dom-crawler.css">
+  <link rel="stylesheet" href="../../shared/world-switcher.css">
+  <script src="../../shared/dom-crawler.js" defer></script>
+  <script src="../../shared/world-switcher.js" defer></script>
+  <script src="lab.js" defer></script>
+</head>
+<body>
+  <!-- Subtle engineering blueprint backdrop grid -->
+  <div class="lab-backdrop" aria-hidden="true"></div>
+
+  <!--
+    Fixed full-viewport canvas aligned in document coordinates with #crawler-terrain.
+    DOMCrawler stores footholds in document coordinates (docX, docY) and projects
+    screenY = y - scrollY - z * 0.55. Keeping this canvas fixed with pointer-events: none
+    guarantees pixel-accurate alignment at every scroll position and viewport width.
+  -->
+  <canvas id="crawler-canvas" class="crawler-overlay-canvas" aria-hidden="true"></canvas>
+
+  <div class="lab-shell">
+    <!-- ==================================================================
+         HEADER: Navigation, Brand, Language Toggle
+         ================================================================== -->
+    <header class="lab-header">
+      <div class="header-left">
+        <nav class="header-nav" aria-label="Site navigation">
+          <a class="nav-pill" href="../../index.html" aria-label="Back to Mahmut Gök Portfolio Hub">
+            <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12.5 4.5 7 10l5.5 5.5"/>
+            </svg>
+            <span data-i18n="navHub">Portfolio Hub</span>
+          </a>
+          <a class="nav-pill nav-pill-secondary" href="../algolab/index.html" aria-label="Open AlgoLab Studio">
+            <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2.5" y="2.5" width="6" height="6" rx="1"/>
+              <rect x="11.5" y="2.5" width="6" height="6" rx="1"/>
+              <rect x="7" y="11.5" width="6" height="6" rx="1"/>
+              <path d="M8.5 5.5h3M5.5 8.5v2a2.5 2.5 0 0 0 2.5 2.5"/>
+            </svg>
+            <span>AlgoLab</span>
+          </a>
+        </nav>
+
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3.2"/>
+              <path d="M9.4 10.2 5 6.5 2.5 9.5"/>
+              <path d="M14.6 10.2 19 6.5l2.5 3"/>
+              <path d="M9.2 13.6 4.5 16 2.8 19.5"/>
+              <path d="M14.8 13.6 19.5 16l1.7 3.5"/>
+              <path d="M8.8 12H3.5"/>
+              <path d="M15.2 12h5.3"/>
+              <circle cx="10.8" cy="11.4" r="0.6" fill="currentColor"/>
+              <circle cx="13.2" cy="11.4" r="0.6" fill="currentColor"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title-row">
+              <h1 class="brand-title">DOMCrawler</h1>
+              <span class="brand-badge">IK LAB · 2.5D</span>
+            </div>
+            <p class="brand-subtitle" data-i18n="subtitle">Procedural Inverse Kinematics Web-Walker</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="status-chip" id="engine-status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="engine-status-text" data-i18n="statusLive">LIVE</span>
+        </div>
+
+        <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Toggle explanations between English and Turkish" title="Switch EN / TR">
+          <span class="lang-opt is-active" data-lang-opt="en">EN</span>
+          <span class="lang-sep">/</span>
+          <span class="lang-opt" data-lang-opt="tr">TR</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================================================================
+         LIVE TELEMETRY STRIP (Real-time data from controller.getTelemetry)
+         ================================================================== -->
+    <section class="telemetry-strip" aria-label="Live crawler telemetry">
+      <div class="metric-card">
+        <span class="metric-label" data-i18n="metricFootholds">Footholds Indexed</span>
+        <span class="metric-value mono" id="stat-footholds">0</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label" data-i18n="metricSteps">Steps Taken</span>
+        <span class="metric-value mono metric-cyan" id="stat-steps">0</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label" data-i18n="metricLinks">Links Crawled</span>
+        <span class="metric-value mono metric-rose" id="stat-links">0</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label" data-i18n="metricSwinging">Swinging Legs</span>
+        <span class="metric-value mono" id="stat-swinging">0 / 8</span>
+      </div>
+      <div class="metric-card metric-card-wide">
+        <span class="metric-label" data-i18n="metricActiveWord">Active Word</span>
+        <span class="metric-value mono metric-word" id="stat-active-word">—</span>
+      </div>
+      <div class="metric-card metric-card-angles">
+        <span class="metric-label" data-i18n="metricAngles">Leg 0–1 θ₁ / θ₂</span>
+        <span class="metric-value mono metric-small" id="stat-angles">L0 — | L1 —</span>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         STAGE QUICK BAR: Terrain Presets & Mobile Control Drawer Toggle
+         ================================================================== -->
+    <div class="stage-bar">
+      <div class="preset-group" role="tablist" aria-label="Terrain presets">
+        <button type="button" class="preset-btn is-active" role="tab" aria-selected="true" data-preset="manifesto" data-i18n="presetManifesto">
+          Manifesto &amp; Links
+        </button>
+        <button type="button" class="preset-btn" role="tab" aria-selected="false" data-preset="code" data-i18n="presetCode">
+          Java / Python Code
+        </button>
+        <button type="button" class="preset-btn" role="tab" aria-selected="false" data-preset="archipelago" data-i18n="presetArchipelago">
+          Word Islands
+        </button>
+        <button type="button" class="preset-btn" role="tab" aria-selected="false" data-preset="custom" data-i18n="presetCustom">
+          Custom Text
+        </button>
+      </div>
+
+      <div class="stage-quick-actions">
+        <button type="button" class="quick-btn" id="quick-xray" aria-pressed="false">
+          <span class="quick-dot" aria-hidden="true"></span>
+          <span data-i18n="toggleXray">IK X-Ray</span>
+        </button>
+        <button type="button" class="quick-btn" id="quick-pause" aria-pressed="false" data-i18n="btnPause">
+          Pause
+        </button>
+        <button type="button" class="quick-btn controls-toggle-btn" id="controls-toggle" aria-expanded="true" aria-controls="control-deck">
+          <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 6h12M4 10h12M4 14h12"/>
+            <circle cx="8" cy="6" r="1.6" fill="currentColor"/>
+            <circle cx="13" cy="10" r="1.6" fill="currentColor"/>
+            <circle cx="7" cy="14" r="1.6" fill="currentColor"/>
+          </svg>
+          <span data-i18n="btnControls">Controls</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================================================================
+         MAIN WORKSPACE: Live Interactive Terrain Stage + Control Deck
+         ================================================================== -->
+    <main class="lab-workspace">
+      <!-- LEFT: Live Interactive Terrain Stage -->
+      <div class="stage-column">
+        <div class="stage-frame">
+          <div class="stage-frame-head">
+            <div class="stage-hint">
+              <span class="hint-dot" aria-hidden="true"></span>
+              <span id="mode-hint" data-i18n="hintRoam">Auto-Roam active — switch to Follow Cursor or Click Waypoints to steer the crawler across real DOM words.</span>
+            </div>
+            <div class="stage-meta mono">
+              <span id="stage-preset-tag">PRESET 01</span>
+              <span class="meta-sep">·</span>
+              <span id="stage-gait-tag">8 LEG / TRIPOD</span>
+            </div>
+          </div>
+
+          <!-- Custom Text Editor (shown only when preset === "custom") -->
+          <div class="custom-editor" id="custom-editor" hidden>
+            <label class="custom-editor-label" for="custom-terrain-input" data-i18n="customLabel">
+              Write or paste any text below — the crawler re-indexes every word into 2D Spatial Hash footholds in real time.
+            </label>
+            <div class="custom-editor-row">
+              <textarea
+                id="custom-terrain-input"
+                rows="3"
+                spellcheck="false"
+                placeholder="Type sentences, code, or ideas here..."
+              >Inverse kinematics converts a target foothold coordinate into hip and knee joint angles using the Law of Cosines. Every word inside this DOM container becomes a walkable node inside a 120px Spatial Hash Grid. Try editing this paragraph or pasting your own notes to watch the spider-bot recalculate footholds instantaneously!</textarea>
+              <div class="custom-editor-actions">
+                <button type="button" class="btn btn-primary" id="apply-custom-btn" data-i18n="btnApplyTerrain">Apply Terrain</button>
+                <button type="button" class="btn btn-ghost" id="sample-custom-btn" data-i18n="btnLoadSample">Sample</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Actual DOM terrain scanned by DOMCrawler -->
+          <div id="crawler-terrain" class="crawler-terrain" data-preset="manifesto" tabindex="0" aria-label="Interactive DOM terrain stage">
+            <!-- Populated dynamically on load & preset change by lab.js -->
+          </div>
+        </div>
+
+        <!-- Leg Phase Strip (live stepping visualizer for every active leg) -->
+        <div class="gait-visualizer" aria-label="Leg gait cycle state">
+          <div class="gait-vis-head">
+            <span class="gait-vis-title" data-i18n="gaitStripTitle">Gait Phase Monitor</span>
+            <span class="gait-vis-legend">
+              <span class="legend-item"><i class="leg-dot is-planted"></i><span data-i18n="legPlanted">Planted</span></span>
+              <span class="legend-item"><i class="leg-dot is-swing"></i><span data-i18n="legSwinging">Swing Arc</span></span>
+            </span>
+          </div>
+          <div class="gait-bars" id="gait-bars"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Control Deck + Live Index Feed -->
+      <aside class="control-deck" id="control-deck" aria-label="Crawler controls and index feed">
+        <!-- Behavior Modes -->
+        <section class="panel-block">
+          <div class="panel-head">
+            <h2 class="panel-title" data-i18n="secBehavior">Behavior Mode</h2>
+            <span class="panel-code">MODE</span>
+          </div>
+          <div class="mode-grid" role="radiogroup" aria-label="Crawler behavior mode">
+            <button type="button" class="mode-btn" data-mode="cursor" role="radio" aria-checked="false" data-i18n="modeCursor">
+              Follow Cursor
+            </button>
+            <button type="button" class="mode-btn" data-mode="waypoint" role="radio" aria-checked="false" data-i18n="modeWaypoint">
+              Click Waypoints
+            </button>
+            <button type="button" class="mode-btn is-active" data-mode="roam" role="radio" aria-checked="true" data-i18n="modeRoam">
+              Auto-Roam
+            </button>
+            <button type="button" class="mode-btn" data-mode="links" role="radio" aria-checked="false" data-i18n="modeLinks">
+              Link Hunter
+            </button>
+          </div>
+          <div class="action-row">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-clear-waypoints" data-i18n="btnClearWaypoints">
+              Clear Waypoints
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-reindex" data-i18n="btnReindex">
+              Re-Index DOM
+            </button>
+          </div>
+        </section>
+
+        <!-- Morphology & Gait -->
+        <section class="panel-block">
+          <div class="panel-head">
+            <h2 class="panel-title" data-i18n="secMorphology">Morphology &amp; Gait</h2>
+            <span class="panel-code">RIG</span>
+          </div>
+
+          <div class="control-field">
+            <span class="field-label" data-i18n="lblLegCount">Leg Count</span>
+            <div class="seg-row" id="leg-count-group" role="radiogroup" aria-label="Leg count">
+              <button type="button" class="seg-pill" data-legs="4" role="radio" aria-checked="false">4</button>
+              <button type="button" class="seg-pill" data-legs="6" role="radio" aria-checked="false">6</button>
+              <button type="button" class="seg-pill is-active" data-legs="8" role="radio" aria-checked="true">8</button>
+              <button type="button" class="seg-pill" data-legs="10" role="radio" aria-checked="false">10</button>
+            </div>
+          </div>
+
+          <div class="control-field">
+            <span class="field-label" data-i18n="lblGait">Gait Cycle</span>
+            <div class="seg-row seg-row-3" id="gait-group" role="radiogroup" aria-label="Gait scheduler">
+              <button type="button" class="seg-pill is-active" data-gait="tripod" role="radio" aria-checked="true" data-i18n="gaitTripod">Tripod</button>
+              <button type="button" class="seg-pill" data-gait="ripple" role="radio" aria-checked="false" data-i18n="gaitRipple">Ripple</button>
+              <button type="button" class="seg-pill" data-gait="wave" role="radio" aria-checked="false" data-i18n="gaitWave">Wave</button>
+            </div>
+          </div>
+
+          <div class="slider-field">
+            <label for="slider-speed">
+              <span data-i18n="lblSpeed">Walk Speed</span>
+              <span class="slider-val mono" id="val-speed">1.15×</span>
+            </label>
+            <input type="range" id="slider-speed" min="0.4" max="2.5" step="0.05" value="1.15">
+          </div>
+
+          <div class="slider-field">
+            <label for="slider-step-height">
+              <span data-i18n="lblStepHeight">Step Arc Height</span>
+              <span class="slider-val mono" id="val-step-height">28px</span>
+            </label>
+            <input type="range" id="slider-step-height" min="10" max="55" step="1" value="28">
+          </div>
+
+          <div class="slider-field">
+            <label for="slider-limb-scale">
+              <span data-i18n="lblLimbScale">Limb Span</span>
+              <span class="slider-val mono" id="val-limb-scale">1.05×</span>
+            </label>
+            <input type="range" id="slider-limb-scale" min="0.7" max="1.45" step="0.05" value="1.05">
+          </div>
+
+          <div class="slider-field">
+            <label for="slider-elevation">
+              <span data-i18n="lblElevation">Body Elevation</span>
+              <span class="slider-val mono" id="val-elevation">26px</span>
+            </label>
+            <input type="range" id="slider-elevation" min="12" max="44" step="1" value="26">
+          </div>
+        </section>
+
+        <!-- Visual & Audio FX Toggles -->
+        <section class="panel-block">
+          <div class="panel-head">
+            <h2 class="panel-title" data-i18n="secVisuals">Visual &amp; Debug Layers</h2>
+            <span class="panel-code">FX</span>
+          </div>
+
+          <div class="toggle-list">
+            <label class="toggle-row" for="toggle-xray">
+              <span class="toggle-text">
+                <strong data-i18n="toggleXray">IK X-Ray / Debug</strong>
+                <small data-i18n="toggleXraySub">Joint bones, θ₁/θ₂ angles &amp; support polygon</small>
+              </span>
+              <input type="checkbox" id="toggle-xray">
+              <span class="switch-ui" aria-hidden="true"></span>
+            </label>
+
+            <label class="toggle-row" for="toggle-silk">
+              <span class="toggle-text">
+                <strong data-i18n="toggleSilk">Silk Strands</strong>
+                <small data-i18n="toggleSilkSub">Catenary trail between recent footholds</small>
+              </span>
+              <input type="checkbox" id="toggle-silk" checked>
+              <span class="switch-ui" aria-hidden="true"></span>
+            </label>
+
+            <label class="toggle-row" for="toggle-glitch">
+              <span class="toggle-text">
+                <strong data-i18n="toggleGlitch">Word Glitch / Impact</strong>
+                <small data-i18n="toggleGlitchSub">Chromatic footfall flash on stepped DOM rects</small>
+              </span>
+              <input type="checkbox" id="toggle-glitch" checked>
+              <span class="switch-ui" aria-hidden="true"></span>
+            </label>
+
+            <label class="toggle-row" for="toggle-sound">
+              <span class="toggle-text">
+                <strong data-i18n="toggleSound">Servo Audio</strong>
+                <small data-i18n="toggleSoundSub">Synthesized Web Audio micro-clicks</small>
+              </span>
+              <input type="checkbox" id="toggle-sound">
+              <span class="switch-ui" aria-hidden="true"></span>
+            </label>
+          </div>
+
+          <div class="action-row action-row-top">
+            <button type="button" class="btn btn-primary btn-full" id="btn-pause" data-i18n="btnPauseSimulation">
+              Pause Simulation
+            </button>
+          </div>
+        </section>
+
+        <!-- Live Crawler Index Feed -->
+        <section class="panel-block feed-block">
+          <div class="panel-head">
+            <h2 class="panel-title" data-i18n="secFeed">Crawler Index Feed</h2>
+            <span class="panel-code mono" id="feed-count">0 / 12</span>
+          </div>
+          <ol class="index-feed" id="index-feed" aria-live="polite" aria-label="Recently stepped words and links">
+            <li class="feed-empty" data-i18n="feedWaiting">Awaiting first footfall on DOM terrain…</li>
+          </ol>
+        </section>
+      </aside>
+    </main>
+
+    <!-- ==================================================================
+         EDUCATIONAL MENTOR SECTION: Under the Hood (EN / TR)
+         ================================================================== -->
+    <section class="mentor-section" aria-labelledby="mentor-heading">
+      <div class="mentor-header">
+        <div>
+          <span class="mentor-eyebrow" data-i18n="mentorEyebrow">UNDER THE HOOD · MENTOR NOTES</span>
+          <h2 id="mentor-heading" data-i18n="mentorTitle">How a Procedural IK Spider Walks on Real DOM Words</h2>
+        </div>
+        <p class="mentor-lead" data-i18n="mentorLead">
+          Zero pre-baked animations. Every footstep is solved each frame from live browser layout geometry using trigonometry and spatial indexing.
+        </p>
+      </div>
+
+      <div class="mentor-grid">
+        <!-- Card 1: Inverse Kinematics -->
+        <article class="mentor-card">
+          <div class="mentor-card-top">
+            <span class="card-index mono">01</span>
+            <h3 data-i18n="cardIkTitle">2-Bone Inverse Kinematics &amp; Law of Cosines</h3>
+          </div>
+          <p data-i18n="cardIkBody">
+            <strong>Inverse Kinematics (Ters Kinematik)</strong> works backward from where a foot should land to calculate joint rotations. Given upper leg length <code>L₁</code>, lower leg length <code>L₂</code>, and clamped 3D distance <code>d</code> from hip socket to foot target, the <strong>Law of Cosines (Kosinüs Teoremi)</strong> yields both bend angles analytically in O(1) time.
+          </p>
+          <pre class="formula-box mono"><code>d  = clamp(hypot(dx, dy, dz), minReach, 0.995·(L₁ + L₂))
+θ₂ = acos((d² − L₁² − L₂²) / (2 · L₁ · L₂))
+θ₁ = atan2(dz, r) + atan2(L₂·sin(θ₂), L₁ + L₂·cos(θ₂))</code></pre>
+          <p class="mentor-note" data-i18n="cardIkTip">
+            Tip: Toggle <strong>IK X-Ray</strong> to see live <code>θ₁ / θ₂</code> degrees drawn directly at each knee joint, plus the clamping preventing <code>NaN</code> from <code>Math.acos</code>.
+          </p>
+        </article>
+
+        <!-- Card 2: Spatial Hash Grid -->
+        <article class="mentor-card">
+          <div class="mentor-card-top">
+            <span class="card-index mono">02</span>
+            <h3 data-i18n="cardGridTitle">Zero-Mutation DOM &amp; Spatial Hash Grid</h3>
+          </div>
+          <p data-i18n="cardGridBody">
+            Instead of wrapping every word in extra <code>&lt;span&gt;</code> tags, the engine scans text nodes via <code>TreeWalker</code> and measures exact bounding boxes with a reusable <code>Range.getBoundingClientRect()</code>. Every foothold is stored in <strong>document coordinates</strong> inside a <strong>Spatial Hash Grid (Uzamsal Özet Izgarası)</strong> of 120×120 px cells.
+          </p>
+          <pre class="formula-box mono"><code>cellKey = `${floor(docX / 120)},${floor(docY / 120)}`
+lookup  = grid.get(cellKey)  // amortized O(1)
+screenY = docY − window.scrollY − z · 0.55</code></pre>
+          <p class="mentor-note" data-i18n="cardGridTip">
+            Why document coordinates? Because when you scroll down, planted feet stay mathematically locked to the exact words underneath them.
+          </p>
+        </article>
+
+        <!-- Card 3: Gait Cycle -->
+        <article class="mentor-card">
+          <div class="mentor-card-top">
+            <span class="card-index mono">03</span>
+            <h3 data-i18n="cardGaitTitle">Gait Cycle &amp; Parabolic Lift Arc</h3>
+          </div>
+          <p data-i18n="cardGaitBody">
+            A <strong>Gait Cycle (Yürüyüş Döngüsü)</strong> coordinates which legs are allowed to lift so the body stays balanced inside its <em>support polygon (destek poligonu)</em>. When a planted foot drifts too far from its velocity-predicted rest spot, it enters a swing phase with a smooth parabolic arc in <code>+z</code>.
+          </p>
+          <pre class="formula-box mono"><code>Tripod : alternating groups  (fast, agile)
+Ripple : staggered pairs     (balanced, organic)
+Wave   : sequential sweep    (deliberate, stable)
+liftZ  = sin(π · t) · stepHeight</code></pre>
+          <p class="mentor-note" data-i18n="cardGaitTip">
+            Try switching between <strong>4</strong> and <strong>10 legs</strong> while on the <em>Word Islands</em> preset to compare how step cadence and maximum reach respond.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="lab-footer">
+      <p data-i18n="footerNote">
+        Built with zero external libraries — Vanilla HTML5, CSS3, ES6+ Canvas &amp; Web Audio API. Part of Mahmut Gök's Computer Engineering portfolio.
+      </p>
+      <div class="footer-links">
+        <a href="../../index.html" data-i18n="navHub">Portfolio Hub</a>
+        <span>·</span>
+        <a href="../algolab/index.html">AlgoLab</a>
+        <span>·</span>
+        <a href="https://github.com/MahmutGok" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

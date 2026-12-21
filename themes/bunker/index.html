@@ -151,12 +151,20 @@
               </p>
 
               <div class="hero-actions">
+                <button
+                  type="button"
+                  class="hud-btn hud-btn-crawler"
+                  data-release-crawler
+                  data-idle-label="🕷 Release Crawler"
+                  data-active-label="✕ Dock Crawler"
+                  aria-pressed="false"
+                >🕷 Release Crawler</button>
                 <a href="#lvl-b2" class="hud-btn hud-btn-primary">
                   <span>Inspect Projects</span>
                   <span class="btn-meta">[B2]</span>
                 </a>
-                <a href="../../projects/algolab/index.html" class="hud-btn">
-                  <span>Launch AlgoLab</span>
+                <a href="../../projects/dom-crawler/index.html" class="hud-btn">
+                  <span>DOMCrawler Lab</span>
                   <span class="btn-meta">↗</span>
                 </a>
                 <button type="button" class="hud-btn hud-btn-ghost" data-open-palette>
@@ -262,15 +270,51 @@
 
       <h2 id="b2-heading" class="section-heading">Active Engineering Bays</h2>
       <p class="section-lead">
-        Three core builds and audits — zero frameworks where plain browser APIs do the job cleanly.
+        Four core builds, prototypes, and audits — zero frameworks where plain browser APIs do the job cleanly.
       </p>
 
       <div class="projects-grid">
-        <!-- Project 1: AlgoLab -->
+        <!-- Project 1: DOMCrawler (Flagship Prototype 01) -->
+        <article class="armor-frame project-frame project-frame-featured">
+          <div class="armor-panel project-panel">
+            <div class="project-meta">
+              <span class="bay-id">BAY 01 // PROTOTYPE 01</span>
+              <span class="bay-status bay-status-flagship">FLAGSHIP</span>
+            </div>
+            <h3>DOMCrawler — Procedural IK Web-Walker Engine</h3>
+            <p class="project-desc">
+              A zero-dependency procedural spider-bot engine that indexes real DOM words and links into a
+              spatial hash grid and walks directly across them using 2.5D Law of Cosines inverse kinematics,
+              selectable tripod/ripple/wave gait cycles, silk strands, and an interactive IK X-Ray debug overlay.
+            </p>
+            <div class="chip-row">
+              <span class="chip">Vanilla JS</span>
+              <span class="chip">2.5D IK</span>
+              <span class="chip">Spatial Hash</span>
+              <span class="chip">Canvas</span>
+              <span class="chip">X-Ray Debug</span>
+            </div>
+            <div class="project-links">
+              <a href="../../projects/dom-crawler/index.html" class="hud-link hud-link-primary">
+                Launch IK Lab →
+              </a>
+              <button
+                type="button"
+                class="hud-link hud-link-crawler"
+                data-release-crawler
+                data-idle-label="Release on Page"
+                data-active-label="✕ Dock Crawler"
+                aria-pressed="false"
+              >Release on Page</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: AlgoLab -->
         <article class="armor-frame project-frame">
           <div class="armor-panel project-panel">
             <div class="project-meta">
-              <span class="bay-id">BAY 01 // WEB APP</span>
+              <span class="bay-id">BAY 02 // WEB APP</span>
               <span class="bay-status">LIVE LOCAL</span>
             </div>
             <h3>AlgoLab — Interactive Pathfinding &amp; Sorting Studio</h3>
@@ -294,11 +338,11 @@
           </div>
         </article>
 
-        <!-- Project 2: StudySprint -->
+        <!-- Project 3: StudySprint -->
         <article class="armor-frame project-frame">
           <div class="armor-panel project-panel">
             <div class="project-meta">
-              <span class="bay-id">BAY 02 // WEB APP</span>
+              <span class="bay-id">BAY 03 // WEB APP</span>
               <span class="bay-status">DEPLOYED</span>
             </div>
             <h3>StudySprint — Pomodoro &amp; Session Task Timer</h3>
@@ -327,11 +371,11 @@
           </div>
         </article>
 
-        <!-- Project 3: Nashi App -->
+        <!-- Project 4: Nashi App -->
         <article class="armor-frame project-frame">
           <div class="armor-panel project-panel">
             <div class="project-meta">
-              <span class="bay-id">BAY 03 // AUDIT &amp; FORK</span>
+              <span class="bay-id">BAY 04 // AUDIT &amp; FORK</span>
               <span class="bay-status">ARCHIVED REVIEW</span>
             </div>
             <h3>Nashi App — Open-Source Desktop Toolkit Audit &amp; Fork</h3>

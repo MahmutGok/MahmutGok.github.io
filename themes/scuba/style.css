@@ -560,6 +560,12 @@ code {
   border-color: rgba(45, 212, 191, 0.38);
 }
 
+.tag-crawler {
+  color: #fecdd3;
+  background: rgba(244, 63, 94, 0.16);
+  border-color: rgba(251, 113, 133, 0.45);
+}
+
 /* ==========================================================================
    Zone 01: Hero & About
    ========================================================================== */
@@ -664,6 +670,26 @@ code {
   background: rgba(14, 48, 72, 0.65);
 }
 
+/* Interactive DOMCrawler toggle button — bioluminescent coral-teal accent */
+.btn-crawler {
+  background: rgba(244, 63, 94, 0.16);
+  color: #ffe4e6;
+  border-color: rgba(251, 113, 133, 0.55);
+}
+
+.btn-crawler:hover,
+.btn-crawler:focus-visible {
+  background: rgba(244, 63, 94, 0.28);
+  border-color: #fda4af;
+}
+
+.btn-crawler.is-crawler-active {
+  background: rgba(45, 212, 191, 0.24);
+  color: #ecfeff;
+  border-color: var(--accent-teal);
+  box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.35), 0 0 18px rgba(45, 212, 191, 0.28);
+}
+
 .hero-profile-strip {
   margin: 0;
   padding-top: 1.15rem;
@@ -745,10 +771,11 @@ code {
   .project-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
 
-  .project-card-featured {
-    grid-column: 1 / -1;
-  }
+.project-card-featured {
+  border-color: rgba(251, 113, 133, 0.42);
+  box-shadow: 0 14px 36px rgba(1, 8, 16, 0.42), inset 0 0 0 1px rgba(251, 113, 133, 0.12);
 }
 
 .project-card {
@@ -812,8 +839,10 @@ code {
 }
 
 .link-btn {
+  appearance: none;
   display: inline-flex;
   align-items: center;
+  font-family: var(--font-sans);
   font-size: 0.84rem;
   font-weight: 600;
   text-decoration: none;
@@ -822,6 +851,7 @@ code {
   border: 1px solid rgba(125, 211, 252, 0.28);
   padding: 0.42rem 0.82rem;
   border-radius: 7px;
+  cursor: pointer;
   transition: background-color 0.16s ease, border-color 0.16s ease;
 }
 
@@ -841,6 +871,24 @@ code {
 .link-primary:hover,
 .link-primary:focus-visible {
   background: rgba(56, 189, 248, 0.36);
+}
+
+.link-crawler {
+  background: rgba(244, 63, 94, 0.16);
+  border-color: rgba(251, 113, 133, 0.52);
+  color: #ffe4e6;
+}
+
+.link-crawler:hover,
+.link-crawler:focus-visible {
+  background: rgba(244, 63, 94, 0.28);
+  border-color: #fda4af;
+}
+
+.link-crawler.is-crawler-active {
+  background: rgba(45, 212, 191, 0.22);
+  border-color: var(--accent-teal);
+  color: #ecfeff;
 }
 
 /* ==========================================================================

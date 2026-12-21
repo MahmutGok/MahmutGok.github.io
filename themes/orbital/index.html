@@ -95,6 +95,7 @@
           </p>
           <div class="hero-actions">
             <a href="#phase-02" class="btn btn-primary">Inspect Payloads →</a>
+            <button type="button" class="btn btn-ghost btn-crawler" data-release-crawler data-idle-label="🕷 Release Crawler" data-active-label="✕ Dock Crawler" aria-pressed="false">🕷 Release Crawler</button>
             <a href="#phase-04" class="btn btn-ghost">Ground Comms</a>
             <a href="../../index.html" class="btn btn-link">← All Worlds</a>
           </div>
@@ -160,20 +161,45 @@
     <section id="phase-02" class="mission-section" data-phase-code="PHASE 02 ORBIT" data-phase-index="1">
       <div class="section-meta">
         <span class="phase-tag">PHASE 02 // ORBITAL PAYLOADS</span>
-        <span class="meta-coord">ALT 35,786 KM · 3 ACTIVE MODULES</span>
+        <span class="meta-coord">ALT 35,786 KM · 4 ACTIVE MODULES</span>
       </div>
 
       <h2 class="section-title">Projects</h2>
       <p class="section-intro">
-        Three focused software artifacts: an interactive algorithm visualizer, a shipped zero-dependency study timer,
-        and an open-source desktop toolkit review and fork.
+        Four focused software artifacts: a procedural inverse-kinematics DOM crawler engine, an interactive
+        algorithm visualizer, a shipped zero-dependency study timer, and an open-source desktop toolkit review and fork.
       </p>
 
       <div class="payload-grid">
-        <!-- Payload 1: AlgoLab -->
+        <!-- Payload 1: DOMCrawler (Flagship) -->
+        <article class="instrument-panel payload-card payload-featured">
+          <div class="panel-header">
+            <span>PL-01 // FLAGSHIP IK ENGINE</span>
+            <span class="status-chip status-flagship">FLAGSHIP</span>
+          </div>
+          <h3>DOMCrawler — Procedural IK Web-Walker Engine</h3>
+          <p>
+            A zero-dependency procedural spider-bot that indexes real DOM words and links into a spatial hash grid
+            and walks across their bounding boxes using 2.5D Law of Cosines inverse kinematics, multi-leg gait
+            scheduling, optional silk strands, and a live X-Ray debug overlay.
+          </p>
+          <div class="tag-row">
+            <span>Vanilla JS</span>
+            <span>2.5D IK</span>
+            <span>Spatial Hash Grid</span>
+            <span>Gait Cycle</span>
+            <span>X-Ray Debug</span>
+          </div>
+          <div class="card-links">
+            <a href="../../projects/dom-crawler/index.html" class="telemetry-link">Launch IK Lab →</a>
+            <button type="button" class="telemetry-action" data-release-crawler data-idle-label="Release on Page" data-active-label="Dock Crawler" aria-pressed="false">Release on Page</button>
+          </div>
+        </article>
+
+        <!-- Payload 2: AlgoLab -->
         <article class="instrument-panel payload-card">
           <div class="panel-header">
-            <span>PL-01 // INTERACTIVE STUDIO</span>
+            <span>PL-02 // INTERACTIVE STUDIO</span>
             <span class="status-chip status-live">LOCAL LIVE</span>
           </div>
           <h3>AlgoLab — Interactive Pathfinding &amp; Sorting Studio</h3>
@@ -193,10 +219,10 @@
           </div>
         </article>
 
-        <!-- Payload 2: StudySprint -->
+        <!-- Payload 3: StudySprint -->
         <article class="instrument-panel payload-card">
           <div class="panel-header">
-            <span>PL-02 // WEB APPLICATION</span>
+            <span>PL-03 // WEB APPLICATION</span>
             <span class="status-chip status-live">DEPLOYED</span>
           </div>
           <h3>StudySprint — Pomodoro &amp; Session Task Timer</h3>
@@ -220,10 +246,10 @@
           </div>
         </article>
 
-        <!-- Payload 3: Nashi App -->
+        <!-- Payload 4: Nashi App -->
         <article class="instrument-panel payload-card">
           <div class="panel-header">
-            <span>PL-03 // OPEN-SOURCE AUDIT</span>
+            <span>PL-04 // OPEN-SOURCE AUDIT</span>
             <span class="status-chip status-archive">FORK &amp; NOTES</span>
           </div>
           <h3>Nashi App — Open-Source Desktop Toolkit Audit &amp; Fork</h3>

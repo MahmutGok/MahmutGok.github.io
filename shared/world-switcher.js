@@ -1,6 +1,7 @@
 /* ==========================================================================
    Shared Floating World Switcher (Ortak Yüzen Dünya Değiştirici)
-   Dynamically resolves ROOT_URL so navigation works identically across:
+   Dynamically resolves ROOT_URL so navigation and lazy-loaded DOMCrawler
+   assets work identically across:
    - file:/// protocol
    - http://127.0.0.1:8090/ local server
    - https://mahmutgok.github.io/ GitHub Pages
@@ -54,9 +55,24 @@
     }
   }
 
+  /**
+   * Check whether focus is inside an editable form field so shortcuts
+   * never hijack typing (form alanlarında kısayolları devre dışı bırak).
+   */
+  function isTypingContext(target) {
+    if (!target || !(target instanceof Element)) {
+      return false;
+    }
+    const tag = target.tagName.toLowerCase();
+    if (tag === "input" || tag === "textarea" || tag === "select") {
+      return true;
+    }
+    return Boolean(target.isContentEditable);
+  }
+
   const ROOT_URL = getRootUrl();
 
-  // Destination registry (hedef listesi) — index maps to Alt+0 .. Alt+5
+  // Destination registry (hedef listesi) — index maps to Alt+0 .. Alt+6
   const WORLDS = [
     {
       key: "0",
@@ -95,7 +111,14 @@
     },
     {
       key: "5",
-      label: "★ AlgoLab Studio",
+      label: "★ DOMCrawler IK Lab",
+      shortLabel: "DOMCrawler Lab",
+      url: ROOT_URL + "projects/dom-crawler/index.html",
+      color: "#f43f5e",
+    },
+    {
+      key: "6",
+      label: "AlgoLab Studio",
       shortLabel: "AlgoLab Studio",
       url: ROOT_URL + "projects/algolab/index.html",
       color: "#34d399",
@@ -104,6 +127,7 @@
 
   // Determine active route (aktif sayfa tespiti)
   const currentPath = normalizePath(window.location.href);
+  const isDomCrawlerLab = currentPath.indexOf("/projects/dom-crawler/") !== -1;
   let activeWorld = WORLDS[0];
 
   for (let i = 0; i < WORLDS.length; i += 1) {
@@ -113,12 +137,150 @@
     }
   }
 
+  /* ------------------------------------------------------------------------
+     DOMCrawler Lazy Loader & State Sync (Tembel Yükleme ve Durum Eşitleme)
+     Only loads shared/dom-crawler.{css,js} on demand when a user clicks a
+     [data-release-crawler] button or presses Alt+C on a portfolio page.
+     ------------------------------------------------------------------------ */
+  let crawlerLoadPromise = null;
+
+  function syncCrawlerButtons(active) {
+    const isActive = Boolean(active);
+    const buttons = document.querySelectorAll("[data-release-crawler]");
+
+    buttons.forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(isActive));
+      btn.classList.toggle("is-crawler-active", isActive);
+      btn.classList.remove("is-loading");
+
+      const idleLabel = btn.getAttribute("data-idle-label");
+      const activeLabel = btn.getAttribute("data-active-label");
+      const nextText = isActive ? activeLabel : idleLabel;
+
+      if (nextText) {
+        // Keep nested <kbd> shortcut badge intact on the switcher button
+        const labelSpan = btn.querySelector(".ws-crawler-label");
+        if (labelSpan) {
+          labelSpan.textContent = nextText;
+        } else {
+          btn.textContent = nextText;
+        }
+      }
+    });
+  }
+
+  function ensureCrawlerAssets() {
+    if (window.DOMCrawler && typeof window.DOMCrawler.toggleOverlay === "function") {
+      return Promise.resolve(window.DOMCrawler);
+    }
+
+    if (crawlerLoadPromise) {
+      return crawlerLoadPromise;
+    }
+
+    crawlerLoadPromise = new Promise(function (resolve, reject) {
+      const cssUrl = ROOT_URL + "shared/dom-crawler.css";
+      const jsUrl = ROOT_URL + "shared/dom-crawler.js";
+
+      // Load stylesheet once if not already present in the document
+      if (!document.querySelector('link[href*="dom-crawler.css"]')) {
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = cssUrl;
+        document.head.appendChild(link);
+      }
+
+      // If script tag already exists, wait for it to finish loading
+      const existingScript = document.querySelector('script[src*="dom-crawler.js"]');
+      if (existingScript) {
+        if (window.DOMCrawler && typeof window.DOMCrawler.toggleOverlay === "function") {
+          resolve(window.DOMCrawler);
+          return;
+        }
+        existingScript.addEventListener(
+          "load",
+          function () {
+            resolve(window.DOMCrawler);
+          },
+          { once: true }
+        );
+        existingScript.addEventListener(
+          "error",
+          function () {
+            crawlerLoadPromise = null;
+            reject(new Error("Failed to load shared/dom-crawler.js"));
+          },
+          { once: true }
+        );
+        return;
+      }
+
+      // Dynamically append dom-crawler.js (dinamik betik yükleme)
+      const script = document.createElement("script");
+      script.src = jsUrl;
+      script.async = true;
+      script.addEventListener("load", function () {
+        resolve(window.DOMCrawler);
+      });
+      script.addEventListener("error", function () {
+        crawlerLoadPromise = null;
+        reject(new Error("Failed to load shared/dom-crawler.js"));
+      });
+      document.head.appendChild(script);
+    });
+
+    return crawlerLoadPromise;
+  }
+
+  function triggerCrawlerToggle(onDone) {
+    if (isDomCrawlerLab) {
+      return;
+    }
+
+    if (window.DOMCrawler && typeof window.DOMCrawler.toggleOverlay === "function") {
+      const nextActive = window.DOMCrawler.toggleOverlay();
+      syncCrawlerButtons(nextActive);
+      if (typeof onDone === "function") {
+        onDone();
+      }
+      return;
+    }
+
+    // Visual loading state while fetching dom-crawler assets for the first time
+    document.querySelectorAll("[data-release-crawler]").forEach(function (btn) {
+      btn.classList.add("is-loading");
+    });
+
+    ensureCrawlerAssets()
+      .then(function (api) {
+        if (api && typeof api.toggleOverlay === "function") {
+          const nextActive = api.toggleOverlay();
+          syncCrawlerButtons(nextActive);
+        }
+        if (typeof onDone === "function") {
+          onDone();
+        }
+      })
+      .catch(function (err) {
+        document.querySelectorAll("[data-release-crawler]").forEach(function (btn) {
+          btn.classList.remove("is-loading");
+        });
+        console.error("[WorldSwitcher] DOMCrawler lazy-load error:", err);
+      });
+  }
+
+  // Keep every Release/Dock button in sync with engine state events
+  window.addEventListener("domcrawler:state", function (event) {
+    const active = Boolean(event && event.detail && event.detail.active);
+    syncCrawlerButtons(active);
+  });
+
   /**
    * Build the floating dock DOM (DOM ağacını oluştur) safely using createElement
    * instead of injecting untrusted HTML strings.
    */
   function mountSwitcher() {
-    if (!document.body) {
+    if (!document.body || document.getElementById("ws-dock")) {
       return;
     }
 
@@ -143,7 +305,7 @@
 
     const hint = document.createElement("span");
     hint.className = "ws-panel-hint";
-    hint.textContent = "Alt + 0–5";
+    hint.textContent = "Alt + 0–6";
 
     header.appendChild(title);
     header.appendChild(hint);
@@ -190,6 +352,36 @@
       list.appendChild(item);
     });
 
+    panel.appendChild(header);
+    panel.appendChild(list);
+
+    // Optional Release Crawler control inside switcher panel (hidden inside dedicated lab)
+    if (!isDomCrawlerLab) {
+      const crawlerSection = document.createElement("div");
+      crawlerSection.className = "ws-crawler-section";
+
+      const crawlerBtn = document.createElement("button");
+      crawlerBtn.type = "button";
+      crawlerBtn.className = "ws-crawler-btn";
+      crawlerBtn.setAttribute("data-release-crawler", "");
+      crawlerBtn.setAttribute("data-idle-label", "🕷 Release Crawler");
+      crawlerBtn.setAttribute("data-active-label", "✕ Dock Crawler");
+      crawlerBtn.setAttribute("aria-pressed", "false");
+
+      const crawlerLabel = document.createElement("span");
+      crawlerLabel.className = "ws-crawler-label";
+      crawlerLabel.textContent = "🕷 Release Crawler";
+
+      const crawlerKbd = document.createElement("kbd");
+      crawlerKbd.className = "ws-kbd";
+      crawlerKbd.textContent = "Alt+C";
+
+      crawlerBtn.appendChild(crawlerLabel);
+      crawlerBtn.appendChild(crawlerKbd);
+      crawlerSection.appendChild(crawlerBtn);
+      panel.appendChild(crawlerSection);
+    }
+
     const footer = document.createElement("div");
     footer.className = "ws-panel-footer";
 
@@ -201,9 +393,6 @@
 
     footer.appendChild(footerLeft);
     footer.appendChild(footerRight);
-
-    panel.appendChild(header);
-    panel.appendChild(list);
     panel.appendChild(footer);
 
     // Floating trigger pill
@@ -294,29 +483,32 @@
       setOpen(!isOpen, false);
     });
 
-    // Close on click outside the dock (dışarı tıklanınca kapat)
+    // Single delegated click listener for ANY [data-release-crawler] button on the page
+    // (Tekil olay delegasyonu ile sayfadaki tüm Release Crawler düğmelerini yönet)
     document.addEventListener("click", function (event) {
+      const crawlerButton =
+        event.target instanceof Element
+          ? event.target.closest("[data-release-crawler]")
+          : null;
+
+      if (crawlerButton) {
+        event.preventDefault();
+        const fromInsidePanel = panel.contains(crawlerButton);
+        triggerCrawlerToggle(function () {
+          if (fromInsidePanel && isOpen) {
+            setOpen(false, false);
+          }
+        });
+        return;
+      }
+
+      // Close on click outside the dock (dışarı tıklanınca kapat)
       if (isOpen && !nav.contains(event.target)) {
         setOpen(false, false);
       }
     });
 
-    /**
-     * Check whether focus is inside an editable form field so shortcuts
-     * never hijack typing (form alanlarında kısayolları devre dışı bırak).
-     */
-    function isTypingContext(target) {
-      if (!target || !(target instanceof Element)) {
-        return false;
-      }
-      const tag = target.tagName.toLowerCase();
-      if (tag === "input" || tag === "textarea" || tag === "select") {
-        return true;
-      }
-      return Boolean(target.isContentEditable);
-    }
-
-    // Global keyboard handlers: Escape to close, Alt+0..Alt+5 to switch worlds
+    // Global keyboard handlers: Escape to close, Alt+0..Alt+6 to switch, Alt+C for crawler
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape" && isOpen) {
         event.preventDefault();
@@ -334,10 +526,24 @@
         return;
       }
 
+      // Alt+C toggles DOMCrawler overlay on portfolio pages
+      if (
+        !isDomCrawlerLab &&
+        (event.key.toLowerCase() === "c" || event.code === "KeyC")
+      ) {
+        event.preventDefault();
+        triggerCrawlerToggle(function () {
+          if (isOpen) {
+            setOpen(false, false);
+          }
+        });
+        return;
+      }
+
       let digit = null;
-      if (event.key >= "0" && event.key <= "5") {
+      if (event.key >= "0" && event.key <= "6") {
         digit = event.key;
-      } else if (/^Digit[0-5]$/.test(event.code)) {
+      } else if (/^Digit[0-6]$/.test(event.code)) {
         digit = event.code.replace("Digit", "");
       }
 
@@ -354,6 +560,11 @@
         window.location.href = targetWorld.url;
       }
     });
+
+    // Sync initial button state if DOMCrawler was already active before mount
+    if (window.DOMCrawler && typeof window.DOMCrawler.isOverlayActive === "function") {
+      syncCrawlerButtons(window.DOMCrawler.isOverlayActive());
+    }
   }
 
   if (document.readyState === "loading") {
