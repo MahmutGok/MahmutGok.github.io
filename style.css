@@ -1,20 +1,24 @@
 /* ==========================================================================
    Mahmut Gök — Portfolio Hub & Classic Minimal Stylesheet
-   Clean dark slate aesthetic with CSS-drawn theme previews and zero overflow.
+   Warm matte dark system (locked in DESIGN.md) with CSS-drawn theme previews.
    ========================================================================== */
 
 :root {
-  --bg: #0b1120;
-  --bg-elevated: #0f172a;
-  --surface: #162033;
-  --surface-hover: #1b2840;
-  --text: #e2e8f0;
-  --text-bright: #f8fafc;
-  --muted: #94a3b8;
-  --accent: #38bdf8;
-  --accent-soft: rgba(56, 189, 248, 0.14);
-  --border: #2a374f;
-  --border-bright: #3b4f70;
+  --bg: #0c0b0a;
+  --bg-elevated: #141210;
+  --surface: #1a1714;
+  --surface-hover: #221e1a;
+  --text: #e7e2da;
+  --text-bright: #f7f3ec;
+  --muted: #9e9589;
+  --accent: #e08e45;
+  --accent-hover: #eca868;
+  --accent-soft: rgba(224, 142, 69, 0.14);
+  --border: #2b2621;
+  --border-bright: #423a32;
+  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 * {
@@ -29,13 +33,22 @@ html {
 }
 
 body {
-  background: radial-gradient(circle at 20% 0%, rgba(56, 189, 248, 0.08), transparent 42%), var(--bg);
+  background: radial-gradient(circle at 18% 0%, rgba(224, 142, 69, 0.08), transparent 44%), var(--bg);
   color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-body);
   line-height: 1.65;
   overflow-x: hidden;
   /* Extra bottom clearance so the fixed floating world-switcher never overlaps footer */
   padding-bottom: 92px;
+}
+
+h1,
+h2,
+h3,
+h4,
+.logo {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
 }
 
 .container {
@@ -51,7 +64,7 @@ a {
 
 code,
 kbd {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
 }
 
 /* --- Sticky Header & Navbar --- */
@@ -59,7 +72,7 @@ kbd {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(11, 17, 32, 0.88);
+  background: rgba(12, 11, 10, 0.88);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
@@ -85,11 +98,11 @@ kbd {
 }
 
 .logo-badge {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.7rem;
   color: var(--accent);
   background: var(--accent-soft);
-  border: 1px solid rgba(56, 189, 248, 0.35);
+  border: 1px solid rgba(224, 142, 69, 0.35);
   border-radius: 5px;
   padding: 1px 6px;
 }
@@ -123,33 +136,33 @@ kbd {
   position: absolute;
   top: -28px;
   right: -60px;
-  width: 340px;
-  height: 280px;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.13) 0%, rgba(244, 63, 94, 0.06) 45%, transparent 72%);
+  width: 360px;
+  height: 290px;
+  background: radial-gradient(circle, rgba(224, 142, 69, 0.14) 0%, rgba(244, 63, 94, 0.05) 48%, transparent 74%);
   pointer-events: none;
   z-index: -1;
 }
 
 .eyebrow {
   display: inline-block;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent);
   background: var(--accent-soft);
-  border: 1px solid rgba(56, 189, 248, 0.3);
+  border: 1px solid rgba(224, 142, 69, 0.32);
   border-radius: 999px;
   padding: 4px 12px;
   margin-bottom: 18px;
 }
 
 .hero h1 {
-  font-size: clamp(2rem, 4.5vw, 2.8rem);
-  line-height: 1.15;
-  color: #ffffff;
+  font-size: clamp(2.1rem, 4.8vw, 3rem);
+  line-height: 1.1;
+  color: var(--text-bright);
   margin-bottom: 14px;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
 }
 
 .subtitle {
@@ -187,12 +200,12 @@ kbd {
 
 .btn-primary {
   background: var(--accent);
-  color: #071322;
+  color: #140f0a;
 }
 
 .btn-primary:hover {
-  background: #7dd3fc;
-  color: #071322;
+  background: var(--accent-hover);
+  color: #140f0a;
 }
 
 .btn-secondary {
@@ -223,10 +236,10 @@ kbd {
 }
 
 .btn-crawler.is-crawler-active {
-  background: rgba(56, 189, 248, 0.2);
-  border-color: #38bdf8;
-  color: #e0f2fe;
-  box-shadow: 0 0 16px rgba(56, 189, 248, 0.28);
+  background: rgba(224, 142, 69, 0.22);
+  border-color: var(--accent);
+  color: #fef3e6;
+  box-shadow: 0 0 16px rgba(224, 142, 69, 0.25);
 }
 
 .btn-crawler.is-loading {
@@ -241,7 +254,7 @@ kbd {
 
 .btn-crawler-primary:hover {
   background: #fb7185;
-  color: #0b1120;
+  color: #0c0b0a;
 }
 
 .btn-crawler:focus-visible,
@@ -994,7 +1007,7 @@ kbd {
 .tab-btn.is-active {
   background: var(--accent-soft);
   color: var(--accent);
-  border-color: rgba(56, 189, 248, 0.5);
+  border-color: rgba(224, 142, 69, 0.5);
 }
 
 .tab-btn:focus-visible {
@@ -1054,8 +1067,8 @@ kbd {
 }
 
 .bench-table th {
-  color: #ffffff;
-  background: rgba(11, 17, 32, 0.6);
+  color: var(--text-bright);
+  background: rgba(12, 11, 10, 0.7);
   font-weight: 600;
   white-space: nowrap;
 }
@@ -1073,14 +1086,14 @@ kbd {
 }
 
 .now-card {
-  background: linear-gradient(135deg, rgba(14, 42, 68, 0.45) 0%, var(--surface) 75%);
-  border: 1px solid rgba(56, 189, 248, 0.34);
+  background: linear-gradient(135deg, rgba(224, 142, 69, 0.1) 0%, var(--surface) 75%);
+  border: 1px solid rgba(224, 142, 69, 0.34);
   border-radius: 12px;
   padding: 18px 20px;
 }
 
 .now-label {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -1213,7 +1226,7 @@ kbd {
 }
 
 .latency-fill.fill-fast { background: #34d399; }
-.latency-fill.fill-mid { background: #38bdf8; }
+.latency-fill.fill-mid { background: var(--accent); }
 .latency-fill.fill-slow { background: #f59e0b; }
 
 .score-pill {

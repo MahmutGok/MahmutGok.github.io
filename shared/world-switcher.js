@@ -79,7 +79,7 @@
       label: "00 · Hub & Classic",
       shortLabel: "Hub & Classic",
       url: ROOT_URL + "index.html",
-      color: "#38bdf8",
+      color: "#e08e45",
     },
     {
       key: "1",
