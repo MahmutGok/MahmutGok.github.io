@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="404 error page for Mahmut Gök's portfolio hub, interactive theme worlds, DOMCrawler IK Lab, and AlgoLab.">
+  <meta property="og:title" content="404 · Route Not Found — Mahmut Gök">
+  <meta property="og:description" content="This route does not exist. Jump back to the Portfolio Hub, any of the 4 theme worlds, or release the DOMCrawler spider-bot.">
+  <meta property="og:type" content="website">
+  <title>404 · Route Not Found — Mahmut Gök</title>
+
+  <!--
+    Root-absolute paths (kök dizine göre mutlak yollar):
+    GitHub Pages can serve 404.html from any nested missing URL (e.g. /foo/bar/baz).
+    Using a leading "/" ensures assets and links always resolve from the site root.
+  -->
+  <link rel="icon" type="image/svg+xml" href="/shared/favicon.svg">
+  <link rel="stylesheet" href="/shared/world-switcher.css">
+  <script src="/shared/world-switcher.js" defer></script>
+
+  <style>
+    /* Design tokens matching the Showcase Hub (tema renk değişkenleri) */
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-soft: rgba(30, 41, 59, 0.72);
+      --text: #e2e8f0;
+      --heading: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0f172a;
+      --crawler: #f43f5e;
+      --border: #334155;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: var(--sans);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(640px 360px at 78% 12%, rgba(56, 189, 248, 0.14), transparent 70%),
+        radial-gradient(520px 320px at 14% 80%, rgba(244, 63, 94, 0.1), transparent 70%);
+      color: var(--text);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      padding: 28px 20px 104px; /* Extra bottom space for floating World Switcher */
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 780px;
+      min-width: 0;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      color: var(--heading);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand:hover {
+      color: var(--accent);
+    }
+
+    .brand-badge {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--crawler);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      background: rgba(244, 63, 94, 0.12);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .back-link {
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+
+    .back-link:hover {
+      color: var(--accent);
+    }
+
+    .panel {
+      min-width: 0;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 34px 30px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--crawler);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 5vw, 2.75rem);
+      line-height: 1.15;
+      color: var(--heading);
+      margin-bottom: 12px;
+    }
+
+    .code-num {
+      font-family: var(--mono);
+      color: var(--accent);
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 1.02rem;
+      max-width: 58ch;
+      margin-bottom: 14px;
+    }
+
+    .missing-path {
+      display: inline-block;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      margin-bottom: 22px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc;
+    }
+
+    .btn-secondary {
+      background: rgba(15, 23, 42, 0.72);
+      color: var(--heading);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-crawler {
+      background: rgba(244, 63, 94, 0.14);
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.45);
+    }
+
+    .btn-crawler:hover,
+    .btn-crawler.is-crawler-active {
+      background: rgba(244, 63, 94, 0.28);
+      border-color: var(--crawler);
+      color: #fff1f2;
+    }
+
+    .section-label {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .routes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .route-card {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 12px 14px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .route-card:hover {
+      border-color: var(--route-accent, var(--accent));
+      transform: translateY(-1px);
+    }
+
+    .route-card strong {
+      font-size: 0.9rem;
+      color: var(--heading);
+    }
+
+    .route-card span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .tip {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .tip kbd {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 6px;
+    }
+
+    @media (max-width: 680px) {
+      .panel {
+        padding: 24px 18px;
+      }
+
+      .routes-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar {
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn,
+      .route-card,
+      .back-link {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="wrap">
+    <header class="topbar">
+      <a href="/index.html" class="brand">
+        Mahmut Gök
+        <span class="brand-badge">HTTP 404</span>
+      </a>
+      <a href="/index.html" class="back-link">← Return to Hub</a>
+    </header>
+
+    <section class="panel" aria-labelledby="err-title">
+      <p class="eyebrow">Signal Lost · Missing Endpoint</p>
+      <h1 id="err-title"><span class="code-num">404</span> · Route Not Found</h1>
+      <p class="lead">
+        This URL doesn't match any page in the portfolio. Jump back to the main hub, explore one of the
+        four interactive themes, or release the procedural spider-bot right here on the error text.
+      </p>
+      <p id="missing-path" class="missing-path" hidden></p>
+
+      <div class="actions">
+        <a href="/index.html" class="btn btn-primary">Go to Portfolio Hub</a>
+        <a href="/projects/dom-crawler/index.html" class="btn btn-secondary">Open DOMCrawler Lab →</a>
+        <button
+          type="button"
+          class="btn btn-crawler"
+          data-release-crawler
+          data-idle-label="🕷 Release Crawler"
+          data-active-label="✕ Dock Crawler"
+          aria-pressed="false"
+        >🕷 Release Crawler</button>
+      </div>
+
+      <p class="section-label">Quick Recovery Routes</p>
+      <nav class="routes-grid" aria-label="Portfolio recovery links">
+        <a href="/themes/scuba/index.html" class="route-card" style="--route-accent: #2dd4bf;">
+          <strong>01 · Abyssal Dive</strong>
+          <span>Ocean depth zones HUD</span>
+        </a>
+        <a href="/themes/bunker/index.html" class="route-card" style="--route-accent: #f59e0b;">
+          <strong>02 · Tactical Hangar</strong>
+          <span>Wayne Bunker / Stark PH</span>
+        </a>
+        <a href="/themes/orbital/index.html" class="route-card" style="--route-accent: #a78bfa;">
+          <strong>03 · Voyager Deck</strong>
+          <span>Starfield telemetry HUD</span>
+        </a>
+        <a href="/themes/architect/index.html" class="route-card" style="--route-accent: #60a5fa;">
+          <strong>04 · Drafting Blueprint</strong>
+          <span>Vellum &amp; CRT scope</span>
+        </a>
+        <a href="/projects/dom-crawler/index.html" class="route-card" style="--route-accent: #f43f5e;">
+          <strong>★ DOMCrawler Lab</strong>
+          <span>2.5D IK web-walker</span>
+        </a>
+        <a href="/projects/algolab/index.html" class="route-card" style="--route-accent: #34d399;">
+          <strong>AlgoLab Studio</strong>
+          <span>Pathfinding &amp; sorting</span>
+        </a>
+      </nav>
+    </section>
+
+    <p class="tip">
+      Press <kbd>Alt+0</kbd>–<kbd>Alt+6</kbd> or use the floating <strong>World Switcher</strong> below to jump anywhere, or <kbd>Alt+C</kbd> to toggle the crawler.
+    </p>
+  </main>
+
+  <script>
+    /* Show the requested pathname safely via textContent (XSS-safe DOM output) */
+    (function () {
+      "use strict";
+      var pathEl = document.getElementById("missing-path");
+      if (!pathEl) return;
+      var reqPath = window.location.pathname || "/";
+      if (reqPath !== "/404.html" && reqPath !== "/404") {
+        pathEl.textContent = "Requested path: " + reqPath;
+        pathEl.hidden = false;
+      }
+    })();
+  </script>
+
+</body>
+</html>
