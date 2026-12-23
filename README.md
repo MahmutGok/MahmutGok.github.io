@@ -1,6 +1,6 @@
 # Mahmut Gök — Portfolio Hub & Theme Lab
 
-Personal portfolio website for **Mahmut Gök** (1st-year Computer Engineering student), built with plain HTML5, CSS3, and ES6+ JavaScript — zero frameworks, zero build steps, and works directly from `file://`, a local HTTP server, or GitHub Pages.
+Personal portfolio website for **Mahmut Gök** (1st-year Computer Engineering student), built with plain HTML5, CSS3, and ES6+ JavaScript. Zero frameworks, zero build steps, works directly from `file://`, a local HTTP server, or GitHub Pages.
 
 **Live Site:** https://mahmutgok.github.io
 
@@ -52,10 +52,10 @@ Personal portfolio website for **Mahmut Gök** (1st-year Computer Engineering st
 
 Fresh **Dec 2026** reruns sit alongside preserved **Nov 2026** NEXA Week 3 outputs:
 
-- **CS-TR-10 Turkish Engineering Benchmark (Dec 2026)** — 10 objective debugging & systems items verified in Python 3.13.5 and `javac`/`java`, tested live across 5 models (`Gemini Helium Low` 10/10 in 4s, `Gemini Hydrogen Low` 9/10 in 5s, `Gemini Neon High` 10/10 in 18s, `Gemini Hydrogen XHigh` 10/10 in 31s, `Gemini Carbon High` 10/10 in 69s). Full log + honestly noted unavailable endpoints: `assets/week3/cs-tr-10-dec2026.json`.
-- **MIHENK Turkish Prompt Benchmark (Nov 2026 Baseline)** — 5-model comparison across 10 items (`GPT-OSS 20B` 8/10 strict, `Gemini Flash-Lite`, `Gemini Flash`, `Gemini Pro`, `Gemini 4 Neon`).
-- **Multimodal 16:9 Gallery** — Google Imagen / Nano Banana, FLUX.1-schnell, SD 3.5 Large Turbo, NVIDIA SANA, plus side-by-side videos: **Video 1** (`vid-ltx-video.mp4` — Lightricks LTX-Video Distilled T2V, 2/5) and **Video 2** (`vid-video2.mp4` — Lightricks LTX-2.3 I2V seeded with Google Imagen's output, 4/5, 44.5s, with audio).
-- **Reviews & Datasets** — `1 in 8 Billion (1in8b.life)` analysis, `TurkishMMLU`, and `GSM8K`.
+- **CS-TR-10 Turkish Engineering Benchmark (Dec 2026):** 10 objective debugging & systems items verified in Python 3.13.5 and `javac`/`java`, tested live across 5 models (`Gemini Helium Low` 10/10 in 4s, `Gemini Hydrogen Low` 9/10 in 5s, `Gemini Neon High` 10/10 in 18s, `Gemini Hydrogen XHigh` 10/10 in 31s, `Gemini Carbon High` 10/10 in 69s). Full log and unavailable endpoints: `assets/week3/cs-tr-10-dec2026.json`.
+- **MIHENK Turkish Prompt Benchmark (Nov 2026 Baseline):** 5-model comparison across 10 items (`GPT-OSS 20B` 8/10 strict, `Gemini Flash-Lite`, `Gemini Flash`, `Gemini Pro`, `Gemini 4 Neon`).
+- **Multimodal 16:9 Gallery:** Google Imagen / Nano Banana, FLUX.1-schnell, SD 3.5 Large Turbo, NVIDIA SANA, plus side-by-side videos: **Video 1** (`vid-ltx-video.mp4`, Lightricks LTX-Video Distilled T2V, 2/5) and **Video 2** (`vid-video2.mp4`, Lightricks LTX-2.3 I2V seeded with Google Imagen's output, 4/5, 44.5s, with audio).
+- **Reviews & Datasets:** `1 in 8 Billion (1in8b.life)` analysis, `TurkishMMLU`, and `GSM8K`.
 
 ## Run Locally
 
