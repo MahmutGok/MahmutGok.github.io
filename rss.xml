@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Mahmut Gök — Engineering Notes</title>
+    <link>https://mahmutgok.github.io/#notes</link>
+    <description>Short engineering notes on 2.5D inverse kinematics, spatial hash grids, algorithms, and reproducible Turkish LLM benchmarks.</description>
+    <language>en</language>
+    <lastBuildDate>Sun, 27 Dec 2026 18:00:00 GMT</lastBuildDate>
+
+    <item>
+      <title>Clamping Math.acos() in 2.5D Two-Bone IK</title>
+      <link>https://mahmutgok.github.io/#note-ik-clamp</link>
+      <guid isPermaLink="true">https://mahmutgok.github.io/#note-ik-clamp</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
+      <category>IK &amp; Math</category>
+      <description>How clamping reach distance and cosine ratios prevents NaN knee angles in DOMCrawler's analytical two-bone Law of Cosines solver.</description>
+    </item>
+
+    <item>
+      <title>120x120px Spatial Hash Grid vs Linear DOM Scanning</title>
+      <link>https://mahmutgok.github.io/#note-spatial-grid</link>
+      <guid isPermaLink="true">https://mahmutgok.github.io/#note-spatial-grid</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Systems</category>
+      <description>Indexing DOM words with TreeWalker and Range.getBoundingClientRect() into uniform 120x120px grid cells for constant-neighborhood leg anchor lookups.</description>
+    </item>
+
+    <item>
+      <title>4s vs 69s on CS-TR-10: Fast vs Heavy Reasoning Tiers</title>
+      <link>https://mahmutgok.github.io/#note-cs-tr-10</link>
+      <guid isPermaLink="true">https://mahmutgok.github.io/#note-cs-tr-10</guid>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
+      <category>AI Evals</category>
+      <description>Latency and strict-match accuracy results across 5 Gemini runs on 10 Turkish CS debugging questions, including Q10 plural drift and logged 429 limits.</description>
+    </item>
+  </channel>
+</rss>

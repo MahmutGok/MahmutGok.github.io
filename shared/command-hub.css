@@ -1,0 +1,497 @@
+/* ==========================================================================
+   Shared Global Command Palette (Ctrl+K) & 30s Recruiter Summary Modal
+   Scoped with `.mg-cmd-*` and `.mg-rec-*` prefixes so styles never collide
+   with V1, V2, or any of the four theme worlds.
+   Auto-injected across all 8 pages by `shared/world-switcher.js`.
+   ========================================================================== */
+
+.mg-cmd-backdrop,
+.mg-rec-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10035;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 72px 16px 24px;
+  background: rgba(8, 7, 6, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  box-sizing: border-box;
+  font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #e7e2da;
+}
+
+.mg-rec-backdrop {
+  align-items: center;
+  padding: 20px 16px;
+}
+
+.mg-cmd-backdrop[hidden],
+.mg-rec-backdrop[hidden] {
+  display: none;
+}
+
+.mg-cmd-backdrop.is-open,
+.mg-rec-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mg-cmd-backdrop *,
+.mg-cmd-backdrop *::before,
+.mg-cmd-backdrop *::after,
+.mg-rec-backdrop *,
+.mg-rec-backdrop *::before,
+.mg-rec-backdrop *::after {
+  box-sizing: border-box;
+}
+
+/* --- Command Palette Dialog --- */
+.mg-cmd-dialog {
+  width: 100%;
+  max-width: 560px;
+  max-height: min(74vh, 520px);
+  display: flex;
+  flex-direction: column;
+  background: #141210;
+  border: 1px solid #423a32;
+  border-radius: 14px;
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(224, 142, 69, 0.08);
+  overflow: hidden;
+  transform: translateY(-8px) scale(0.985);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mg-cmd-backdrop.is-open .mg-cmd-dialog {
+  transform: translateY(0) scale(1);
+}
+
+.mg-cmd-search-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 16px;
+  border-bottom: 1px solid #2b2621;
+  background: #0f0d0c;
+}
+
+.mg-cmd-icon {
+  color: #e08e45;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.92rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.mg-cmd-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #f7f3ec;
+  font-family: inherit;
+  font-size: 0.96rem;
+  line-height: 1.4;
+}
+
+.mg-cmd-input::placeholder {
+  color: #8b8277;
+}
+
+.mg-cmd-esc {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.68rem;
+  color: #9e9589;
+  background: #1a1714;
+  border: 1px solid #2b2621;
+  border-radius: 5px;
+  padding: 2px 6px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.mg-cmd-esc:hover {
+  color: #f7f3ec;
+  border-color: #423a32;
+}
+
+.mg-cmd-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mg-cmd-group-label {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8b8277;
+  padding: 10px 10px 4px;
+  margin: 0;
+}
+
+.mg-cmd-item {
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #e7e2da;
+  border-radius: 9px;
+  padding: 9px 11px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.89rem;
+  transition: background-color 110ms ease, border-color 110ms ease;
+}
+
+.mg-cmd-item:hover,
+.mg-cmd-item.is-selected {
+  background: #221e1a;
+  border-color: rgba(224, 142, 69, 0.35);
+  color: #f7f3ec;
+}
+
+.mg-cmd-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--cmd-color, #e08e45);
+  flex-shrink: 0;
+}
+
+.mg-cmd-item-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.mg-cmd-item-title {
+  font-weight: 500;
+  color: inherit;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mg-cmd-item-sub {
+  font-size: 0.74rem;
+  color: #9e9589;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mg-cmd-kbd {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.68rem;
+  color: #b5aba0;
+  background: #141210;
+  border: 1px solid #2b2621;
+  border-radius: 5px;
+  padding: 2px 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.mg-cmd-empty {
+  margin: 0;
+  padding: 22px 12px;
+  text-align: center;
+  font-size: 0.88rem;
+  color: #9e9589;
+}
+
+.mg-cmd-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 14px;
+  border-top: 1px solid #2b2621;
+  background: #0f0d0c;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.68rem;
+  color: #8b8277;
+}
+
+/* --- 30s Recruiter Summary Modal --- */
+.mg-rec-dialog {
+  width: 100%;
+  max-width: 620px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  background: #141210;
+  border: 1px solid #423a32;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(224, 142, 69, 0.16);
+  transform: translateY(10px) scale(0.98);
+  transition: transform 190ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mg-rec-backdrop.is-open .mg-rec-dialog {
+  transform: translateY(0) scale(1);
+}
+
+.mg-rec-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #2b2621;
+}
+
+.mg-rec-kicker {
+  display: inline-block;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.69rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #e08e45;
+  margin-bottom: 4px;
+}
+
+.mg-rec-title {
+  margin: 0;
+  font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 1.38rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #f7f3ec;
+}
+
+.mg-rec-subtitle {
+  margin: 4px 0 0;
+  font-size: 0.87rem;
+  color: #9e9589;
+  line-height: 1.5;
+}
+
+.mg-rec-close {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid #2b2621;
+  background: #1a1714;
+  color: #e7e2da;
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 140ms ease, color 140ms ease;
+}
+
+.mg-rec-close:hover {
+  border-color: #e08e45;
+  color: #e08e45;
+}
+
+.mg-rec-close:focus-visible,
+.mg-rec-btn:focus-visible,
+.mg-cmd-item:focus-visible {
+  outline: 2px solid #e08e45;
+  outline-offset: 2px;
+}
+
+.mg-rec-section {
+  margin-top: 16px;
+}
+
+.mg-rec-label {
+  margin: 0 0 8px;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.69rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #9e9589;
+}
+
+.mg-rec-summary {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #e7e2da;
+}
+
+.mg-rec-builds {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.mg-rec-build {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 11px 12px;
+  background: #1a1714;
+  border: 1px solid #2b2621;
+  border-radius: 10px;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 140ms ease, transform 140ms ease;
+}
+
+.mg-rec-build:hover {
+  border-color: #e08e45;
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+.mg-rec-build strong {
+  font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.92rem;
+  color: #f7f3ec;
+}
+
+.mg-rec-build span {
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: #9e9589;
+}
+
+.mg-rec-build em {
+  margin-top: auto;
+  padding-top: 4px;
+  font-style: normal;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.69rem;
+  color: #e08e45;
+}
+
+.mg-rec-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mg-rec-chip {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  color: #e7e2da;
+  background: #1a1714;
+  border: 1px solid #2b2621;
+  border-radius: 6px;
+  padding: 4px 8px;
+}
+
+.mg-rec-note {
+  margin: 12px 0 0;
+  padding: 9px 12px;
+  background: #1a1714;
+  border: 1px solid #2b2621;
+  border-left: 3px solid #e08e45;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #b8afa3;
+}
+
+.mg-rec-note a {
+  color: #e08e45;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.mg-rec-note a:hover {
+  text-decoration: underline;
+}
+
+.mg-rec-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #2b2621;
+}
+
+.mg-rec-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 8px;
+  border: 1px solid #423a32;
+  background: #1a1714;
+  color: #f7f3ec;
+  font-family: inherit;
+  font-size: 0.83rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.mg-rec-btn:hover {
+  border-color: #e08e45;
+  color: #e08e45;
+  text-decoration: none;
+}
+
+.mg-rec-btn.is-primary {
+  background: #e08e45;
+  border-color: #e08e45;
+  color: #140f0a;
+}
+
+.mg-rec-btn.is-primary:hover {
+  background: #eca868;
+  border-color: #eca868;
+  color: #140f0a;
+}
+
+@media (max-width: 620px) {
+  .mg-cmd-backdrop {
+    padding: 20px 12px 16px;
+  }
+
+  .mg-rec-dialog {
+    padding: 16px;
+  }
+
+  .mg-rec-builds {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mg-cmd-footer {
+    font-size: 0.64rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mg-cmd-backdrop,
+  .mg-cmd-dialog,
+  .mg-rec-backdrop,
+  .mg-rec-dialog,
+  .mg-cmd-item,
+  .mg-rec-build,
+  .mg-rec-btn {
+    transition: none;
+  }
+}

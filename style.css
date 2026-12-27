@@ -495,6 +495,7 @@ kbd {
 .section {
   padding: 40px 0;
   border-top: 1px solid var(--border);
+  scroll-margin-top: 76px;
 }
 
 .section-head {
@@ -1600,21 +1601,418 @@ kbd {
   color: #ffffff;
 }
 
-/* --- Skills --- */
+/* --- Navbar Utility Buttons (30s Summary, Ctrl+K, EN/TR) --- */
+.nav-utils {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.nav-util-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 29px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-bright);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+
+.nav-util-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.nav-util-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.nav-util-kbd kbd {
+  font-size: 0.69rem;
+  color: inherit;
+}
+
+.nav-util-lang {
+  min-width: 34px;
+  padding: 0 8px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: rgba(224, 142, 69, 0.36);
+}
+
+/* --- Vertical Learning Log Timeline (#about) --- */
+.timeline-panel {
+  margin-top: 10px;
+}
+
+.timeline-list {
+  list-style: none;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-left: 22px;
+  margin-top: 10px;
+}
+
+.timeline-list::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 8px;
+  bottom: 8px;
+  width: 1.5px;
+  background: var(--border-bright);
+}
+
+.timeline-item {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 13px 16px;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -20px;
+  top: 17px;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--bg);
+}
+
+.timeline-meta {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 3px;
+}
+
+.timeline-item h4 {
+  font-size: 0.96rem;
+  color: var(--text-bright);
+  margin-bottom: 3px;
+}
+
+.timeline-item p {
+  font-size: 0.87rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+/* --- Engineering Notes (#notes) --- */
+.notes-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.rss-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid rgba(224, 142, 69, 0.35);
+  border-radius: 999px;
+  padding: 4px 11px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.rss-badge:hover {
+  border-color: var(--accent);
+  text-decoration: none;
+}
+
+.notes-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+
+.note-filter-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 5px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+
+.note-filter-btn:hover {
+  color: var(--text-bright);
+  border-color: var(--border-bright);
+}
+
+.note-filter-btn.is-active {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: rgba(224, 142, 69, 0.48);
+}
+
+.notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.note-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 150ms ease;
+}
+
+.note-card[hidden] {
+  display: none;
+}
+
+.note-card:hover,
+.note-card[open] {
+  border-color: var(--border-bright);
+}
+
+.note-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 15px 18px;
+  cursor: pointer;
+}
+
+.note-summary::-webkit-details-marker {
+  display: none;
+}
+
+.note-summary-main {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.note-summary-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-bright);
+}
+
+.note-summary-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.note-tag-pill {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid rgba(224, 142, 69, 0.32);
+  border-radius: 999px;
+  padding: 2px 9px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.note-body {
+  padding: 0 18px 16px;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.note-body p:first-child {
+  padding-top: 13px;
+}
+
+.note-body pre {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 11px 13px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.79rem;
+  line-height: 1.55;
+  color: var(--text-bright);
+}
+
+/* --- Categorized Skills Grid (#skills) --- */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.skill-group-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+
+.skill-group-card h3 {
+  font-size: 0.96rem;
+  color: var(--text-bright);
+  margin-bottom: 10px;
+}
+
 .skills-list {
   list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
 }
 
 .skills-list li {
-  background: var(--surface);
+  background: var(--bg-elevated);
   border: 1px solid var(--border);
   color: var(--text);
-  padding: 6px 14px;
+  padding: 5px 12px;
   border-radius: 999px;
-  font-size: 0.9rem;
+  font-size: 0.84rem;
+}
+
+/* --- Live GitHub Activity & Copper Heatmap (#activity) --- */
+.gh-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.gh-stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.gh-stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.gh-stat-value {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--text-bright);
+  font-variant-numeric: tabular-nums;
+}
+
+.gh-heatmap-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.gh-heatmap-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.gh-heatmap-wrap {
+  width: 100%;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.gh-heatmap-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, 13px);
+  grid-auto-columns: 13px;
+  gap: 4px;
+  min-width: max-content;
+}
+
+.gh-cell {
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  background: #1f1b17;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.gh-cell[data-level="1"] { background: #5c381c; }
+.gh-cell[data-level="2"] { background: #8f5425; }
+.gh-cell[data-level="3"] { background: #c27332; }
+.gh-cell[data-level="4"] { background: #e08e45; }
+
+.gh-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+.gh-legend-swatches {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.gh-status-note {
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: var(--muted);
 }
 
 /* --- Contact --- */
@@ -1649,6 +2047,27 @@ kbd {
   border-top: 1px solid var(--border);
   color: var(--muted);
   font-size: 0.85rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.footer-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+
+.footer-meta a {
+  text-decoration: none;
+}
+
+.footer-meta a:hover {
+  text-decoration: underline;
 }
 
 /* --- Scroll-Driven Animations & Fallback Reveal --- */
@@ -1851,8 +2270,13 @@ kbd {
   .media-grid,
   .media-grid.video-pair,
   .rules-grid,
+  .skills-grid,
   .project-grid.three-col {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gh-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .bench-head {
@@ -1874,11 +2298,22 @@ kbd {
   }
 
   .nav-links {
-    gap: 14px;
+    gap: 12px;
   }
 
   .nav-links a {
-    font-size: 0.88rem;
+    font-size: 0.86rem;
+  }
+
+  .nav-utils {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .note-summary {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
   }
 
   .hero {

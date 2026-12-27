@@ -9,6 +9,7 @@
   <meta property="og:description" content="Four interactive zero-dependency portfolio worlds, DOMCrawler 2.5D IK Web-Walker Engine, AlgoLab Studio, and reproducible CS/multimodal benchmarks.">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="shared/favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="Mahmut Gök — Engineering Notes" href="rss.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
@@ -25,12 +26,18 @@
       <a href="#top" class="logo">Mahmut Gök <span class="logo-badge">00</span></a>
       <ul class="nav-links">
         <span class="nav-indicator" aria-hidden="true"></span>
-        <li><a href="#worlds">Themes</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#labs">Labs</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#worlds" data-i18n="nav.themes">Themes</a></li>
+        <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+        <li><a href="#notes" data-i18n="nav.notes">Notes</a></li>
+        <li><a href="#labs" data-i18n="nav.labs">Labs</a></li>
+        <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
       </ul>
+      <div class="nav-utils">
+        <button type="button" class="nav-util-btn" data-open-recruiter data-i18n="nav.summary">30s Summary</button>
+        <button type="button" class="nav-util-btn nav-util-kbd" data-open-command aria-label="Open command palette"><kbd>Ctrl K</kbd></button>
+        <button type="button" class="nav-util-btn nav-util-lang" data-lang-toggle aria-label="Switch language EN/TR">TR</button>
+      </div>
     </nav>
   </header>
 
@@ -39,24 +46,24 @@
     <section class="hero">
       <div class="hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Portfolio Hub · Warm Matte</p>
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="hero.eyebrow">Portfolio Hub · Warm Matte</span></p>
           <h1 class="hero-title">
             <span class="reveal-mask"><span class="reveal-line">Hi, I'm</span></span>
             <span class="reveal-mask"><span class="reveal-line reveal-line-2">Mahmut Gök.</span></span>
           </h1>
-          <p class="subtitle">
+          <p class="subtitle" data-i18n="hero.subtitle">
             1st-year Computer Engineering student studying Java, Python, algorithms, and cybersecurity
             fundamentals, building clean, zero-dependency web applications.
           </p>
           <div class="hero-actions">
-            <a href="#worlds" class="btn btn-primary">Explore Theme Lab ↓</a>
-            <a href="v2/index.html" class="btn btn-secondary">V2 · Kinetic Scroll →</a>
-            <a href="projects/dom-crawler/index.html" class="btn btn-secondary">Open DOMCrawler Lab →</a>
+            <a href="#worlds" class="btn btn-primary" data-i18n="hero.ctaWorlds">Explore Theme Lab ↓</a>
+            <a href="v2/index.html" class="btn btn-secondary" data-i18n="hero.ctaV2">V2 · Kinetic Scroll →</a>
+            <a href="projects/dom-crawler/index.html" class="btn btn-secondary" data-i18n="hero.ctaCrawler">Open DOMCrawler Lab →</a>
             <button type="button" class="btn btn-crawler" data-release-crawler data-idle-label="🕷 Release Crawler" data-active-label="✕ Dock Crawler" aria-pressed="false">🕷 Release Crawler</button>
           </div>
           <p class="shortcut-note">
             Tip: Use the floating <strong>World Switcher</strong> in the bottom-right corner, press
-            <kbd>Alt+0</kbd>–<kbd>Alt+7</kbd> to switch themes, labs &amp; V2 Kinetic Scroll, or press <kbd>Alt+C</kbd> to release/dock the DOMCrawler spider-bot on this page.
+            <kbd>Ctrl+K</kbd> to search everything, <kbd>Alt+0</kbd>–<kbd>Alt+7</kbd> to switch worlds, or <kbd>Alt+C</kbd> to release/dock the DOMCrawler spider-bot.
           </p>
         </div>
 
@@ -81,8 +88,8 @@
     <!-- Showcase Launcher: 4 Interactive Portfolio Worlds -->
     <section id="worlds" class="section">
       <div class="section-head" data-reveal>
-        <h2>Theme Lab — Interactive Worlds</h2>
-        <p class="section-intro">
+        <h2 data-i18n="worlds.title">Theme Lab — Interactive Worlds</h2>
+        <p class="section-intro" data-i18n="worlds.intro">
           The same portfolio facts reimagined as four distinct, zero-dependency front-end worlds.
           Pick any card to launch it directly.
         </p>
@@ -215,8 +222,8 @@
     <!-- Featured Project + Projects Grid -->
     <section id="projects" class="section">
       <div class="section-head" data-reveal>
-        <h2>Projects</h2>
-        <p class="section-intro">
+        <h2 data-i18n="projects.title">Projects</h2>
+        <p class="section-intro" data-i18n="projects.intro">
           Zero-dependency web applications and open-source analysis notes built with plain HTML, CSS, and JavaScript.
         </p>
       </div>
@@ -364,7 +371,7 @@
 
     <!-- About, Now & How I Build -->
     <section id="about" class="section">
-      <h2>About</h2>
+      <h2 data-i18n="about.title">About</h2>
       <div class="prose">
         <p>
           I started studying Computer Engineering to understand how software systems work under the hood.
@@ -409,13 +416,117 @@
             </article>
           </div>
         </div>
+
+        <div class="timeline-panel">
+          <p class="now-label">Learning Log · 2026</p>
+          <ol class="timeline-list">
+            <li class="timeline-item" data-reveal>
+              <span class="timeline-meta">Dec 2026 · Independent Builds</span>
+              <h4>V2 Kinetic Scroll, DOMCrawler, AlgoLab &amp; CS-TR-10</h4>
+              <p>Shipped the 7-act scroll showcase, 2.5D analytical IK spider engine, bilingual algorithm visualizer, Warm Matte Dark Hub, and verified 10-item Turkish CS debugging benchmark.</p>
+            </li>
+            <li class="timeline-item" data-reveal>
+              <span class="timeline-meta">Nov 2026 · Past Archive</span>
+              <h4>NEXA Fellowship Weeks 1–3 Deliverables</h4>
+              <p>Built and deployed StudySprint, forked and reviewed <code>nashi-app</code> (Windows x64 .NET 10 / WPF), and logged MIHENK + multimodal image/video evaluations (preserved below).</p>
+            </li>
+            <li class="timeline-item" data-reveal>
+              <span class="timeline-meta">2026 · University Foundation</span>
+              <h4>1st-Year Computer Engineering Coursework</h4>
+              <p>Building fundamentals in Java, Python, algorithms and data structures, Linux basics, Git workflows, and cybersecurity principles.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering Notes (Filterable Technical Write-ups + RSS) -->
+    <section id="notes" class="section">
+      <div class="section-head" data-reveal>
+        <div class="notes-header-row">
+          <div>
+            <h2 data-i18n="notes.title">Engineering Notes</h2>
+            <p class="section-intro" data-i18n="notes.intro">
+              Short, inspectable write-ups from actual code and benchmarks in this repository.
+            </p>
+          </div>
+          <a href="rss.xml" class="rss-badge" target="_blank" rel="noopener noreferrer">RSS Feed</a>
+        </div>
+      </div>
+
+      <div class="notes-filter-bar" role="group" aria-label="Filter engineering notes">
+        <button type="button" class="note-filter-btn is-active" data-note-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="note-filter-btn" data-note-filter="ik-math" aria-pressed="false">IK &amp; Math</button>
+        <button type="button" class="note-filter-btn" data-note-filter="systems" aria-pressed="false">Systems</button>
+        <button type="button" class="note-filter-btn" data-note-filter="ai-evals" aria-pressed="false">AI Evals</button>
+      </div>
+
+      <div class="notes-list">
+        <details id="note-ik-clamp" class="note-card" data-note-tag="ik-math" data-reveal data-spotlight>
+          <summary class="note-summary">
+            <span class="note-summary-main">
+              <span class="note-summary-title">Clamping Math.acos() in 2.5D Two-Bone IK</span>
+              <span class="note-summary-meta">2026-12-21 · 2 min read · shared/dom-crawler.js</span>
+            </span>
+            <span class="note-tag-pill">IK &amp; Math</span>
+          </summary>
+          <div class="note-body">
+            <p>
+              In an analytical Law of Cosines solver, floating-point drift past <code>±1.0</code> causes <code>Math.acos()</code> to return <code>NaN</code>, collapsing a leg straight to origin. In <code>DOMCrawler</code>, total reach is clamped inside <code>[minReach, 0.995 * (L1 + L2)]</code> and both cosine ratios are clamped to <code>[-1, 1]</code> before solving:
+            </p>
+            <pre><code>const minReach = Math.max(6, Math.abs(L1 - L2) + 2);
+const maxReach = 0.995 * (L1 + L2);
+const reach = clamp(rawDist, minReach, maxReach);
+const cosAlpha = clamp((L1 * L1 + reach * reach - L2 * L2) / (2 * L1 * reach), -1, 1);
+const alpha = Math.acos(cosAlpha);</code></pre>
+            <p>
+              Keeping a slight bend ceiling (<code>0.995</code> instead of <code>1.0</code>) also prevents knees from visually snapping flat during fast cursor sweeps.
+            </p>
+          </div>
+        </details>
+
+        <details id="note-spatial-grid" class="note-card" data-note-tag="systems" data-reveal data-spotlight>
+          <summary class="note-summary">
+            <span class="note-summary-main">
+              <span class="note-summary-title">120×120px Spatial Hash Grid vs Linear DOM Scanning</span>
+              <span class="note-summary-meta">2026-12-21 · 2 min read · DOMCrawler Architecture</span>
+            </span>
+            <span class="note-tag-pill">Systems</span>
+          </summary>
+          <div class="note-body">
+            <p>
+              Scanning every visible text node on every animation frame stalls rendering on long pages. Instead, <code>DOMCrawler</code> runs a zero-mutation <code>TreeWalker</code> + <code>Range.getBoundingClientRect()</code> pass once and buckets word boxes into uniform <code>120×120px</code> document-coordinate grid cells.
+            </p>
+            <p>
+              Each leg only queries the cells around its target hip arc. On sticky scroll pages like V2, scrolling pauses indexing until a <code>140ms</code> debounced <code>syncOverlayToViewport()</code> refresh rebuilds visible buckets cleanly.
+            </p>
+          </div>
+        </details>
+
+        <details id="note-cs-tr-10" class="note-card" data-note-tag="ai-evals" data-reveal data-spotlight>
+          <summary class="note-summary">
+            <span class="note-summary-main">
+              <span class="note-summary-title">4s vs 69s on CS-TR-10: Fast vs Heavy Reasoning Tiers</span>
+              <span class="note-summary-meta">2026-12-21 · 2 min read · assets/week3/cs-tr-10-dec2026.json</span>
+            </span>
+            <span class="note-tag-pill">AI Evals</span>
+          </summary>
+          <div class="note-body">
+            <p>
+              Across 10 objective Turkish CS debugging questions (canonical answers verified in Python 3.13.5 + <code>javac</code>/<code>java</code>), <code>gemini-helium-low</code> hit <code>10/10</code> strict match in <code>4s</code>. Heavy reasoning (<code>gemini-4-carbon-high</code>) also scored <code>10/10</code>, but took <code>69s</code> (17.25× slower) with zero extra accuracy on these items.
+            </p>
+            <p>
+              Trade-offs logged honestly: <code>gemini-4-hydrogen-low</code> missed strict match on Q10 due to plural form (<code>parametreli sorgular</code> vs <code>parametreli sorgu</code>), and unavailable cross-lab APIs (Claude 429 quota limits, Pollinations 400/401, HF Space errors) are documented right inside the JSON file.
+            </p>
+          </div>
+        </details>
       </div>
     </section>
 
     <!-- Preserved NEXA Week 3 + Dec 2026 CS-TR-10: Labs & Research Archive -->
     <section id="labs" class="section">
       <div class="section-head" data-reveal>
-        <h2>Labs &amp; Research Archive</h2>
+        <h2 data-i18n="labs.title">Labs &amp; Research Archive</h2>
         <p class="section-intro">
           Reproducible Turkish CS/LLM benchmarking, multimodal image &amp; video prompt tests, and software/dataset reviews —
           including the Dec 2026 <strong>CS-TR-10</strong> rerun and preserved Nov 2026 NEXA Week 3 baseline.
@@ -637,27 +748,100 @@
       </div>
     </section>
 
-    <!-- Skills Section -->
+    <!-- Categorized Skills Section -->
     <section id="skills" class="section">
-      <h2>Skills &amp; Learning</h2>
-      <ul class="skills-list">
-        <li>Java</li>
-        <li>Python</li>
-        <li>JavaScript (ES6+)</li>
-        <li>HTML5 &amp; CSS3</li>
-        <li>Algorithms &amp; Data Structures</li>
-        <li>Git &amp; GitHub</li>
-        <li>Linux Basics</li>
-        <li>Cybersecurity Fundamentals</li>
-        <li>LLM Benchmarking &amp; Evals</li>
-        <li>Machine Learning Basics</li>
-      </ul>
+      <h2 data-i18n="skills.title">Skills &amp; Learning</h2>
+      <div class="skills-grid">
+        <article class="skill-group-card" data-reveal data-spotlight>
+          <h3 data-i18n="skills.cat1">Core Languages</h3>
+          <ul class="skills-list">
+            <li>Java</li>
+            <li>Python</li>
+            <li>JavaScript (ES6+)</li>
+            <li>HTML5 &amp; CSS3</li>
+          </ul>
+        </article>
+        <article class="skill-group-card" data-reveal data-spotlight>
+          <h3 data-i18n="skills.cat2">CS &amp; Systems</h3>
+          <ul class="skills-list">
+            <li>Algorithms &amp; Data Structures</li>
+            <li>Linux Basics</li>
+            <li>Cybersecurity Fundamentals</li>
+          </ul>
+        </article>
+        <article class="skill-group-card" data-reveal data-spotlight>
+          <h3 data-i18n="skills.cat3">Engineering Workflow</h3>
+          <ul class="skills-list">
+            <li>Git &amp; GitHub</li>
+            <li>Zero-Dependency Web</li>
+            <li>Code Review &amp; Auditing</li>
+          </ul>
+        </article>
+        <article class="skill-group-card" data-reveal data-spotlight>
+          <h3 data-i18n="skills.cat4">AI Evals &amp; Research</h3>
+          <ul class="skills-list">
+            <li>LLM Benchmarking</li>
+            <li>Multimodal Prompt Testing</li>
+            <li>Machine Learning Basics</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Live GitHub Activity & Contribution Heatmap -->
+    <section id="activity" class="section">
+      <div class="section-head" data-reveal>
+        <h2 data-i18n="activity.title">GitHub Activity — @MahmutGok</h2>
+        <p class="section-intro" data-i18n="activity.intro">
+          Live repository stats and the last 26 weeks of daily contributions.
+        </p>
+      </div>
+
+      <div class="gh-stats-grid" data-reveal>
+        <div class="gh-stat-card">
+          <span class="gh-stat-label" data-i18n="activity.repos">Public Repos</span>
+          <strong class="gh-stat-value" id="gh-stat-repos">—</strong>
+        </div>
+        <div class="gh-stat-card">
+          <span class="gh-stat-label" data-i18n="activity.total">Last-Year Contributions</span>
+          <strong class="gh-stat-value" id="gh-stat-total">—</strong>
+        </div>
+        <div class="gh-stat-card">
+          <span class="gh-stat-label" data-i18n="activity.days">Active Days</span>
+          <strong class="gh-stat-value" id="gh-stat-days">—</strong>
+        </div>
+        <div class="gh-stat-card">
+          <span class="gh-stat-label" data-i18n="activity.streak">Longest Streak</span>
+          <strong class="gh-stat-value" id="gh-stat-streak">—</strong>
+        </div>
+      </div>
+
+      <div class="gh-heatmap-card" data-reveal>
+        <div class="gh-heatmap-top">
+          <span>Last 26 weeks (182 days)</span>
+          <div class="gh-legend" aria-hidden="true">
+            <span>Less</span>
+            <span class="gh-legend-swatches">
+              <span class="gh-cell" data-level="0"></span>
+              <span class="gh-cell" data-level="1"></span>
+              <span class="gh-cell" data-level="2"></span>
+              <span class="gh-cell" data-level="3"></span>
+              <span class="gh-cell" data-level="4"></span>
+            </span>
+            <span>More</span>
+          </div>
+        </div>
+        <div class="gh-heatmap-wrap">
+          <div class="gh-heatmap-grid" id="gh-heatmap-grid" role="img" aria-label="GitHub contribution heatmap for MahmutGok over the last 26 weeks"></div>
+        </div>
+        <p class="gh-status-note" id="gh-status-note">Loading live activity from GitHub...</p>
+      </div>
     </section>
 
     <!-- Contact Section -->
     <section id="contact" class="section">
-      <h2>Contact</h2>
-      <p class="section-intro">You can reach me through any of the links below:</p>
+      <h2 data-i18n="contact.title">Contact</h2>
+      <p class="section-intro" data-i18n="contact.intro">You can reach me through any of the links below:</p>
       <div class="contact-links">
         <a href="https://github.com/MahmutGok" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.linkedin.com/in/mahmut-gok" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -669,6 +853,11 @@
 
   <footer class="container footer">
     <p>© 2026 Mahmut Gök · Built with plain HTML, CSS &amp; JavaScript</p>
+    <div class="footer-meta">
+      <span data-istanbul-clock>Istanbul --:-- TRT</span>
+      <span>v2.1</span>
+      <a href="rss.xml" target="_blank" rel="noopener noreferrer">RSS</a>
+    </div>
   </footer>
 
 </body>

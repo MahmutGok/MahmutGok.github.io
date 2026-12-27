@@ -174,6 +174,20 @@
         polishScript.defer = true;
         document.head.appendChild(polishScript);
       }
+
+      if (!document.querySelector('link[href*="command-hub.css"]')) {
+        const cmdCss = document.createElement("link");
+        cmdCss.rel = "stylesheet";
+        cmdCss.href = ROOT_URL + "shared/command-hub.css";
+        document.head.appendChild(cmdCss);
+      }
+
+      if (!document.querySelector('script[src*="command-hub.js"]')) {
+        const cmdScript = document.createElement("script");
+        cmdScript.src = ROOT_URL + "shared/command-hub.js";
+        cmdScript.defer = true;
+        document.head.appendChild(cmdScript);
+      }
     }
   }
 

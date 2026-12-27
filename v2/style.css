@@ -214,6 +214,39 @@ kbd {
   color: var(--v2-bright);
 }
 
+.v2-hud-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--v2-text);
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--v2-border);
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.v2-hud-btn:hover {
+  border-color: var(--v2-accent);
+  color: var(--v2-bright);
+  background: rgba(255, 107, 74, 0.12);
+}
+
+.v2-hud-btn:focus-visible {
+  outline: 2px solid var(--v2-accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 540px) {
+  .v2-hud-kbd {
+    display: none;
+  }
+}
+
 /* --- Right-Side Vertical Chapter Rail --- */
 .v2-rail {
   position: fixed;
