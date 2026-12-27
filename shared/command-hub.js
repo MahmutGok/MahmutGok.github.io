@@ -1,7 +1,7 @@
 /* ==========================================================================
    Shared Global Command Palette (Ctrl+K) & 30s Recruiter Summary Modal
    Zero-dependency overlay shared across V1 Hub, V2 Kinetic, 4 themes,
-   DOMCrawler Lab, and AlgoLab Studio.
+   DOMCrawler Lab, AlgoLab Studio, and QuantDesk Lab.
    ========================================================================== */
 
 (function () {
@@ -179,6 +179,7 @@
       { group: t.groupWorlds, title: "04 · Drafting Blueprint", sub: "Vellum drafting sheet & CRT oscilloscope", keywords: "architect blueprint vellum crt oscilloscope cizim", kbd: "Alt+4", color: "#60a5fa", run: function () { navigateTo(ROOT_URL + "themes/architect/index.html", "04 · Drafting Blueprint", "#60a5fa"); } },
       { group: t.groupWorlds, title: "★ DOMCrawler IK Lab", sub: "2.5D two-bone IK spider engine", keywords: "domcrawler spider ik kinematics orumcek", kbd: "Alt+5", color: "#f43f5e", run: function () { navigateTo(ROOT_URL + "projects/dom-crawler/index.html", "★ DOMCrawler IK Lab", "#f43f5e"); } },
       { group: t.groupWorlds, title: "AlgoLab Studio", sub: "A*, Dijkstra, BFS, DFS & 5 sorts", keywords: "algolab astar dijkstra bfs dfs sort algorithm", kbd: "Alt+6", color: "#34d399", run: function () { navigateTo(ROOT_URL + "projects/algolab/index.html", "AlgoLab Studio", "#34d399"); } },
+      { group: t.groupWorlds, title: "★ QuantDesk Lab", sub: "FIFO Order Book, Market-Making Bot, Monte Carlo GBM & Black-Scholes Greeks", keywords: "quant citadel goldman orderbook market maker black scholes monte carlo options finance", kbd: "Alt+8", color: "#e08e45", run: function () { navigateTo(ROOT_URL + "projects/quantdesk/index.html", "★ QuantDesk Lab", "#e08e45"); } },
 
       // Hub Sections
       { group: t.groupSections, title: t.secThemes, sub: "#worlds", keywords: "themes temalar worlds dunyalar", kbd: "", color: "#e08e45", run: function () { jumpToHubSection("#worlds"); } },
@@ -500,9 +501,9 @@
     buildsGrid.className = "mg-rec-builds";
 
     const builds = [
+      { title: "QuantDesk", desc: "FIFO order book, market-making bot, Monte Carlo GBM & Black-Scholes Greeks with EN/TR notes.", meta: "Open Lab →", href: ROOT_URL + "projects/quantdesk/index.html", external: false },
       { title: "DOMCrawler", desc: "2.5D analytical IK spider walking real DOM words via 120×120px Spatial Hash Grid.", meta: "Open Lab →", href: ROOT_URL + "projects/dom-crawler/index.html", external: false },
       { title: "AlgoLab", desc: "A*, Dijkstra, BFS, DFS & 5 sorting algorithms with Step+1 and EN/TR notes.", meta: "Open Studio →", href: ROOT_URL + "projects/algolab/index.html", external: false },
-      { title: "StudySprint", desc: "Pomodoro & persisted task timer (1–180 min) with Space/R shortcuts and Web Audio.", meta: "GitHub →", href: "https://github.com/MahmutGok/study-sprint", external: true },
     ];
 
     builds.forEach(function (b) {

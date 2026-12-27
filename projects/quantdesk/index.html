@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuantDesk — Interactive Quantitative Finance Lab</title>
+  <meta name="description" content="Zero-dependency interactive quantitative finance simulation lab by Mahmut Gök: FIFO Limit Order Book, Avellaneda-Stoikov Market-Making Bot, and Monte Carlo GBM vs. Black-Scholes Option Pricing.">
+  <meta property="og:title" content="QuantDesk — Interactive Quantitative Finance Lab">
+  <meta property="og:description" content="Explore a live FIFO Order Book, inventory-skewed Market-Making Bot, and Monte Carlo GBM vs. Black-Scholes Greeks directly in the browser with zero dependencies.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="../../shared/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../shared/world-switcher.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="qd-shell">
+    <!-- ==================================================================
+         INSTITUTIONAL HEADER
+         ================================================================== -->
+    <header class="qd-header">
+      <div class="qd-header-top">
+        <div class="qd-header-left">
+          <a class="qd-back-link" href="../../index.html" aria-label="Back to Mahmut Gök Portfolio Hub">
+            <span aria-hidden="true">←</span>
+            <span data-i18n="backHub">Portfolio Hub</span>
+          </a>
+
+          <div class="qd-brand">
+            <div class="qd-brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19h16"/>
+                <path d="M6 15l4-5 4 3 4-7"/>
+                <circle cx="10" cy="10" r="1.3" fill="currentColor" stroke="none"/>
+                <circle cx="14" cy="13" r="1.3" fill="currentColor" stroke="none"/>
+                <circle cx="18" cy="6" r="1.3" fill="currentColor" stroke="none"/>
+              </svg>
+            </div>
+            <div class="qd-brand-copy">
+              <div class="qd-brand-row">
+                <h1 class="qd-brand-title">QuantDesk</h1>
+                <span class="qd-honest-badge mono" data-i18n="honestBadge">AI-Assisted Quant Prototype · Educational Simulation</span>
+              </div>
+              <p class="qd-brand-sub" data-i18n="brandSub">Order Book Microstructure · Market Making · Stochastic Option Pricing</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="qd-header-actions">
+          <button
+            type="button"
+            class="qd-lang-toggle mono"
+            id="lang-toggle"
+            aria-label="Toggle language between English and Turkish"
+            title="Switch EN / TR"
+          >
+            <span class="qd-lang-opt is-active" data-lang-opt="en">EN</span>
+            <span class="qd-lang-sep" aria-hidden="true">/</span>
+            <span class="qd-lang-opt" data-lang-opt="tr">TR</span>
+          </button>
+
+          <button
+            type="button"
+            class="qd-btn qd-btn-accent-outline"
+            id="drawer-toggle"
+            aria-expanded="false"
+            aria-controls="mentor-drawer"
+          >
+            <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H16v14H6.5A2.5 2.5 0 0 0 4 18.5v-14Z"/>
+              <path d="M4 15.5A2.5 2.5 0 0 1 6.5 13H16"/>
+            </svg>
+            <span data-i18n="drawerBtn">How It Works &amp; Interview Prep</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Accessible ARIA Tab Bar -->
+      <nav class="qd-tabs" role="tablist" aria-label="QuantDesk simulation desks">
+        <button
+          type="button"
+          class="qd-tab is-active"
+          id="tab-orderbook"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-orderbook"
+          tabindex="0"
+          data-tab="orderbook"
+        >
+          <span class="qd-tab-num mono">01</span>
+          <span class="qd-tab-label" data-i18n="tabOrderbook">Order Book &amp; Matching</span>
+        </button>
+
+        <button
+          type="button"
+          class="qd-tab"
+          id="tab-marketmaker"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-marketmaker"
+          tabindex="-1"
+          data-tab="marketmaker"
+        >
+          <span class="qd-tab-num mono">02</span>
+          <span class="qd-tab-label" data-i18n="tabMarketmaker">Market-Making Bot</span>
+        </button>
+
+        <button
+          type="button"
+          class="qd-tab"
+          id="tab-pricing"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-pricing"
+          tabindex="-1"
+          data-tab="pricing"
+        >
+          <span class="qd-tab-num mono">03</span>
+          <span class="qd-tab-label" data-i18n="tabPricing">Monte Carlo &amp; Black-Scholes</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="qd-main">
+      <!-- ================================================================
+           TAB 1: ORDER BOOK & MATCHING DESK
+           ================================================================ -->
+      <section
+        id="panel-orderbook"
+        class="qd-panel"
+        role="tabpanel"
+        aria-labelledby="tab-orderbook"
+      >
+        <!-- KPI Strip -->
+        <div class="qd-kpi-grid">
+          <div class="qd-kpi">
+            <span class="qd-kpi-label" data-i18n="kpiBestBid">Best Bid</span>
+            <span class="qd-kpi-val mono is-bid" id="ob-kpi-bid">$0.00</span>
+          </div>
+          <div class="qd-kpi">
+            <span class="qd-kpi-label" data-i18n="kpiBestAsk">Best Ask</span>
+            <span class="qd-kpi-val mono is-ask" id="ob-kpi-ask">$0.00</span>
+          </div>
+          <div class="qd-kpi">
+            <span class="qd-kpi-label" data-i18n="kpiMid">Mid-Price</span>
+            <span class="qd-kpi-val mono is-bright" id="ob-kpi-mid">$0.00</span>
+          </div>
+          <div class="qd-kpi">
+            <span class="qd-kpi-label" data-i18n="kpiSpread">Spread (bps)</span>
+            <span class="qd-kpi-val mono" id="ob-kpi-spread">0.0 bps</span>
+          </div>
+          <div class="qd-kpi">
+            <span class="qd-kpi-label" data-i18n="kpiObi">OBI</span>
+            <span class="qd-kpi-val mono" id="ob-kpi-obi">0.00</span>
+          </div>
+          <div class="qd-kpi">
+            <span class="qd-kpi-label" data-i18n="kpiVwap">VWAP</span>
+            <span class="qd-kpi-val mono" id="ob-kpi-vwap">$0.00</span>
+          </div>
+        </div>
+
+        <!-- Playback Toolbar -->
+        <div class="qd-toolbar">
+          <div class="qd-toolbar-group">
+            <button type="button" class="qd-btn qd-btn-primary" id="ob-play" aria-pressed="false">
+              <span id="ob-play-label" data-i18n="btnPlay">Play</span>
+            </button>
+            <button type="button" class="qd-btn qd-btn-secondary" id="ob-step" data-i18n="btnStep">Step +1</button>
+            <button type="button" class="qd-btn qd-btn-secondary" id="ob-reset" data-i18n="btnReset">Reset</button>
+          </div>
+
+          <div class="qd-toolbar-group qd-toolbar-controls">
+            <label class="qd-inline-field" for="ob-speed">
+              <span class="qd-field-label" data-i18n="lblSpeed">Speed</span>
+              <select id="ob-speed" class="qd-select mono">
+                <option value="slow" data-i18n="speedSlow">Slow</option>
+                <option value="normal" selected data-i18n="speedNormal">Normal</option>
+                <option value="fast" data-i18n="speedFast">Fast</option>
+              </select>
+            </label>
+
+            <label class="qd-slider-field" for="ob-vol">
+              <span class="qd-slider-head">
+                <span class="qd-field-label" data-i18n="lblVol">Volatility (σ)</span>
+                <span class="qd-slider-val mono" id="ob-vol-val">25%</span>
+              </span>
+              <input type="range" id="ob-vol" min="0.05" max="0.80" step="0.05" value="0.25">
+            </label>
+          </div>
+
+          <div class="qd-status-pill mono" id="ob-status" data-state="paused">
+            <span class="qd-status-dot" aria-hidden="true"></span>
+            <span id="ob-status-text">Paused</span>
+          </div>
+        </div>
+
+        <!-- Center 2-Column Workspace -->
+        <div class="qd-ob-grid">
+          <!-- Left Column: Order Book Ladder + Trade Tape -->
+          <div class="qd-ob-left">
+            <article class="qd-card qd-ladder-card">
+              <div class="qd-card-head">
+                <h2 class="qd-card-title" data-i18n="obLadderTitle">Limit Order Book (FIFO)</h2>
+                <span class="qd-card-meta mono" id="ob-events-meta">0 events</span>
+              </div>
+
+              <div class="qd-ladder-cols mono" aria-hidden="true">
+                <span data-i18n="colPrice">Price ($)</span>
+                <span class="ta-right" data-i18n="colSize">Size</span>
+                <span class="ta-right" data-i18n="colCumul">Cumul.</span>
+              </div>
+
+              <div class="qd-ladder-half qd-ladder-asks" id="ob-asks" role="list" aria-label="Ask levels"></div>
+
+              <div class="qd-spread-bar mono" id="ob-spread-row">
+                <span id="ob-spread-mid">MID $100.00</span>
+                <span id="ob-spread-detail">SPREAD $0.00 (0.0 bps)</span>
+              </div>
+
+              <div class="qd-ladder-half qd-ladder-bids" id="ob-bids" role="list" aria-label="Bid levels"></div>
+
+              <p class="qd-card-hint" data-i18n="obLadderHint">Click any price level to copy it into the Limit Order Ticket. Highlighted rows contain your resting orders.</p>
+            </article>
+
+            <article class="qd-card qd-tape-card">
+              <div class="qd-card-head">
+                <h2 class="qd-card-title" data-i18n="obTapeTitle">Live Trade Tape</h2>
+                <span class="qd-card-meta mono" id="ob-tape-count">0 fills</span>
+              </div>
+
+              <div class="qd-table-wrap">
+                <table class="qd-table mono">
+                  <thead>
+                    <tr>
+                      <th scope="col" data-i18n="colSeq">#</th>
+                      <th scope="col" data-i18n="colSide">Side</th>
+                      <th scope="col" class="ta-right" data-i18n="colPrice">Price</th>
+                      <th scope="col" class="ta-right" data-i18n="colQty">Qty</th>
+                      <th scope="col" class="ta-right" data-i18n="colActor">Flow</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ob-tape-body"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+
+          <!-- Right Column: Order Ticket + Depth Chart -->
+          <div class="qd-ob-right">
+            <article class="qd-card qd-ticket-card">
+              <div class="qd-card-head">
+                <h2 class="qd-card-title" data-i18n="obTicketTitle">Order Ticket</h2>
+                <span class="qd-card-meta mono" data-i18n="obTickSize">Tick $0.05</span>
+              </div>
+
+              <form id="ob-ticket-form" class="qd-ticket-form" novalidate>
+                <div class="qd-ticket-toggles">
+                  <div class="qd-segmented" role="radiogroup" aria-label="Order type">
+                    <button type="button" class="qd-seg-btn is-active" data-order-type="limit" aria-checked="true" data-i18n="typeLimit">Limit</button>
+                    <button type="button" class="qd-seg-btn" data-order-type="market" aria-checked="false" data-i18n="typeMarket">Market</button>
+                  </div>
+
+                  <div class="qd-segmented" role="radiogroup" aria-label="Order side">
+                    <button type="button" class="qd-seg-btn is-bid-active" data-order-side="buy" aria-checked="true" data-i18n="sideBuy">Buy</button>
+                    <button type="button" class="qd-seg-btn" data-order-side="sell" aria-checked="false" data-i18n="sideSell">Sell</button>
+                  </div>
+                </div>
+
+                <div class="qd-ticket-inputs">
+                  <label class="qd-input-group" for="ob-price" id="ob-price-wrap">
+                    <span class="qd-field-label" data-i18n="lblLimitPrice">Limit Price ($)</span>
+                    <input type="number" id="ob-price" class="qd-input mono" step="0.05" min="1" value="100.00" inputmode="decimal">
+                  </label>
+
+                  <label class="qd-input-group" for="ob-qty">
+                    <span class="qd-field-label" data-i18n="lblQty">Quantity</span>
+                    <input type="number" id="ob-qty" class="qd-input mono" step="1" min="1" max="500" value="25" inputmode="numeric">
+                  </label>
+                </div>
+
+                <div class="qd-preset-row">
+                  <span class="qd-field-label" data-i18n="lblQuickQty">Quick Size</span>
+                  <div class="qd-chip-row">
+                    <button type="button" class="qd-chip mono" data-qty-preset="5">5</button>
+                    <button type="button" class="qd-chip mono is-active" data-qty-preset="25">25</button>
+                    <button type="button" class="qd-chip mono" data-qty-preset="100">100</button>
+                  </div>
+                </div>
+
+                <div class="qd-estimate-line mono" id="ob-estimate">Est. resting near mid</div>
+
+                <button type="submit" class="qd-btn qd-btn-submit is-buy" id="ob-submit-btn">
+                  Submit Limit Buy
+                </button>
+              </form>
+
+              <div class="qd-fill-banner mono" id="ob-fill-banner" role="status" aria-live="polite" hidden></div>
+
+              <!-- Resting User Orders -->
+              <div class="qd-resting-section">
+                <div class="qd-subhead">
+                  <h3 class="qd-subtitle" data-i18n="obRestingTitle">Your Resting Orders</h3>
+                  <span class="qd-card-meta mono" id="ob-user-count">0 active</span>
+                </div>
+                <div class="qd-resting-list" id="ob-user-orders"></div>
+              </div>
+            </article>
+
+            <article class="qd-card qd-chart-card">
+              <div class="qd-card-head">
+                <h2 class="qd-card-title" data-i18n="obDepthTitle">Cumulative Depth Mountain</h2>
+                <div class="qd-legend mono">
+                  <span class="qd-leg-item"><i class="qd-dot is-bid"></i><span data-i18n="legBids">Bids</span></span>
+                  <span class="qd-leg-item"><i class="qd-dot is-accent"></i><span data-i18n="legMid">Mid</span></span>
+                  <span class="qd-leg-item"><i class="qd-dot is-ask"></i><span data-i18n="legAsks">Asks</span></span>
+                </div>
+              </div>
+              <div class="qd-canvas-stage qd-stage-depth">
+                <canvas id="chart-depth" aria-label="Cumulative order book depth mountain chart"></canvas>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           TAB 2: MARKET-MAKING BOT DESK
+           ================================================================ -->
+      <section
+        id="panel-marketmaker"
+        class="qd-panel"
+        role="tabpanel"
+        aria-labelledby="tab-marketmaker"
+        hidden
+      >
+        <!-- KPI Strip -->
+        <div class="qd-kpi-grid">
+          <div class="qd-kpi">
+            <span class="qd-kpi-label" data-i18n="kpiEquity">Total Equity</span>
+            <span class="qd-kpi-val mono" id="mm-kpi-equity">$0.00</span>
+          </div>
+          <div class="qd-kpi">
+            <span class="qd-kpi-label" data-i18n="kpiInventory">Inventory (q)</span>
+            <span class="qd-kpi-val mono" id="mm-kpi-inv">0</span>
+          </div>
+          <div class="qd-kpi">
+            <span class="qd-kpi-label" data-i18n="kpiRealized">Realized PnL</span>
+            <span class="qd-kpi-val mono" id="mm-kpi-realized">$0.00</span>
+          </div>
+          <div class="qd-kpi">
+            <span class="qd-kpi-label" data-i18n="kpiUnrealized">Unrealized PnL</span>
+            <span class="qd-kpi-val mono" id="mm-kpi-unrealized">$0.00</span>
+          </div>
+          <div class="qd-kpi">
+            <span class="qd-kpi-label" data-i18n="kpiDrawdown">Max Drawdown</span>
+            <span class="qd-kpi-val mono is-ask" id="mm-kpi-dd">$0.00</span>
+          </div>
+          <div class="qd-kpi">
+            <span class="qd-kpi-label" data-i18n="kpiSharpe">Sim Sharpe</span>
+            <span class="qd-kpi-val mono" id="mm-kpi-sharpe">0.00</span>
+          </div>
+        </div>
+
+        <!-- Controls Bar -->
+        <div class="qd-toolbar">
+          <div class="qd-toolbar-group">
+            <button type="button" class="qd-btn qd-btn-primary" id="mm-play" aria-pressed="false">
+              <span id="mm-play-label" data-i18n="btnPlay">Play</span>
+            </button>
+            <button type="button" class="qd-btn qd-btn-secondary" id="mm-step" data-i18n="btnStep">Step +1</button>
+            <button type="button" class="qd-btn qd-btn-secondary" id="mm-reset" data-i18n="btnReset">Reset</button>
+          </div>
+
+          <div class="qd-toolbar-group">
+            <button type="button" class="qd-btn qd-btn-shock-down" id="mm-shock-down" data-i18n="btnShockDown">⚡ Toxicity Shock (-)</button>
+            <button type="button" class="qd-btn qd-btn-shock-up" id="mm-shock-up" data-i18n="btnShockUp">⚡ Toxicity Shock (+)</button>
+            <span class="qd-shock-badge mono" id="mm-shock-badge" hidden>SHOCK: 0</span>
+          </div>
+
+          <div class="qd-toolbar-group qd-presets-group">
+            <span class="qd-field-label" data-i18n="lblPresets">Presets</span>
+            <div class="qd-chip-row">
+              <button type="button" class="qd-chip" data-mm-preset="naive" data-i18n="presetNaive">Naive Tight γ=0</button>
+              <button type="button" class="qd-chip is-active" data-mm-preset="balanced" data-i18n="presetBalanced">Balanced Skew</button>
+              <button type="button" class="qd-chip" data-mm-preset="defensive" data-i18n="presetDefensive">Defensive</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Parameter Sliders -->
+        <div class="qd-card qd-params-card">
+          <div class="qd-params-grid qd-params-4">
+            <label class="qd-slider-card" for="mm-spread">
+              <span class="qd-slider-head">
+                <span class="qd-field-label" data-i18n="lblHalfSpread">Half-Spread (bps)</span>
+                <span class="qd-slider-val mono" id="mm-spread-val">14 bps</span>
+              </span>
+              <input type="range" id="mm-spread" min="4" max="50" step="1" value="14">
+            </label>
+
+            <label class="qd-slider-card" for="mm-gamma">
+              <span class="qd-slider-head">
+                <span class="qd-field-label" data-i18n="lblGamma">Risk Aversion (γ)</span>
+                <span class="qd-slider-val mono" id="mm-gamma-val">0.12</span>
+              </span>
+              <input type="range" id="mm-gamma" min="0" max="0.50" step="0.02" value="0.12">
+            </label>
+
+            <label class="qd-slider-card" for="mm-vol">
+              <span class="qd-slider-head">
+                <span class="qd-field-label" data-i18n="lblVol">Volatility (σ)</span>
+                <span class="qd-slider-val mono" id="mm-vol-val">28%</span>
+              </span>
+              <input type="range" id="mm-vol" min="0.05" max="0.80" step="0.01" value="0.28">
+            </label>
+
+            <label class="qd-slider-card" for="mm-size">
+              <span class="qd-slider-head">
+                <span class="qd-field-label" data-i18n="lblQuoteSize">Quote Size</span>
+                <span class="qd-slider-val mono" id="mm-size-val">10</span>
+              </span>
+              <input type="range" id="mm-size" min="2" max="40" step="1" value="10">
+            </label>
+          </div>
+        </div>
+
+        <!-- Live Quote Readout Bar -->
+        <div class="qd-quote-bar mono">
+          <div class="qd-quote-cell">
+            <span class="qd-quote-label" data-i18n="qBid">Bid Quote</span>
+            <span class="qd-quote-val is-bid" id="mm-q-bid">$0.00</span>
+          </div>
+          <div class="qd-quote-cell">
+            <span class="qd-quote-label" data-i18n="qRes">Reservation r</span>
+            <span class="qd-quote-val is-accent" id="mm-q-res">$0.00</span>
+          </div>
+          <div class="qd-quote-cell">
+            <span class="qd-quote-label" data-i18n="qMid">Mid-Price</span>
+            <span class="qd-quote-val is-bright" id="mm-q-mid">$0.00</span>
+          </div>
+          <div class="qd-quote-cell">
+            <span class="qd-quote-label" data-i18n="qAsk">Ask Quote</span>
+            <span class="qd-quote-val is-ask" id="mm-q-ask">$0.00</span>
+          </div>
+          <div class="qd-quote-cell">
+            <span class="qd-quote-label" data-i18n="qFills">Fills / Steps</span>
+            <span class="qd-quote-val" id="mm-q-fills">0 / 0</span>
+          </div>
+        </div>
+
+        <!-- Dual-Pane Equity & Inventory Canvas -->
+        <article class="qd-card qd-chart-card">
+          <div class="qd-card-head">
+            <h2 class="qd-card-title" data-i18n="mmChartTitle">Equity Curve &amp; Inventory Skew Telemetry</h2>
+            <div class="qd-legend mono">
+              <span class="qd-leg-item"><i class="qd-dot is-accent"></i><span data-i18n="legEquity">Equity</span></span>
+              <span class="qd-leg-item"><i class="qd-dot is-muted"></i><span data-i18n="legMid">Mid</span></span>
+              <span class="qd-leg-item"><i class="qd-dot is-bid"></i><span data-i18n="legLong">Long q</span></span>
+              <span class="qd-leg-item"><i class="qd-dot is-ask"></i><span data-i18n="legShort">Short q</span></span>
+            </div>
+          </div>
+          <div class="qd-canvas-stage qd-stage-mm">
+            <canvas id="chart-mm" aria-label="Dual-pane market maker equity curve and inventory bar chart"></canvas>
+          </div>
+        </article>
+      </section>
+
+      <!-- ================================================================
+           TAB 3: MONTE CARLO & BLACK-SCHOLES DESK
+           ================================================================ -->
+      <section
+        id="panel-pricing"
+        class="qd-panel"
+        role="tabpanel"
+        aria-labelledby="tab-pricing"
+        hidden
+      >
+        <!-- Parameter Controls -->
+        <div class="qd-card qd-params-card">
+          <div class="qd-card-head">
+            <h2 class="qd-card-title" data-i18n="mcParamsTitle">Option &amp; GBM Parameters</h2>
+            <div class="qd-seed-controls">
+              <label class="qd-inline-field" for="mc-seed">
+                <span class="qd-field-label" data-i18n="lblSeed">Seed</span>
+                <input type="number" id="mc-seed" class="qd-input qd-seed-input mono" value="42" min="1" max="999999" step="1">
+              </label>
+              <button type="button" class="qd-btn qd-btn-secondary" id="mc-rerun" data-i18n="btnRerun">Re-Run</button>
+              <button type="button" class="qd-btn qd-btn-primary" id="mc-new-seed" data-i18n="btnNewSeed">New Seed</button>
+            </div>
+          </div>
+
+          <div class="qd-params-grid qd-params-6">
+            <label class="qd-slider-card" for="mc-spot">
+              <span class="qd-slider-head">
+                <span class="qd-field-label" data-i18n="lblSpot">Spot (S)</span>
+                <span class="qd-slider-val mono" id="mc-spot-val">$100</span>
+              </span>
+              <input type="range" id="mc-spot" min="50" max="200" step="1" value="100">
+            </label>
+
+            <label class="qd-slider-card" for="mc-strike">
+              <span class="qd-slider-head">
+                <span class="qd-field-label" data-i18n="lblStrike">Strike (K)</span>
+                <span class="qd-slider-val mono" id="mc-strike-val">$100</span>
+              </span>
+              <input type="range" id="mc-strike" min="50" max="200" step="1" value="100">
+            </label>
+
+            <label class="qd-slider-card" for="mc-expiry">
+              <span class="qd-slider-head">
+                <span class="qd-field-label" data-i18n="lblExpiry">Expiry (T yrs)</span>
+                <span class="qd-slider-val mono" id="mc-expiry-val">1.00 y</span>
+              </span>
+              <input type="range" id="mc-expiry" min="0.10" max="3.00" step="0.05" value="1.00">
+            </label>
+
+            <label class="qd-slider-card" for="mc-vol">
+              <span class="qd-slider-head">
+                <span class="qd-field-label" data-i18n="lblVol">Volatility (σ %)</span>
+                <span class="qd-slider-val mono" id="mc-vol-val">25%</span>
+              </span>
+              <input type="range" id="mc-vol" min="5" max="80" step="1" value="25">
+            </label>
+
+            <label class="qd-slider-card" for="mc-rate">
+              <span class="qd-slider-head">
+                <span class="qd-field-label" data-i18n="lblRate">Risk-Free (r %)</span>
+                <span class="qd-slider-val mono" id="mc-rate-val">5.00%</span>
+              </span>
+              <input type="range" id="mc-rate" min="0" max="12" step="0.25" value="5">
+            </label>
+
+            <label class="qd-slider-card" for="mc-paths">
+              <span class="qd-slider-head">
+                <span class="qd-field-label" data-i18n="lblPaths">Paths (N)</span>
+                <span class="qd-slider-val mono" id="mc-paths-val">250</span>
+              </span>
+              <input type="range" id="mc-paths" min="50" max="500" step="10" value="250">
+            </label>
+          </div>
+        </div>
+
+        <!-- Call & Put Analytical vs MC Comparison Cards -->
+        <div class="qd-pricing-cards">
+          <article class="qd-card qd-option-card is-call">
+            <div class="qd-card-head">
+              <h2 class="qd-card-title" data-i18n="cardCall">European Call</h2>
+              <span class="qd-option-tag mono is-bid">CALL · max(S_T − K, 0)</span>
+            </div>
+            <div class="qd-compare-grid mono">
+              <div class="qd-compare-item">
+                <span class="qd-compare-lbl" data-i18n="lblBsExact">Black-Scholes Exact</span>
+                <span class="qd-compare-val is-bright" id="mc-bs-call">$0.00</span>
+              </div>
+              <div class="qd-compare-item">
+                <span class="qd-compare-lbl" data-i18n="lblMcSim">Monte Carlo Sim</span>
+                <span class="qd-compare-val is-accent" id="mc-mc-call">$0.00</span>
+              </div>
+              <div class="qd-compare-item">
+                <span class="qd-compare-lbl" data-i18n="lblConvErr">Convergence Error</span>
+                <span class="qd-compare-val" id="mc-err-call">$0.00 (0.00%)</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="qd-card qd-option-card is-put">
+            <div class="qd-card-head">
+              <h2 class="qd-card-title" data-i18n="cardPut">European Put</h2>
+              <span class="qd-option-tag mono is-ask">PUT · max(K − S_T, 0)</span>
+            </div>
+            <div class="qd-compare-grid mono">
+              <div class="qd-compare-item">
+                <span class="qd-compare-lbl" data-i18n="lblBsExact">Black-Scholes Exact</span>
+                <span class="qd-compare-val is-bright" id="mc-bs-put">$0.00</span>
+              </div>
+              <div class="qd-compare-item">
+                <span class="qd-compare-lbl" data-i18n="lblMcSim">Monte Carlo Sim</span>
+                <span class="qd-compare-val is-accent" id="mc-mc-put">$0.00</span>
+              </div>
+              <div class="qd-compare-item">
+                <span class="qd-compare-lbl" data-i18n="lblConvErr">Convergence Error</span>
+                <span class="qd-compare-val" id="mc-err-put">$0.00 (0.00%)</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Put-Call Parity Verification Strip -->
+        <div class="qd-parity-strip mono">
+          <div class="qd-parity-left">
+            <span class="qd-parity-badge" id="mc-parity-badge">Put-Call Parity Verified</span>
+            <span class="qd-parity-eq">C − P = S − K·e<sup>−rT</sup></span>
+          </div>
+          <span class="qd-parity-detail" id="mc-parity-detail">Residual: 0.00e+0</span>
+        </div>
+
+        <!-- Greeks & Tail Risk Strip -->
+        <div class="qd-greeks-grid">
+          <div class="qd-kpi">
+            <span class="qd-kpi-label">Delta (<span class="qd-sym">Δ</span> Call / Put)</span>
+            <span class="qd-kpi-val mono qd-val-sm" id="mc-g-delta">0.00 / 0.00</span>
+          </div>
+          <div class="qd-kpi">
+            <span class="qd-kpi-label">Gamma (<span class="qd-sym">Γ</span>)</span>
+            <span class="qd-kpi-val mono qd-val-sm" id="mc-g-gamma">0.0000</span>
+          </div>
+          <div class="qd-kpi">
+            <span class="qd-kpi-label">Vega (<span class="qd-sym">ν</span> / 1%)</span>
+            <span class="qd-kpi-val mono qd-val-sm" id="mc-g-vega">$0.00</span>
+          </div>
+          <div class="qd-kpi">
+            <span class="qd-kpi-label">Theta (<span class="qd-sym">Θ</span> / day)</span>
+            <span class="qd-kpi-val mono qd-val-sm" id="mc-g-theta">$0.00 / $0.00</span>
+          </div>
+          <div class="qd-kpi">
+            <span class="qd-kpi-label">Rho (<span class="qd-sym">ρ</span> / 1%)</span>
+            <span class="qd-kpi-val mono qd-val-sm" id="mc-g-rho">$0.00 / $0.00</span>
+          </div>
+          <div class="qd-kpi qd-kpi-risk">
+            <span class="qd-kpi-label">VaR 95%</span>
+            <span class="qd-kpi-val mono qd-val-sm is-ask" id="mc-g-var">$0.00</span>
+          </div>
+          <div class="qd-kpi qd-kpi-risk">
+            <span class="qd-kpi-label">CVaR 95%</span>
+            <span class="qd-kpi-val mono qd-val-sm is-ask" id="mc-g-cvar">$0.00</span>
+          </div>
+        </div>
+
+        <!-- Side-by-Side Canvases -->
+        <div class="qd-mc-charts">
+          <article class="qd-card qd-chart-card">
+            <div class="qd-card-head">
+              <h2 class="qd-card-title" data-i18n="mcFanTitle">GBM Price Paths Fan</h2>
+              <div class="qd-legend mono">
+                <span class="qd-leg-item"><i class="qd-dot is-accent"></i><span>P50</span></span>
+                <span class="qd-leg-item"><i class="qd-dot is-muted"></i><span>P10–P90</span></span>
+                <span class="qd-leg-item"><i class="qd-dot is-bid"></i><span>Strike K</span></span>
+              </div>
+            </div>
+            <div class="qd-canvas-stage qd-stage-mc">
+              <canvas id="chart-mc" aria-label="Geometric Brownian Motion simulated price paths fan chart"></canvas>
+            </div>
+          </article>
+
+          <article class="qd-card qd-chart-card">
+            <div class="qd-card-head">
+              <h2 class="qd-card-title" data-i18n="mcHistTitle">Terminal Distribution &amp; 95% Tail</h2>
+              <div class="qd-legend mono">
+                <span class="qd-leg-item"><i class="qd-dot is-accent"></i><span data-i18n="legDist">Terminal S_T</span></span>
+                <span class="qd-leg-item"><i class="qd-dot is-ask"></i><span data-i18n="legTail">5% VaR Tail</span></span>
+              </div>
+            </div>
+            <div class="qd-canvas-stage qd-stage-mc">
+              <canvas id="chart-hist" aria-label="Terminal price distribution histogram with VaR tail"></canvas>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================================================================
+         FOOTER DISCLAIMER
+         ================================================================== -->
+    <footer class="qd-footer">
+      <p data-i18n="footerNote">
+        QuantDesk · Built by Mahmut Gök with AI assistance · Educational simulation only (synthetic order flow, no live brokerage feed, not financial advice).
+      </p>
+    </footer>
+  </div>
+
+  <!-- ==================================================================
+       BILINGUAL "HOW IT WORKS & INTERVIEW PREP" DRAWER
+       ================================================================== -->
+  <div class="qd-drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside
+    class="qd-drawer"
+    id="mentor-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawer-title"
+    hidden
+  >
+    <div class="qd-drawer-head">
+      <div>
+        <span class="qd-drawer-kicker mono" id="drawer-kicker">STUDY &amp; INTERVIEW GUIDE · EN</span>
+        <h2 class="qd-drawer-title" id="drawer-title" data-i18n="drawerTitle">How It Works &amp; Interview Prep</h2>
+      </div>
+      <button type="button" class="qd-icon-btn" id="drawer-close" aria-label="Close mentor drawer">✕</button>
+    </div>
+
+    <div class="qd-drawer-tabs" role="tablist" aria-label="Guide topics">
+      <button type="button" class="qd-dtab is-active" data-guide="orderbook" aria-selected="true" data-i18n="guideTab1">01 · Order Book</button>
+      <button type="button" class="qd-dtab" data-guide="marketmaker" aria-selected="false" data-i18n="guideTab2">02 · Market Maker</button>
+      <button type="button" class="qd-dtab" data-guide="pricing" aria-selected="false" data-i18n="guideTab3">03 · Pricing &amp; Risk</button>
+    </div>
+
+    <div class="qd-drawer-body" id="drawer-content"></div>
+  </aside>
+
+  <script src="engine.js" defer></script>
+  <script src="charts.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="../../shared/world-switcher.js?v=2.4" defer></script>
+</body>
+</html>

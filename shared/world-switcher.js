@@ -72,7 +72,7 @@
 
   const ROOT_URL = getRootUrl();
 
-  // Destination registry (hedef listesi) — index maps to Alt+0 .. Alt+7
+  // Destination registry (hedef listesi) — index maps to Alt+0 .. Alt+8
   const WORLDS = [
     {
       key: "0",
@@ -130,6 +130,13 @@
       url: ROOT_URL + "v2/index.html",
       color: "#ff6b4a",
     },
+    {
+      key: "8",
+      label: "★ QuantDesk Lab",
+      shortLabel: "QuantDesk",
+      url: ROOT_URL + "projects/quantdesk/index.html",
+      color: "#e08e45",
+    },
   ];
 
   // Determine active route (aktif sayfa tespiti)
@@ -178,13 +185,13 @@
       if (!document.querySelector('link[href*="command-hub.css"]')) {
         const cmdCss = document.createElement("link");
         cmdCss.rel = "stylesheet";
-        cmdCss.href = ROOT_URL + "shared/command-hub.css?v=2.3";
+        cmdCss.href = ROOT_URL + "shared/command-hub.css?v=2.4";
         document.head.appendChild(cmdCss);
       }
 
       if (!document.querySelector('script[src*="command-hub.js"]')) {
         const cmdScript = document.createElement("script");
-        cmdScript.src = ROOT_URL + "shared/command-hub.js?v=2.3";
+        cmdScript.src = ROOT_URL + "shared/command-hub.js?v=2.4";
         cmdScript.defer = true;
         document.head.appendChild(cmdScript);
       }
@@ -361,7 +368,7 @@
 
     const hint = document.createElement("span");
     hint.className = "ws-panel-hint";
-    hint.textContent = "Alt + 0–7";
+    hint.textContent = "Alt + 0–8";
 
     header.appendChild(title);
     header.appendChild(hint);
@@ -564,7 +571,7 @@
       }
     });
 
-    // Global keyboard handlers: Escape to close, Alt+0..Alt+6 to switch, Alt+C for crawler
+    // Global keyboard handlers: Escape to close, Alt+0..Alt+8 to switch, Alt+C for crawler
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape" && isOpen) {
         event.preventDefault();
@@ -597,9 +604,9 @@
       }
 
       let digit = null;
-      if (event.key >= "0" && event.key <= "7") {
+      if (event.key >= "0" && event.key <= "8") {
         digit = event.key;
-      } else if (/^Digit[0-7]$/.test(event.code)) {
+      } else if (/^Digit[0-8]$/.test(event.code)) {
         digit = event.code.replace("Digit", "");
       }
 

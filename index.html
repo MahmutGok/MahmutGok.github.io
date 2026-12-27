@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="style.css?v=2.2">
   <link rel="stylesheet" href="shared/world-switcher.css">
-  <script src="shared/world-switcher.js?v=2.3" defer></script>
+  <script src="shared/world-switcher.js?v=2.4" defer></script>
   <script src="motion.js?v=2.3" defer></script>
 </head>
 <body>
@@ -63,7 +63,7 @@
           </div>
           <p class="shortcut-note">
             Tip: Use the floating <strong>World Switcher</strong> in the bottom-right corner, press
-            <kbd>Ctrl+K</kbd> to search everything, <kbd>Alt+0</kbd>–<kbd>Alt+7</kbd> to switch worlds, or <kbd>Alt+C</kbd> to release/dock the DOMCrawler spider-bot.
+            <kbd>Ctrl+K</kbd> to search everything, <kbd>Alt+0</kbd>–<kbd>Alt+8</kbd> to switch worlds, or <kbd>Alt+C</kbd> to release/dock the DOMCrawler spider-bot.
           </p>
         </div>
 
@@ -306,8 +306,30 @@
         </div>
       </article>
 
-      <!-- Secondary Projects Grid (AlgoLab, StudySprint, Nashi App) -->
-      <div class="project-grid three-col">
+      <!-- Secondary Projects Grid (QuantDesk, AlgoLab, StudySprint, Nashi App) -->
+      <div class="project-grid two-col" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));">
+        <article class="card" data-reveal data-spotlight>
+          <div class="card-top-row">
+            <h3>QuantDesk — Quantitative Finance Lab</h3>
+            <span class="badge-key">Alt+8</span>
+          </div>
+          <p>
+            Plain-JS quantitative finance prototype (built with AI assistance) with a live FIFO Limit
+            Order Book, an inventory-aware Market-Making Bot, Monte Carlo GBM path fan, Black-Scholes
+            option pricer &amp; Greeks, and bilingual EN/TR interview notes.
+          </p>
+          <div class="tag-row">
+            <span>FIFO Order Book</span>
+            <span>Market-Making Bot</span>
+            <span>Monte Carlo GBM</span>
+            <span>Black-Scholes Greeks</span>
+            <span>EN / TR</span>
+          </div>
+          <div class="card-links">
+            <a href="projects/quantdesk/index.html">Open QuantDesk Lab →</a>
+          </div>
+        </article>
+
         <article class="card card-algolab" data-reveal data-spotlight>
           <div class="card-top-row">
             <h3>AlgoLab — Pathfinding &amp; Sorting Studio</h3>
