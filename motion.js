@@ -457,7 +457,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. Live GitHub Activity & 26-Week Copper Contribution Heatmap
+     7. Interactive GitHub Activity, Hover Tooltip, Range Tabs & Day Inspector
      Caches responses in sessionStorage for 15 minutes with safe fallback.
      ------------------------------------------------------------------------ */
   function initGitHubActivity() {
@@ -467,12 +467,108 @@
       return;
     }
 
+    const monthRowEl = document.getElementById("gh-month-row");
+    const weekdayColEl = document.getElementById("gh-weekday-col");
+    const tooltipEl = document.getElementById("gh-tooltip");
+    const recentEl = document.getElementById("gh-recent-days");
+    const detailEl = document.getElementById("gh-day-detail");
+    const rangeBtns = Array.from(document.querySelectorAll(".gh-range-btn[data-gh-range]"));
+    const lessEl = document.querySelector("[data-gh-less]");
+    const moreEl = document.querySelector("[data-gh-more]");
+
     const reposEl = document.getElementById("gh-stat-repos");
     const totalEl = document.getElementById("gh-stat-total");
     const activeDaysEl = document.getElementById("gh-stat-days");
     const streakEl = document.getElementById("gh-stat-streak");
-    const CACHE_KEY = "mg-gh-activity-v1";
+
+    const CACHE_KEY = "mg-gh-activity-v2";
     const TTL_MS = 15 * 60 * 1000;
+    const COL_STEP_PX = 17; // 13px cell + 4px gap
+
+    // Move tooltip to document.body so ancestor transforms never offset position:fixed
+    if (tooltipEl && tooltipEl.parentNode !== document.body && document.body) {
+      document.body.appendChild(tooltipEl);
+    }
+
+    let activeRange = 182;
+    let selectedDate = null;
+    let cachedUser = null;
+    let cachedContribs = [];
+    let cachedTotal = null;
+    let commitsByDate = {};
+    let dayMap = {};
+
+    function getLang() {
+      return document.documentElement.lang === "tr" ? "tr" : "en";
+    }
+
+    function getLocale() {
+      return getLang() === "tr" ? "tr-TR" : "en-US";
+    }
+
+    function ghText() {
+      if (getLang() === "tr") {
+        return {
+          less: "Az",
+          more: "Çok",
+          contrib: "katkı",
+          noContrib: "Bu gün kayıtlı katkı yok.",
+          noDetails: "Bu gün GitHub katkı sayacında görünüyor (özel depo veya başka bir repodan olabilir).",
+          viewOnGh: "Bu günü GitHub'da aç →",
+          loaded: "Canlı GitHub verisi yüklendi (15 dk önbellekli). Bir günün üzerine gel veya tıklayıp detayları gör.",
+          offline: "Canlı istatistikler şu an alınamadı. Profili doğrudan github.com/MahmutGok üzerinden görebilirsin.",
+          weekdays: ["", "Pzt", "", "Çar", "", "Cum", ""],
+          selectHint: "Detay görmek için herhangi bir güne tıkla.",
+        };
+      }
+      return {
+        less: "Less",
+        more: "More",
+        contrib: "contribution(s)",
+        noContrib: "No recorded contributions on this day.",
+        noDetails: "Recorded on your GitHub contribution graph (may belong to another or private repository).",
+        viewOnGh: "View this day on GitHub →",
+        loaded: "Live data loaded from GitHub (cached 15 min). Hover or click any day to inspect counts and commits.",
+        offline: "Live stats temporarily unavailable. View profile directly on github.com/MahmutGok.",
+        weekdays: ["", "Mon", "", "Wed", "", "Fri", ""],
+        selectHint: "Click any day square to inspect its commits.",
+      };
+    }
+
+    function formatLongDate(iso) {
+      try {
+        const d = new Date(iso + "T12:00:00");
+        return new Intl.DateTimeFormat(getLocale(), {
+          weekday: "short",
+          year: "numeric",
+          month: "short",
+          day: "numeric",
+        }).format(d);
+      } catch (_err) {
+        return iso;
+      }
+    }
+
+    function formatShortDate(iso) {
+      try {
+        const d = new Date(iso + "T12:00:00");
+        return new Intl.DateTimeFormat(getLocale(), {
+          month: "short",
+          day: "numeric",
+        }).format(d);
+      } catch (_err) {
+        return iso;
+      }
+    }
+
+    function formatMonth(iso) {
+      try {
+        const d = new Date(iso + "T12:00:00");
+        return new Intl.DateTimeFormat(getLocale(), { month: "short" }).format(d);
+      } catch (_err) {
+        return iso.slice(5, 7);
+      }
+    }
 
     function computeStats(contributions) {
       let activeDays = 0;
@@ -490,49 +586,337 @@
       return { activeDays: activeDays, longest: longest };
     }
 
-    function renderActivity(userData, contribData) {
-      if (reposEl && userData && typeof userData.public_repos === "number") {
-        reposEl.textContent = String(userData.public_repos);
+    function indexCommits(commitArray) {
+      const map = {};
+      if (!Array.isArray(commitArray)) return map;
+      commitArray.forEach(function (item) {
+        const dateStr =
+          item && item.commit && item.commit.author && item.commit.author.date
+            ? item.commit.author.date.slice(0, 10)
+            : "";
+        if (!dateStr) return;
+        const msgRaw =
+          item.commit && item.commit.message ? item.commit.message : "";
+        const firstLine = msgRaw.split(/\r?\n/)[0].trim();
+        const sha = typeof item.sha === "string" ? item.sha.slice(0, 7) : "";
+        const url =
+          typeof item.html_url === "string"
+            ? item.html_url
+            : "https://github.com/MahmutGok/MahmutGok.github.io/commits";
+        if (!map[dateStr]) map[dateStr] = [];
+        map[dateStr].push({ sha: sha, msg: firstLine, url: url });
+      });
+      return map;
+    }
+
+    function showTooltip(cell, day) {
+      if (!tooltipEl || !cell || !day) return;
+      const t = ghText();
+      const dayCommits = commitsByDate[day.date] || [];
+      const count = Math.max(Number(day.count) || 0, dayCommits.length);
+      tooltipEl.textContent = "";
+      const strong = document.createElement("strong");
+      strong.textContent = count + " " + t.contrib;
+      tooltipEl.appendChild(strong);
+      tooltipEl.appendChild(document.createTextNode(" · " + formatLongDate(day.date)));
+      tooltipEl.removeAttribute("hidden");
+
+      const rect = cell.getBoundingClientRect();
+      const left = Math.min(
+        window.innerWidth - 120,
+        Math.max(120, rect.left + rect.width / 2)
+      );
+      const top = Math.max(36, rect.top - 10);
+      tooltipEl.style.left = left.toFixed(1) + "px";
+      tooltipEl.style.top = top.toFixed(1) + "px";
+    }
+
+    function hideTooltip() {
+      if (tooltipEl) tooltipEl.setAttribute("hidden", "");
+    }
+
+    function renderDayDetail() {
+      if (!detailEl) return;
+      const t = ghText();
+      detailEl.textContent = "";
+
+      if (!selectedDate || !dayMap[selectedDate]) {
+        const p = document.createElement("p");
+        p.className = "gh-day-empty";
+        p.textContent = t.selectHint;
+        detailEl.appendChild(p);
+        return;
       }
 
-      const list = contribData && Array.isArray(contribData.contributions)
-        ? contribData.contributions
-        : [];
+      const day = dayMap[selectedDate];
+      const commits = commitsByDate[selectedDate] || [];
+      const count = Math.max(Number(day.count) || 0, commits.length);
 
-      if (totalEl && contribData && contribData.total && typeof contribData.total.lastYear === "number") {
-        totalEl.textContent = String(contribData.total.lastYear);
+      const head = document.createElement("div");
+      head.className = "gh-day-head";
+
+      const title = document.createElement("span");
+      title.className = "gh-day-title";
+      title.textContent = formatLongDate(selectedDate);
+
+      const badge = document.createElement("span");
+      badge.className = "gh-day-count" + (count === 0 ? " is-zero" : "");
+      badge.textContent = count + " " + t.contrib;
+
+      head.appendChild(title);
+      head.appendChild(badge);
+      detailEl.appendChild(head);
+
+      if (commits.length) {
+        const ul = document.createElement("ul");
+        ul.className = "gh-commit-list";
+        commits.forEach(function (c) {
+          const li = document.createElement("li");
+          li.className = "gh-commit-item";
+          const shaLink = document.createElement("a");
+          shaLink.className = "gh-commit-sha";
+          shaLink.href = c.url;
+          shaLink.target = "_blank";
+          shaLink.rel = "noopener noreferrer";
+          shaLink.textContent = c.sha || "commit";
+          const msg = document.createElement("span");
+          msg.className = "gh-commit-msg";
+          msg.textContent = c.msg;
+          li.appendChild(shaLink);
+          li.appendChild(msg);
+          ul.appendChild(li);
+        });
+        detailEl.appendChild(ul);
+      } else {
+        const empty = document.createElement("p");
+        empty.className = "gh-day-empty";
+        empty.textContent = count === 0 ? t.noContrib : t.noDetails;
+        detailEl.appendChild(empty);
       }
 
-      if (list.length) {
-        const stats = computeStats(list);
-        if (activeDaysEl) activeDaysEl.textContent = String(stats.activeDays);
-        if (streakEl) streakEl.textContent = stats.longest + "d";
+      const ghLink = document.createElement("a");
+      ghLink.className = "gh-day-ghlink";
+      ghLink.href =
+        "https://github.com/MahmutGok?tab=overview&from=" +
+        selectedDate +
+        "&to=" +
+        selectedDate;
+      ghLink.target = "_blank";
+      ghLink.rel = "noopener noreferrer";
+      ghLink.textContent = t.viewOnGh;
+      detailEl.appendChild(ghLink);
+    }
 
-        const recent = list.slice(-182);
-        gridEl.textContent = "";
-        recent.forEach(function (day) {
-          const cell = document.createElement("span");
-          cell.className = "gh-cell";
-          const lvl = Math.min(4, Math.max(0, Number(day.level) || 0));
-          cell.setAttribute("data-level", String(lvl));
-          const label = (day.date || "") + ": " + (Number(day.count) || 0) + " contribution(s)";
-          cell.setAttribute("title", label);
-          cell.setAttribute("aria-label", label);
-          gridEl.appendChild(cell);
+    function syncSelectedUI() {
+      gridEl.querySelectorAll(".gh-cell[data-date]").forEach(function (btn) {
+        const match = btn.getAttribute("data-date") === selectedDate;
+        btn.classList.toggle("is-selected", match);
+        btn.setAttribute("aria-pressed", String(match));
+      });
+      if (recentEl) {
+        recentEl.querySelectorAll(".gh-day-chip[data-date]").forEach(function (chip) {
+          const match = chip.getAttribute("data-date") === selectedDate;
+          chip.classList.toggle("is-active", match);
+          chip.setAttribute("aria-pressed", String(match));
+        });
+      }
+    }
+
+    function selectDate(iso) {
+      selectedDate = iso;
+      syncSelectedUI();
+      renderDayDetail();
+    }
+
+    function renderRecentChips() {
+      if (!recentEl) return;
+      recentEl.textContent = "";
+      const active = cachedContribs
+        .filter(function (d) {
+          return d && d.count > 0;
+        })
+        .slice(-6)
+        .reverse();
+
+      active.forEach(function (d) {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "gh-day-chip" + (d.date === selectedDate ? " is-active" : "");
+        chip.setAttribute("data-date", d.date);
+        chip.setAttribute("aria-pressed", String(d.date === selectedDate));
+
+        const dateSpan = document.createElement("span");
+        dateSpan.textContent = formatShortDate(d.date);
+        const dayCommits = commitsByDate[d.date] || [];
+        const displayCount = Math.max(Number(d.count) || 0, dayCommits.length);
+        const countStrong = document.createElement("strong");
+        countStrong.textContent = String(displayCount);
+
+        chip.appendChild(dateSpan);
+        chip.appendChild(countStrong);
+        chip.addEventListener("click", function () {
+          selectDate(d.date);
+        });
+        recentEl.appendChild(chip);
+      });
+    }
+
+    function renderCalendar() {
+      const t = ghText();
+      if (lessEl) lessEl.textContent = t.less;
+      if (moreEl) moreEl.textContent = t.more;
+
+      if (weekdayColEl) {
+        weekdayColEl.textContent = "";
+        t.weekdays.forEach(function (wd) {
+          const span = document.createElement("span");
+          span.textContent = wd;
+          weekdayColEl.appendChild(span);
         });
       }
 
+      if (!cachedContribs.length) return;
+
+      const slice = cachedContribs.slice(-activeRange);
+      const firstDate = new Date(slice[0].date + "T12:00:00");
+      const leadingSpacers = isNaN(firstDate.getDay()) ? 0 : firstDate.getDay();
+
+      gridEl.textContent = "";
+      if (monthRowEl) monthRowEl.textContent = "";
+
+      for (let i = 0; i < leadingSpacers; i += 1) {
+        const sp = document.createElement("span");
+        sp.className = "gh-cell-spacer";
+        sp.setAttribute("aria-hidden", "true");
+        gridEl.appendChild(sp);
+      }
+
+      let lastMonth = "";
+      let lastLabelCol = -4;
+
+      slice.forEach(function (day, idx) {
+        const totalIdx = leadingSpacers + idx;
+        const colIdx = Math.floor(totalIdx / 7);
+        const monthKey = day.date.slice(0, 7);
+
+        if (monthRowEl && monthKey !== lastMonth && colIdx - lastLabelCol >= 3) {
+          lastMonth = monthKey;
+          lastLabelCol = colIdx;
+          const mLabel = document.createElement("span");
+          mLabel.className = "gh-month-label";
+          mLabel.style.left = (colIdx * COL_STEP_PX) + "px";
+          mLabel.textContent = formatMonth(day.date);
+          monthRowEl.appendChild(mLabel);
+        }
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "gh-cell" + (day.date === selectedDate ? " is-selected" : "");
+        const dayCommits = commitsByDate[day.date] || [];
+        const effectiveCount = Math.max(Number(day.count) || 0, dayCommits.length);
+        const lvl = Math.min(4, Math.max(0, Number(day.level) || 0));
+        btn.setAttribute("data-level", String(lvl));
+        btn.setAttribute("data-date", day.date);
+        btn.setAttribute("data-count", String(effectiveCount));
+        btn.setAttribute("aria-pressed", String(day.date === selectedDate));
+        const label = formatLongDate(day.date) + ": " + effectiveCount + " " + t.contrib;
+        btn.setAttribute("aria-label", label);
+
+        btn.addEventListener("pointerenter", function () {
+          showTooltip(btn, day);
+        });
+        btn.addEventListener("focus", function () {
+          showTooltip(btn, day);
+        });
+        btn.addEventListener("pointerleave", hideTooltip);
+        btn.addEventListener("blur", hideTooltip);
+        btn.addEventListener("click", function () {
+          selectDate(day.date);
+        });
+
+        gridEl.appendChild(btn);
+      });
+
+      renderRecentChips();
+      renderDayDetail();
+    }
+
+    function applyData(userData, contribData, commitsArray) {
+      cachedUser = userData;
+      cachedContribs =
+        contribData && Array.isArray(contribData.contributions)
+          ? contribData.contributions
+          : [];
+      cachedTotal =
+        contribData && contribData.total && typeof contribData.total.lastYear === "number"
+          ? contribData.total.lastYear
+          : null;
+      commitsByDate = indexCommits(commitsArray);
+      dayMap = {};
+      cachedContribs.forEach(function (d) {
+        if (d && d.date) dayMap[d.date] = d;
+      });
+
+      if (reposEl && cachedUser && typeof cachedUser.public_repos === "number") {
+        reposEl.textContent = String(cachedUser.public_repos);
+      }
+      if (totalEl && cachedTotal !== null) {
+        totalEl.textContent = String(cachedTotal);
+      }
+      if (cachedContribs.length) {
+        const stats = computeStats(cachedContribs);
+        if (activeDaysEl) activeDaysEl.textContent = String(stats.activeDays);
+        if (streakEl) streakEl.textContent = stats.longest + (getLang() === "tr" ? "g" : "d");
+
+        if (!selectedDate) {
+          const latestActive = cachedContribs
+            .slice()
+            .reverse()
+            .find(function (d) {
+              return d && d.count > 0;
+            });
+          selectedDate = latestActive
+            ? latestActive.date
+            : cachedContribs[cachedContribs.length - 1].date;
+        }
+      }
+
+      renderCalendar();
       if (statusEl) {
-        statusEl.textContent = "Live data loaded from GitHub API & contributions feed (cached 15 min).";
+        statusEl.textContent = ghText().loaded;
       }
     }
+
+    rangeBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const days = Number(btn.getAttribute("data-gh-range")) || 182;
+        activeRange = days;
+        rangeBtns.forEach(function (b) {
+          const active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-pressed", String(active));
+        });
+        hideTooltip();
+        renderCalendar();
+      });
+    });
+
+    window.addEventListener("scroll", hideTooltip, { passive: true });
+    window.addEventListener("mg:lang-change", function () {
+      if (cachedContribs.length) {
+        const stats = computeStats(cachedContribs);
+        if (streakEl) streakEl.textContent = stats.longest + (getLang() === "tr" ? "g" : "d");
+        renderCalendar();
+        if (statusEl) statusEl.textContent = ghText().loaded;
+      }
+    });
 
     try {
       const raw = window.sessionStorage.getItem(CACHE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && Date.now() - parsed.ts < TTL_MS) {
-          renderActivity(parsed.user, parsed.contrib);
+          applyData(parsed.user, parsed.contrib, parsed.commits);
           return;
         }
       }
@@ -549,23 +933,31 @@
         if (!r.ok) throw new Error("contrib HTTP " + r.status);
         return r.json();
       }),
+      fetch("https://api.github.com/repos/MahmutGok/MahmutGok.github.io/commits?per_page=40")
+        .then(function (r) {
+          return r.ok ? r.json() : [];
+        })
+        .catch(function () {
+          return [];
+        }),
     ])
       .then(function (results) {
         const user = results[0];
         const contrib = results[1];
+        const commits = results[2];
         try {
           window.sessionStorage.setItem(
             CACHE_KEY,
-            JSON.stringify({ ts: Date.now(), user: user, contrib: contrib })
+            JSON.stringify({ ts: Date.now(), user: user, contrib: contrib, commits: commits })
           );
         } catch (_err) {
           // ignore quota errors
         }
-        renderActivity(user, contrib);
+        applyData(user, contrib, commits);
       })
       .catch(function () {
         if (statusEl) {
-          statusEl.textContent = "Live stats temporarily unavailable (rate limit or offline). View profile directly on github.com/MahmutGok.";
+          statusEl.textContent = ghText().offline;
         }
       });
   }

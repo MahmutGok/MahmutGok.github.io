@@ -818,22 +818,37 @@ const alpha = Math.acos(cosAlpha);</code></pre>
 
       <div class="gh-heatmap-card" data-reveal>
         <div class="gh-heatmap-top">
-          <span>Last 26 weeks (182 days)</span>
+          <div class="gh-range-bar" role="group" aria-label="Contribution time range">
+            <button type="button" class="gh-range-btn" data-gh-range="90" aria-pressed="false">90d</button>
+            <button type="button" class="gh-range-btn is-active" data-gh-range="182" aria-pressed="true">6m</button>
+            <button type="button" class="gh-range-btn" data-gh-range="365" aria-pressed="false">1y</button>
+          </div>
           <div class="gh-legend" aria-hidden="true">
-            <span>Less</span>
+            <span data-gh-less>Less</span>
             <span class="gh-legend-swatches">
-              <span class="gh-cell" data-level="0"></span>
-              <span class="gh-cell" data-level="1"></span>
-              <span class="gh-cell" data-level="2"></span>
-              <span class="gh-cell" data-level="3"></span>
-              <span class="gh-cell" data-level="4"></span>
+              <span class="gh-cell gh-cell-static" data-level="0"></span>
+              <span class="gh-cell gh-cell-static" data-level="1"></span>
+              <span class="gh-cell gh-cell-static" data-level="2"></span>
+              <span class="gh-cell gh-cell-static" data-level="3"></span>
+              <span class="gh-cell gh-cell-static" data-level="4"></span>
             </span>
-            <span>More</span>
+            <span data-gh-more>More</span>
           </div>
         </div>
-        <div class="gh-heatmap-wrap">
-          <div class="gh-heatmap-grid" id="gh-heatmap-grid" role="img" aria-label="GitHub contribution heatmap for MahmutGok over the last 26 weeks"></div>
+
+        <div class="gh-heatmap-wrap" id="gh-heatmap-wrap">
+          <div class="gh-calendar-shell" id="gh-calendar-shell">
+            <div class="gh-month-row" id="gh-month-row" aria-hidden="true"></div>
+            <div class="gh-calendar-body">
+              <div class="gh-weekday-col" id="gh-weekday-col" aria-hidden="true"></div>
+              <div class="gh-heatmap-grid" id="gh-heatmap-grid" role="grid" aria-label="Interactive GitHub contribution heatmap for MahmutGok"></div>
+            </div>
+            <div class="gh-tooltip" id="gh-tooltip" role="tooltip" hidden></div>
+          </div>
         </div>
+
+        <div class="gh-recent-days" id="gh-recent-days" aria-label="Recent active days"></div>
+        <div class="gh-day-detail" id="gh-day-detail" aria-live="polite"></div>
         <p class="gh-status-note" id="gh-status-note">Loading live activity from GitHub...</p>
       </div>
     </section>
