@@ -1002,20 +1002,20 @@
       "nav.summary": "30s Summary",
       "hero.eyebrow": "Portfolio Hub · Warm Matte",
       "hero.subtitle":
-        "1st-year Computer Engineering student studying Java, Python, algorithms, and cybersecurity fundamentals, building clean, zero-dependency web applications.",
+        "1st-year Computer Engineering student studying Java, Python, algorithms, and cybersecurity fundamentals, prototyping interactive web experiments with AI assistance.",
       "hero.ctaWorlds": "Explore Theme Lab ↓",
       "hero.ctaV2": "V2 · Kinetic Scroll →",
       "hero.ctaCrawler": "Open DOMCrawler Lab →",
       "worlds.title": "Theme Lab — Interactive Worlds",
       "worlds.intro":
-        "The same portfolio facts reimagined as four distinct, zero-dependency front-end worlds. Pick any card to launch it directly.",
+        "The same portfolio content presented as four plain HTML, CSS, and JavaScript themes prototyped with AI assistance. Pick any card to launch it directly.",
       "projects.title": "Projects",
       "projects.intro":
-        "Zero-dependency web applications and open-source analysis notes built with plain HTML, CSS, and JavaScript.",
+        "Plain HTML, CSS, and JavaScript prototypes built with AI assistance, alongside open-source analysis notes.",
       "about.title": "About",
       "notes.title": "Engineering Notes",
       "notes.intro":
-        "Short, inspectable write-ups from actual code and benchmarks in this repository.",
+        "Short study notes on how the code and benchmarks in this repository work.",
       "labs.title": "Labs & Research Archive",
       "skills.title": "Skills & Learning",
       "skills.cat1": "Core Languages",
@@ -1041,20 +1041,20 @@
       "nav.summary": "30 sn Özet",
       "hero.eyebrow": "Portföy Hub · Sıcak Mat Koyu",
       "hero.subtitle":
-        "Java, Python, algoritmalar ve siber güvenlik temelleri üzerine çalışan, sıfır bağımlılıklı temiz web uygulamaları geliştiren 1. sınıf Bilgisayar Mühendisliği öğrencisi.",
+        "Java, Python, algoritmalar ve siber güvenlik temelleri üzerine çalışan, yapay zekâ desteğiyle etkileşimli web deneyleri geliştiren 1. sınıf Bilgisayar Mühendisliği öğrencisi.",
       "hero.ctaWorlds": "Tema Labını Keşfet ↓",
       "hero.ctaV2": "V2 · Kinetik Kaydırma →",
       "hero.ctaCrawler": "DOMCrawler Labını Aç →",
       "worlds.title": "Tema Labı — Etkileşimli Dünyalar",
       "worlds.intro":
-        "Aynı portföy verilerinin sıfır bağımlılıkla dört farklı ön yüz dünyasına dönüştürülmüş hali. Başlatmak için herhangi bir kartı seç.",
+        "Aynı portföy içeriğinin yapay zekâ desteğiyle saf HTML, CSS ve JavaScript kullanarak dört farklı tema olarak kurgulanmış hali. Başlatmak için bir kart seç.",
       "projects.title": "Projeler",
       "projects.intro":
-        "Saf HTML, CSS ve JavaScript ile geliştirilmiş bağımlılıksız web uygulamaları ve açık kaynak analiz notları.",
+        "Yapay zekâ desteğiyle oluşturulan sade HTML, CSS ve JavaScript prototipleri ile açık kaynak analiz notları.",
       "about.title": "Hakkımda",
       "notes.title": "Mühendislik Notları",
       "notes.intro":
-        "Bu repodaki gerçek kodlardan ve test sonuçlarından çıkan kısa, incelenebilir teknik notlar.",
+        "Bu repodaki kodların ve testlerin nasıl çalıştığını anlatan kısa çalışma notları.",
       "labs.title": "Lablar ve Araştırma Arşivi",
       "skills.title": "Yetenekler ve Öğrenme",
       "skills.cat1": "Temel Diller",

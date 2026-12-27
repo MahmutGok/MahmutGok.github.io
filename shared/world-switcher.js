@@ -178,13 +178,13 @@
       if (!document.querySelector('link[href*="command-hub.css"]')) {
         const cmdCss = document.createElement("link");
         cmdCss.rel = "stylesheet";
-        cmdCss.href = ROOT_URL + "shared/command-hub.css";
+        cmdCss.href = ROOT_URL + "shared/command-hub.css?v=2.3";
         document.head.appendChild(cmdCss);
       }
 
       if (!document.querySelector('script[src*="command-hub.js"]')) {
         const cmdScript = document.createElement("script");
-        cmdScript.src = ROOT_URL + "shared/command-hub.js";
+        cmdScript.src = ROOT_URL + "shared/command-hub.js?v=2.3";
         cmdScript.defer = true;
         document.head.appendChild(cmdScript);
       }
