@@ -1498,6 +1498,11 @@ main {
   flex-wrap: wrap;
 }
 
+.a5-head > div:first-child {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
 .a5-lead {
   margin: 6px 0 0;
   max-width: 62ch;
@@ -1506,6 +1511,7 @@ main {
 }
 
 .a5-clock-box {
+  flex-shrink: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -2154,10 +2160,8 @@ main {
   }
 
   .deck-card {
-    grid-template-columns: 1fr;
-    min-height: auto;
-    gap: 14px;
-    padding: 18px;
+    gap: 16px;
+    padding: 18px 20px;
   }
 
   .wipe-shell {
@@ -2174,8 +2178,59 @@ main {
     max-width: 100%;
   }
 
-  .a5-footer {
+  .race-lane {
+    grid-template-columns: minmax(170px, 210px) 1fr auto;
+    gap: 10px;
+    padding: 7px 12px;
+  }
+
+  .lane-info {
+    min-width: 0;
+  }
+
+  .lane-info strong {
+    font-size: 0.84rem;
+    white-space: nowrap;
+  }
+
+  .lane-id {
+    display: block;
+    font-size: 0.62rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .lane-result {
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  .res-pill {
+    font-size: 0.66rem;
+    padding: 2px 6px;
+  }
+
+  .res-note {
+    font-size: 0.62rem;
+  }
+
+  .a5-foot-card {
+    padding: 8px 11px;
+  }
+
+  .a5-foot-card p {
+    font-size: 0.72rem;
+    line-height: 1.38;
+  }
+}
+
+@media (max-width: 760px) {
+  .deck-card {
     grid-template-columns: 1fr;
+    min-height: auto;
+    gap: 14px;
+    padding: 18px;
   }
 }
 
@@ -2371,11 +2426,11 @@ main {
 }
 
 /* ==========================================================================
-   SHORT LAPTOP / SPLIT-SCREEN HEIGHT TUNING (521px..750px)
+   SHORT LAPTOP / SPLIT-SCREEN HEIGHT TUNING (521px..780px)
    Ensures Act 05 lanes + methodology footer & Act 04 cards fit cleanly
    above the floating World Switcher without vertical clipping.
    ========================================================================== */
-@media (max-height: 750px) and (min-height: 521px) {
+@media (max-height: 780px) and (min-height: 521px) {
   .act-sticky {
     padding: 58px clamp(42px, 5vw, 68px) 52px clamp(18px, 4vw, 52px);
   }
@@ -2445,6 +2500,15 @@ main {
   .a5-foot-card p {
     font-size: 0.68rem;
     line-height: 1.28;
+  }
+
+  .stage-6 {
+    padding-bottom: 66px;
+    gap: 10px;
+  }
+
+  .vault-video-card video {
+    max-height: 24vh;
   }
 }
 
@@ -2525,6 +2589,7 @@ main {
     position: relative !important;
     transform: none !important;
     opacity: 1 !important;
+    visibility: visible !important;
     filter: none !important;
     pointer-events: auto !important;
   }

@@ -653,7 +653,7 @@
     }
     let lastTs = performance.now();
     function tick(now) {
-      if (!ikState.inView) {
+      if (!ikState.inView || prefersReducedMotion()) {
         ikState.rafId = null;
         return;
       }
@@ -886,40 +886,42 @@
     const enterSpan = 0.58;
     const dwellSpan = 1 - enterSpan;
     const activeIdx = clamp(Math.floor(seg + 0.38), 0, total);
+    const offscreenY = Math.max(window.innerHeight || 800, 620);
 
     deckCards.forEach(function (card, idx) {
       const diff = idx - seg;
-      let ty = 0;
+      let tyPx = 0;
       let scale = 1;
       let rotX = 0;
       let opacity = 1;
       let bright = 1;
 
       if (diff > 0) {
-        // Upcoming card stays hidden off-stage while the current card dwells,
-        // then reaches full matte opacity before overlapping the active card.
+        // Upcoming card stays hidden completely below the viewport during dwell,
+        // then glides up from below the bottom edge at full opaque matte fill.
         if (diff >= enterSpan) {
-          ty = 112;
+          tyPx = offscreenY;
           scale = 0.94;
           rotX = -10;
           opacity = 0;
         } else {
           const rawT = clamp((enterSpan - diff) / enterSpan, 0, 1);
           const easedT = easeInOutQuad(rawT);
-          ty = lerp(110, 0, easedT);
+          tyPx = lerp(offscreenY, 0, easedT);
           scale = lerp(0.95, 1, easedT);
           rotX = lerp(-10, 0, easedT);
-          opacity = clamp(rawT / 0.16, 0, 1);
+          opacity = 1;
         }
       } else {
-        // Current / passed card holds center stage during dwell, then recedes cleanly into Z-stack
+        // Active card holds center stage during dwell, recedes opaque behind the
+        // incoming card, and hides once buried 2+ layers deep so edges never ghost.
         const depth = -diff;
         const effDepth = Math.max(0, depth - dwellSpan);
-        ty = -effDepth * 26;
+        tyPx = -effDepth * 26;
         scale = Math.max(0.82, 1 - effDepth * 0.06);
         rotX = Math.min(effDepth * 5, 14);
         bright = clamp(1 - effDepth * 0.36, 0.38, 1);
-        opacity = clamp(1.35 - effDepth * 0.52, 0, 1);
+        opacity = effDepth < 1.12 ? 1 : 0;
       }
 
       const isCardActive = idx === activeIdx;
@@ -927,8 +929,8 @@
       card.style.zIndex = String(10 + idx);
       card.style.transform =
         "translate3d(0, " +
-        (diff > 0 ? ty.toFixed(2) + "%" : ty.toFixed(1) + "px") +
-        ", 0) scale(" +
+        tyPx.toFixed(1) +
+        "px, 0) scale(" +
         scale.toFixed(3) +
         ") rotateX(" +
         rotX.toFixed(2) +
@@ -1123,6 +1125,7 @@
 
     deckCards.forEach(function (card) {
       setInert(card, false);
+      card.style.zIndex = "";
       card.style.transform = "";
       card.style.opacity = "";
       card.style.visibility = "";
