@@ -1121,6 +1121,14 @@
 
       details.appendChild(summary);
       details.appendChild(ans);
+      details.addEventListener("toggle", function () {
+        if (details.open && typeof details.scrollIntoView === "function") {
+          details.scrollIntoView({
+            behavior: prefersReducedMotion ? "auto" : "smooth",
+            block: "nearest",
+          });
+        }
+      });
       el.drawerContent.appendChild(details);
     });
   }

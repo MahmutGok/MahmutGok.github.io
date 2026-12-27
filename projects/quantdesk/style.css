@@ -1254,6 +1254,7 @@ input[type="range"] {
   padding: 16px 18px 12px;
   border-bottom: 1px solid var(--border);
   background: var(--surface);
+  flex-shrink: 0;
 }
 
 .qd-drawer-kicker {
@@ -1296,6 +1297,7 @@ input[type="range"] {
   padding: 10px 14px;
   border-bottom: 1px solid var(--border);
   background: var(--bg-elevated);
+  flex-shrink: 0;
 }
 
 .qd-dtab {
@@ -1319,11 +1321,16 @@ input[type="range"] {
 
 .qd-drawer-body {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
-  padding: 16px 18px 40px;
+  padding: 16px 18px 64px;
   display: flex;
   flex-direction: column;
   gap: 14px;
+}
+
+.qd-drawer-body > * {
+  flex-shrink: 0;
 }
 
 .qd-guide-heading {
@@ -1385,6 +1392,7 @@ input[type="range"] {
   border: 1px solid var(--border);
   background: var(--surface);
   overflow: hidden;
+  flex-shrink: 0;
 }
 
 .qd-qa-item summary {
