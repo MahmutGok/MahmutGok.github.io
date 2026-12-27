@@ -55,7 +55,7 @@
   ]);
 
   const SKIP_SELECTOR =
-    "#ws-dock, .ws-dock, .dc-hud, .dc-canvas, .sr-only, .visually-hidden, [aria-hidden='true']";
+    "#ws-dock, .ws-dock, .dc-hud, .dc-canvas, .sr-only, .visually-hidden, [aria-hidden='true'], [inert]";
 
   const ANCHOR_SELECTOR =
     "a[href], button, h1, h2, h3, h4, .tag-row span, .skills-list li, .lab-word";
@@ -321,6 +321,27 @@
           isLight: true,
         };
       }
+    } else if (/\/v2(\/|$)/i.test(path)) {
+      palette = {
+        ...palette,
+        world: "v2-kinetic",
+        primary: "#ff6b4a",
+        secondary: "#e08e45",
+        bodyFill: "#14110f",
+        bodyStroke: "#ff6b4a",
+        legOuter: "#3b231c",
+        legInner: "#fb923c",
+        eye: "#ff6b4a",
+        silk: "#ff6b4a",
+        glitchA: "#ff6b4a",
+        glitchB: "#38bdf8",
+        xrayBox: "#ff6b4a",
+        xrayLink: "#38bdf8",
+        xrayHeading: "#e08e45",
+        labelBg: "rgba(14, 11, 10, 0.9)",
+        labelText: "#f7f3ec",
+        isLight: false,
+      };
     }
 
     return palette;
@@ -1114,6 +1135,38 @@
       }
 
       return result.count;
+    }
+
+    /**
+     * Re-index dynamic/sticky terrain after scrolling and keep the chassis
+     * inside the visible viewport when sticky runways shift coordinates.
+     */
+    function syncToViewport() {
+      if (destroyed) return 0;
+      const count = reindex();
+      const scrollX = window.scrollX || 0;
+      const scrollY = window.scrollY || 0;
+      const outOfView =
+        body.y < scrollY + 24 ||
+        body.y > scrollY + viewH - 24 ||
+        body.x < scrollX - 40 ||
+        body.x > scrollX + viewW + 40;
+
+      if (outOfView) {
+        const centerX = scrollX + viewW * 0.5;
+        const centerY = scrollY + viewH * 0.48;
+        const hit = grid.findNearestFoothold(centerX, centerY, 360);
+        body.x = hit ? hit.docX : centerX;
+        body.y = hit ? hit.docY : centerY;
+        body.vx = 0;
+        body.vy = 0;
+        target.x = body.x;
+        target.y = body.y;
+        roamTarget = null;
+        currentLinkTarget = null;
+        buildLegs();
+      }
+      return count;
     }
 
     /* ----------------------------------------------------------------------
@@ -2574,6 +2627,7 @@
       setConfig: setConfig,
       getConfig: getConfig,
       reindex: reindex,
+      syncToViewport: syncToViewport,
       setTarget: setTarget,
       addWaypoint: addWaypoint,
       clearWaypoints: clearWaypoints,
@@ -2805,6 +2859,13 @@
     return Boolean(overlayController);
   }
 
+  function syncOverlayToViewport() {
+    if (!overlayController || typeof overlayController.syncToViewport !== "function") {
+      return 0;
+    }
+    return overlayController.syncToViewport();
+  }
+
   // Expose public API cleanly on window.DOMCrawler
   global.DOMCrawler = {
     __version: "1.0.0",
@@ -2813,6 +2874,7 @@
     dockOverlay: dockOverlay,
     toggleOverlay: toggleOverlay,
     isOverlayActive: isOverlayActive,
+    syncOverlayToViewport: syncOverlayToViewport,
     detectPalette: detectPalette,
     solveTwoBoneIK: solveTwoBoneIK,
   };

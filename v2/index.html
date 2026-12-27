@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mahmut Gök — V2 Kinetic Scroll Showcase</title>
+  <meta name="description" content="Version 2 kinetic scroll-choreographed portfolio of Mahmut Gök — 7 distinct interactive scroll-driven screens covering Theme Worlds, live 2.5D IK DOMCrawler disassembly, AlgoLab A* pathfinding, CS-TR-10 benchmark race, and multimodal lab.">
+  <meta property="og:title" content="Mahmut Gök — V2 Kinetic Scroll Showcase">
+  <meta property="og:description" content="Seven scroll-choreographed interactive screens built with plain HTML, CSS, and vanilla JavaScript.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="../shared/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../shared/world-switcher.css">
+  <script src="../shared/world-switcher.js" defer></script>
+  <script src="kinetic.js" defer></script>
+</head>
+<body>
+  <!-- Ambient dynamic atmosphere canvas (changes color per act & per horizontal world) -->
+  <div class="v2-atmosphere" id="v2-atmosphere" aria-hidden="true"></div>
+  <div class="v2-grain" aria-hidden="true"></div>
+
+  <!-- Fixed Minimalist Top Kinetic HUD -->
+  <header class="v2-hud" aria-label="Kinetic showcase navigation">
+    <div class="v2-hud-left">
+      <a href="#act-1" class="v2-brand">
+        <span class="v2-brand-dot" aria-hidden="true"></span>
+        <span>MAHMUT GÖK</span>
+        <span class="v2-badge">V2</span>
+      </a>
+      <span class="v2-hud-sep" aria-hidden="true">/</span>
+      <span class="v2-hud-chapter" id="hud-chapter">01 · IRIS PORTAL</span>
+    </div>
+
+    <div class="v2-hud-right">
+      <span class="v2-hud-percent" id="hud-percent" aria-live="off">00%</span>
+      <a href="../index.html" class="v2-classic-link" data-veil-label="00 · Hub & Classic" data-veil-color="#e08e45">
+        ← Classic Hub
+      </a>
+    </div>
+  </header>
+
+  <!-- Right-Side Vertical Chapter Rail (7-Act Quick Jump) -->
+  <nav class="v2-rail" aria-label="Scroll chapter navigation">
+    <button type="button" class="rail-dot is-active" data-jump="act-1" aria-label="Jump to Act 01: Iris Portal">
+      <span class="rail-label">01 · Portal</span>
+      <span class="rail-pip" aria-hidden="true"></span>
+    </button>
+    <button type="button" class="rail-dot" data-jump="act-2" aria-label="Jump to Act 02: Theme Worlds Filmstrip">
+      <span class="rail-label">02 · Worlds</span>
+      <span class="rail-pip" aria-hidden="true"></span>
+    </button>
+    <button type="button" class="rail-dot" data-jump="act-3" aria-label="Jump to Act 03: Live IK DOMCrawler">
+      <span class="rail-label">03 · IK Lab</span>
+      <span class="rail-pip" aria-hidden="true"></span>
+    </button>
+    <button type="button" class="rail-dot" data-jump="act-4" aria-label="Jump to Act 04: 3D Project Deck">
+      <span class="rail-label">04 · Projects</span>
+      <span class="rail-pip" aria-hidden="true"></span>
+    </button>
+    <button type="button" class="rail-dot" data-jump="act-5" aria-label="Jump to Act 05: CS-TR-10 Benchmark Race">
+      <span class="rail-label">05 · Race</span>
+      <span class="rail-pip" aria-hidden="true"></span>
+    </button>
+    <button type="button" class="rail-dot" data-jump="act-6" aria-label="Jump to Act 06: Multimodal Wipe Lab">
+      <span class="rail-label">06 · Media</span>
+      <span class="rail-pip" aria-hidden="true"></span>
+    </button>
+    <button type="button" class="rail-dot" data-jump="act-7" aria-label="Jump to Act 07: Skills & Contact">
+      <span class="rail-label">07 · Finale</span>
+      <span class="rail-pip" aria-hidden="true"></span>
+    </button>
+  </nav>
+
+  <main id="v2-main">
+    <!-- ===================================================================
+         ACT 01 — IRIS PORTAL & SPLIT-CURTAIN OPENING
+         Scroll scrubs giant typographic blast doors apart while the central
+         studio frame expands to full-bleed, locks telemetry, then dives in.
+         =================================================================== -->
+    <section id="act-1" class="act-runway act-1" data-act="1" data-act-name="01 · IRIS PORTAL" data-act-color="#ff6b4a">
+      <div class="act-sticky stage-1">
+        <!-- Expanding central aperture framing studio visual -->
+        <div class="a1-portal-wrap">
+          <div class="a1-portal" id="a1-portal">
+            <img
+              src="../assets/hero-studio.jpg"
+              alt="Warm matte obsidian and burnished copper kinematic sculpture representing zero-dependency web engineering"
+              width="1152"
+              height="864"
+              fetchpriority="high"
+              decoding="async"
+              data-no-lightbox
+            >
+            <div class="a1-portal-vignette" aria-hidden="true"></div>
+          </div>
+
+          <!-- Rotating kinetic SVG reticle ring scrubbed by scroll -->
+          <svg class="a1-reticle" id="a1-reticle" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+            <circle cx="200" cy="200" r="184" stroke="rgba(255,107,74,0.28)" stroke-width="1" stroke-dasharray="6 10" />
+            <circle cx="200" cy="200" r="154" stroke="rgba(247,243,236,0.16)" stroke-width="1" stroke-dasharray="2 14" />
+            <line x1="200" y1="6" x2="200" y2="24" stroke="#ff6b4a" stroke-width="1.5" />
+            <line x1="200" y1="376" x2="200" y2="394" stroke="#ff6b4a" stroke-width="1.5" />
+            <line x1="6" y1="200" x2="24" y2="200" stroke="#ff6b4a" stroke-width="1.5" />
+            <line x1="376" y1="200" x2="394" y2="200" stroke="#ff6b4a" stroke-width="1.5" />
+          </svg>
+        </div>
+
+        <!-- Split-curtain giant typography slabs -->
+        <div class="a1-split-type" aria-hidden="true">
+          <div class="a1-slab a1-slab-top" id="a1-slab-top">MAHMUT</div>
+          <div class="a1-slab a1-slab-bottom" id="a1-slab-bottom">GÖK</div>
+        </div>
+
+        <!-- Accessible real H1 + Identity Overlay revealed as portal opens -->
+        <div class="a1-overlay" id="a1-overlay">
+          <p class="a1-kicker"><span class="kicker-pulse" aria-hidden="true"></span>ACT 01 // KINETIC EDITION · ZERO-DEPS</p>
+          <h1 class="a1-title">Mahmut Gök</h1>
+          <p class="a1-sub">
+            1st-year Computer Engineering student working in Java, Python, algorithms, and cybersecurity
+            fundamentals — building zero-dependency interactive web systems from scratch.
+          </p>
+          <div class="a1-actions">
+            <button type="button" class="v2-btn v2-btn-primary" data-jump="act-2">Begin Scroll Journey ↓</button>
+            <a href="../projects/dom-crawler/index.html" class="v2-btn v2-btn-ghost">Open DOMCrawler Lab →</a>
+            <button
+              type="button"
+              class="v2-btn v2-btn-crawler"
+              data-release-crawler
+              data-idle-label="🕷 Release Crawler"
+              data-active-label="✕ Dock Crawler"
+              aria-pressed="false"
+            >🕷 Release Crawler</button>
+          </div>
+          <p class="a1-hint">Scroll down slowly to drive all 7 scenes · <kbd>Alt+0</kbd> returns to Classic Hub · <kbd>Alt+C</kbd> deploys spider-bot</p>
+        </div>
+
+        <!-- Initial scroll cue that fades out as soon as user starts scrolling -->
+        <div class="a1-scroll-cue" id="a1-scroll-cue" aria-hidden="true">
+          <span>SCROLL TO OPEN PORTAL</span>
+          <span class="cue-track"><span class="cue-thumb"></span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ACT 02 — HORIZONTAL FILMSTRIP RAIL: THE 4 THEME WORLDS
+         Vertical scroll translates a 4-world gallery horizontally while
+         cross-fading the room atmosphere between each world's palette.
+         =================================================================== -->
+    <section id="act-2" class="act-runway act-2" data-act="2" data-act-name="02 · THEME WORLDS" data-act-color="#2dd4bf">
+      <div class="act-sticky stage-2">
+        <div class="a2-head">
+          <div>
+            <p class="act-eyebrow">ACT 02 // HORIZONTAL FILMSTRIP</p>
+            <h2 class="act-heading">Four Zero-Dependency Worlds</h2>
+          </div>
+          <div class="a2-counter-group">
+            <span class="a2-world-readout" id="a2-world-readout">WORLD 01 / 04 · ABYSSAL DIVE</span>
+            <div class="a2-ruler" aria-hidden="true">
+              <span class="a2-ruler-fill" id="a2-ruler-fill"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Horizontal moving viewport -->
+        <div class="a2-viewport" id="a2-viewport">
+          <div class="a2-track" id="a2-track">
+            <!-- Card 01: Abyssal Dive -->
+            <a href="../themes/scuba/index.html" class="a2-card a2-scuba world-card world-scuba" data-world-index="0" data-world-color="#2dd4bf" data-world-name="ABYSSAL DIVE">
+              <div class="a2-visual a2-vis-scuba" aria-hidden="true">
+                <div class="a2-hud-row">
+                  <span>DEPTH 142m</span>
+                  <span>EAN32 · SONAR</span>
+                </div>
+                <div class="a2-sonar-stage">
+                  <span class="a2-ring r1"></span>
+                  <span class="a2-ring r2"></span>
+                  <span class="a2-ring r3"></span>
+                  <span class="a2-ping"></span>
+                </div>
+                <div class="a2-depth-ticks">
+                  <span>0m</span><span>40m</span><span>200m</span><span>4,000m</span>
+                </div>
+              </div>
+              <div class="a2-card-body">
+                <div class="a2-meta"><span>01 · SCUBA THEME</span><kbd>Alt+1</kbd></div>
+                <h3>Abyssal Dive</h3>
+                <p>Ocean depth zones from 0 to 4,000m with a sticky dive computer HUD, rising bubbles, bioluminescent particles, and an active sonar trigger.</p>
+                <span class="a2-cta">Launch Abyssal Dive →</span>
+              </div>
+            </a>
+
+            <!-- Card 02: Tactical Hangar -->
+            <a href="../themes/bunker/index.html" class="a2-card a2-bunker world-card world-bunker" data-world-index="1" data-world-color="#f59e0b" data-world-name="TACTICAL HANGAR">
+              <div class="a2-visual a2-vis-bunker" aria-hidden="true">
+                <div class="a2-split-box">
+                  <div class="a2-bunk-half wayne">
+                    <span class="a2-chip amber">WAYNE // B1</span>
+                    <div class="a2-bar"></div>
+                    <div class="a2-bar short"></div>
+                  </div>
+                  <div class="a2-bunk-half stark">
+                    <span class="a2-chip cyan">STARK // PH</span>
+                    <div class="a2-arc-core"></div>
+                  </div>
+                </div>
+                <span class="a2-cmd-badge">/ Command Palette</span>
+              </div>
+              <div class="a2-card-body">
+                <div class="a2-meta"><span>02 · DUAL-MODE HUD</span><kbd>Alt+2</kbd></div>
+                <h3>Tactical Hangar</h3>
+                <p>Live theme switch between Wayne Bunker (amber/obsidian) and Stark Penthouse (cyan/titanium), paired with an elevator HUD and <code>/</code> command palette.</p>
+                <span class="a2-cta">Launch Tactical Hangar →</span>
+              </div>
+            </a>
+
+            <!-- Card 03: Voyager Flight Deck -->
+            <a href="../themes/orbital/index.html" class="a2-card a2-orbital world-card world-orbital" data-world-index="2" data-world-color="#a78bfa" data-world-name="VOYAGER FLIGHT DECK">
+              <div class="a2-visual a2-vis-orbital" aria-hidden="true">
+                <div class="a2-stars"></div>
+                <div class="a2-planet-core"></div>
+                <div class="a2-orbit-ring"><span class="a2-sat"></span></div>
+                <div class="a2-hud-row bottom">
+                  <span>ALT 408 km</span>
+                  <span>VEL 7.66 km/s</span>
+                </div>
+              </div>
+              <div class="a2-card-body">
+                <div class="a2-meta"><span>03 · ORBITAL TELEMETRY</span><kbd>Alt+3</kbd></div>
+                <h3>Voyager Flight Deck</h3>
+                <p>Anti-Gravity starfield canvas synced with an SVG orbital trajectory tracker, mission sector waypoints, and flight telemetry readouts.</p>
+                <span class="a2-cta">Launch Flight Deck →</span>
+              </div>
+            </a>
+
+            <!-- Card 04: Drafting Blueprint -->
+            <a href="../themes/architect/index.html" class="a2-card a2-architect world-card world-architect" data-world-index="3" data-world-color="#60a5fa" data-world-name="DRAFTING BLUEPRINT">
+              <div class="a2-visual a2-vis-architect" aria-hidden="true">
+                <div class="a2-draft-split">
+                  <div class="a2-vellum-pane">
+                    <span class="a2-sheet">A3 · 1:50</span>
+                    <div class="a2-crosshair"></div>
+                  </div>
+                  <div class="a2-crt-pane">
+                    <span class="a2-crt-badge">CRT // LIVE</span>
+                    <svg class="a2-osc" viewBox="0 0 120 40" fill="none">
+                      <path d="M0 20 Q15 4, 30 20 T60 20 T90 20 T120 20" stroke="#4ade80" stroke-width="2" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+              <div class="a2-card-body">
+                <div class="a2-meta"><span>04 · DUAL DRAFTING MODE</span><kbd>Alt+4</kbd></div>
+                <h3>Drafting Blueprint</h3>
+                <p>Vellum engineering sheet mode paired with a Night CRT oscilloscope canvas and technical drafting grid lines.</p>
+                <span class="a2-cta">Launch Blueprint →</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick snap pills for keyboard/click browsing -->
+        <div class="a2-pills" role="group" aria-label="Snap horizontal rail to theme world">
+          <button type="button" class="a2-pill is-active" data-a2-snap="0">01 Abyssal</button>
+          <button type="button" class="a2-pill" data-a2-snap="0.333">02 Bunker</button>
+          <button type="button" class="a2-pill" data-a2-snap="0.666">03 Orbital</button>
+          <button type="button" class="a2-pill" data-a2-snap="1">04 Blueprint</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ACT 03 — LIVE PROCEDURAL 2.5D IK CANVAS STAGE: DOMCRAWLER
+         A live canvas renders a real analytical 2-bone Inverse Kinematics
+         spider whose assembly, walking path, and X-Ray blueprint sweep are
+         scrubbed directly by scroll progress.
+         =================================================================== -->
+    <section id="act-3" class="act-runway act-3" data-act="3" data-act-name="03 · DOMCRAWLER IK" data-act-color="#f43f5e">
+      <div class="act-sticky stage-3">
+        <!-- Full-bleed live IK Canvas -->
+        <canvas id="ik-canvas" class="a3-canvas" aria-label="Interactive 2.5D Inverse Kinematics spider walking across DOM code tokens"></canvas>
+
+        <!-- Glowing X-Ray horizontal sweep divider synced to scroll -->
+        <div class="a3-xray-beam" id="a3-xray-beam" aria-hidden="true">
+          <span>X-RAY SKELETON SWEEP</span>
+        </div>
+
+        <!-- Top telemetry bar -->
+        <div class="a3-top">
+          <div>
+            <p class="act-eyebrow">ACT 03 // LIVE PROCEDURAL 2.5D IK ENGINE</p>
+            <h2 class="act-heading">DOMCrawler — Web-Walker Disassembly</h2>
+          </div>
+          <div class="a3-live-stats" aria-live="off">
+            <div class="stat-pill"><span>PHASE</span><strong id="ik-phase-label">01 · SPATIAL HASH</strong></div>
+            <div class="stat-pill"><span>θ₁ / θ₂</span><strong id="ik-angles-label">42° / 118°</strong></div>
+            <div class="stat-pill"><span>LEGS</span><strong id="ik-legs-label">0 / 8</strong></div>
+          </div>
+        </div>
+
+        <!-- Bottom narrative & action bar -->
+        <div class="a3-bottom">
+          <div class="a3-phase-cards">
+            <div class="a3-phase-step is-active" data-ik-step="0">
+              <span class="step-idx">01</span>
+              <p><strong>Spatial Hash Grid</strong> indexes live DOM words &amp; bounding boxes.</p>
+            </div>
+            <div class="a3-phase-step" data-ik-step="1">
+              <span class="step-idx">02</span>
+              <p><strong>Law of Cosines IK</strong> assembles 8 two-bone legs &amp; walks tokens.</p>
+            </div>
+            <div class="a3-phase-step" data-ik-step="2">
+              <span class="step-idx">03</span>
+              <p><strong>X-Ray Sweep</strong> exposes joint vectors, target arcs &amp; silk catenaries.</p>
+            </div>
+          </div>
+
+          <div class="a3-actions">
+            <a href="../projects/dom-crawler/index.html" class="v2-btn v2-btn-crawler-solid">Open DOMCrawler Lab →</a>
+            <button
+              type="button"
+              class="v2-btn v2-btn-crawler"
+              data-release-crawler
+              data-idle-label="🕷 Release Live Overlay"
+              data-active-label="✕ Dock Overlay"
+              aria-pressed="false"
+            >🕷 Release Live Overlay</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ACT 04 — 3D PERSPECTIVE STACKING DECK: PROJECTS & PRINCIPLES
+         Four architectural cards fly up in 3D perspective, lock center stage
+         with live scroll-driven micro-demos (A* maze, Pomodoro arc, Audit
+         bars, Build rules), and recede into Z-depth.
+         =================================================================== -->
+    <section id="act-4" class="act-runway act-4" data-act="4" data-act-name="04 · PROJECT DECK" data-act-color="#34d399">
+      <div class="act-sticky stage-4">
+        <div class="a4-head">
+          <div>
+            <p class="act-eyebrow">ACT 04 // 3D PERSPECTIVE STACK</p>
+            <h2 class="act-heading">Projects &amp; Engineering Rules</h2>
+          </div>
+          <div class="a4-deck-nav" role="group" aria-label="Jump to project card">
+            <button type="button" class="deck-tab is-active" data-deck-jump="0">01 AlgoLab</button>
+            <button type="button" class="deck-tab" data-deck-jump="1">02 StudySprint</button>
+            <button type="button" class="deck-tab" data-deck-jump="2">03 Nashi Audit</button>
+            <button type="button" class="deck-tab" data-deck-jump="3">04 How I Build</button>
+          </div>
+        </div>
+
+        <div class="a4-stage">
+          <!-- Deck Plate 0: AlgoLab + Live Scroll-Scrubbed A* Maze Solver -->
+          <article class="deck-card deck-algolab" data-deck-index="0">
+            <div class="deck-copy">
+              <div class="deck-badges">
+                <span class="deck-num">01 / 04</span>
+                <span class="deck-tag emerald">Alt+6 · Interactive Studio</span>
+              </div>
+              <h3>AlgoLab — Pathfinding &amp; Sorting Studio</h3>
+              <p>
+                Visualizes A*, Dijkstra, BFS, DFS, and 5 sorting algorithms in plain JavaScript.
+                Paint walls or weight-5 terrain, generate mazes, step frame-by-frame with
+                <strong>Step +1</strong>, toggle Web Audio tones, and read bilingual EN/TR mentor notes.
+              </p>
+              <div class="deck-tags">
+                <span>A* / Dijkstra</span><span>BFS / DFS</span><span>5 Sorts</span><span>EN / TR</span><span>Vanilla JS</span>
+              </div>
+              <div class="deck-links">
+                <a href="../projects/algolab/index.html" class="v2-btn v2-btn-emerald">Open AlgoLab Studio →</a>
+              </div>
+            </div>
+            <div class="deck-demo a4-astar-box" aria-label="Scroll-driven A-star pathfinding mini simulation">
+              <div class="demo-bar">
+                <span>A* FRONTIER DEMO</span>
+                <span id="astar-status">STEP 00 / 28</span>
+              </div>
+              <div class="astar-grid" id="astar-grid" aria-hidden="true"></div>
+              <div class="demo-legend">
+                <span><i class="lg start"></i>Start</span>
+                <span><i class="lg open"></i>Visited</span>
+                <span><i class="lg path"></i>Shortest Path</span>
+                <span><i class="lg wall"></i>Wall</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Deck Plate 1: StudySprint + Live Scroll-Scrubbed Pomodoro Arc -->
+          <article class="deck-card deck-sprint" data-deck-index="1">
+            <div class="deck-copy">
+              <div class="deck-badges">
+                <span class="deck-num">02 / 04</span>
+                <span class="deck-tag copper">Shipped Web App</span>
+              </div>
+              <h3>StudySprint — Pomodoro &amp; Session Task Timer</h3>
+              <p>
+                Focused study timer with preset and custom durations (1–180 min), strict input
+                validation, browser-persisted session tasks, light/dark toggle, and
+                <code>Space</code> / <code>R</code> keyboard controls with Web Audio chimes.
+              </p>
+              <div class="deck-tags">
+                <span>HTML5</span><span>CSS3</span><span>Vanilla JS</span><span>localStorage</span><span>Web Audio API</span>
+              </div>
+              <div class="deck-links">
+                <a href="https://study-sprint-tan.vercel.app" target="_blank" rel="noopener noreferrer" class="v2-btn v2-btn-primary">Live Demo →</a>
+                <a href="https://github.com/MahmutGok/study-sprint" target="_blank" rel="noopener noreferrer" class="v2-btn v2-btn-ghost">GitHub Repo →</a>
+              </div>
+            </div>
+            <div class="deck-demo a4-pomodoro-box" aria-label="Scroll-driven Pomodoro countdown timer dial">
+              <svg class="pomo-svg" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+                <circle cx="90" cy="90" r="72" stroke="rgba(255,255,255,0.08)" stroke-width="8" />
+                <circle
+                  id="pomo-ring"
+                  cx="90"
+                  cy="90"
+                  r="72"
+                  stroke="#e08e45"
+                  stroke-width="8"
+                  stroke-linecap="round"
+                  stroke-dasharray="452.39"
+                  stroke-dashoffset="0"
+                  transform="rotate(-90 90 90)"
+                />
+              </svg>
+              <div class="pomo-center">
+                <span class="pomo-label">FOCUS SPRINT</span>
+                <strong class="pomo-time" id="pomo-time">25:00</strong>
+                <span class="pomo-task" id="pomo-task">Space: Start · R: Reset</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Deck Plate 2: Nashi App Open-Source Audit -->
+          <article class="deck-card deck-nashi" data-deck-index="2">
+            <div class="deck-copy">
+              <div class="deck-badges">
+                <span class="deck-num">03 / 04</span>
+                <span class="deck-tag sky">Open-Source Audit &amp; Fork</span>
+              </div>
+              <h3>Nashi App — Offline Desktop Toolkit Review</h3>
+              <p>
+                Audited and tested Orkun Işıtmak's open-source offline file toolkit (Windows x64
+                .NET 10 / WPF), reviewing its AI-assisted PR workflow, regression test coverage,
+                and release packaging discipline.
+              </p>
+              <div class="deck-tags">
+                <span>Open Source</span><span>Windows x64</span><span>.NET 10 / WPF</span><span>Code Review</span><span>Git Fork</span>
+              </div>
+              <div class="deck-links">
+                <a href="https://github.com/MahmutGok/nashi-app" target="_blank" rel="noopener noreferrer" class="v2-btn v2-btn-primary">My Fork →</a>
+                <a href="https://github.com/orkunisitmak/nashi-app" target="_blank" rel="noopener noreferrer" class="v2-btn v2-btn-ghost">Upstream →</a>
+                <a href="https://github.com/MahmutGok/nexa-fellowship-tasks/blob/main/week3/task1-nashi-analysis.md" target="_blank" rel="noopener noreferrer" class="v2-btn v2-btn-ghost">Analysis Notes →</a>
+              </div>
+            </div>
+            <div class="deck-demo a4-audit-box">
+              <div class="demo-bar">
+                <span>REPOSITORY AUDIT CHECKLIST</span>
+                <span>WIN-X64</span>
+              </div>
+              <ul class="audit-list" id="audit-list">
+                <li><span>Offline File Pipeline (.NET 10 / WPF)</span><span class="audit-meter"><i style="--w:94%"></i></span></li>
+                <li><span>AI-Assisted PR Hygiene &amp; Diffs</span><span class="audit-meter"><i style="--w:82%"></i></span></li>
+                <li><span>Regression Test Verification</span><span class="audit-meter"><i style="--w:76%"></i></span></li>
+                <li><span>Release Artifact Packaging</span><span class="audit-meter"><i style="--w:88%"></i></span></li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Deck Plate 3: How I Build + Now (Dec 2026) -->
+          <article class="deck-card deck-rules" data-deck-index="3">
+            <div class="deck-copy">
+              <div class="deck-badges">
+                <span class="deck-num">04 / 04</span>
+                <span class="deck-tag copper">Now · Dec 2026</span>
+              </div>
+              <h3>About &amp; How I Build</h3>
+              <p>
+                Refining <strong>DOMCrawler</strong>'s 2.5D kinematics, practicing Java/Python data
+                structures and Linux/security basics for first-year coursework, and maintaining
+                honest <strong>CS-TR-10</strong> engineering benchmarks (alongside preserved past
+                NEXA Fellowship Week 3 archive outputs).
+              </p>
+              <div class="deck-links">
+                <button type="button" class="v2-btn v2-btn-primary" data-jump="act-5">Watch CS-TR-10 Race ↓</button>
+              </div>
+            </div>
+            <div class="deck-demo a4-rules-box">
+              <div class="mini-rule">
+                <span class="mr-num">01</span>
+                <div>
+                  <h4>No Black Boxes</h4>
+                  <p>Trace every pointer, loop bound, and <code>acos()</code> clamp before shipping.</p>
+                </div>
+              </div>
+              <div class="mini-rule">
+                <span class="mr-num">02</span>
+                <div>
+                  <h4>Zero-Dependency First</h4>
+                  <p>Plain HTML5, CSS3, and ES6+ JS first so apps run anywhere cleanly.</p>
+                </div>
+              </div>
+              <div class="mini-rule">
+                <span class="mr-num">03</span>
+                <div>
+                  <h4>Show the Failures Too</h4>
+                  <p>Log English drift, garbled timers, slow models, and 429 quota errors openly.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ACT 05 — LIVE 69-SECOND BENCHMARK RACE: CS-TR-10 (DEC 2026)
+         Scrolling drives a giant digital stopwatch from 00.0s to 69.0s,
+         racing all 5 models horizontally in real wall-clock proportion.
+         =================================================================== -->
+    <section id="act-5" class="act-runway act-5" data-act="5" data-act-name="05 · CS-TR-10 RACE" data-act-color="#f59e0b">
+      <div class="act-sticky stage-5">
+        <div class="a5-head">
+          <div>
+            <p class="act-eyebrow">ACT 05 // SCROLL-SCRUBBED TELEMETRY RACE</p>
+            <h2 class="act-heading">CS-TR-10 Benchmark — 4s vs 69s</h2>
+            <p class="a5-lead">
+              10 Turkish CS debugging &amp; systems questions verified in Python 3.13.5 + <code>javac</code>/<code>java</code>.
+              Scroll to run the live 69-second wall-clock race.
+            </p>
+          </div>
+          <div class="a5-clock-box" aria-live="off">
+            <span class="clock-label">ELAPSED CLOCK</span>
+            <strong class="clock-readout" id="race-clock">00.0s</strong>
+            <span class="clock-sub">TARGET: 69.0s</span>
+          </div>
+        </div>
+
+        <!-- 5 Racing Lanes -->
+        <div class="race-board" id="race-board">
+          <div class="race-lane" data-finish="4" data-tier="fast">
+            <div class="lane-info">
+              <strong>Gemini Helium (Low)</strong>
+              <span class="lane-id">gemini-helium-low · Fast / Low</span>
+            </div>
+            <div class="lane-track">
+              <div class="lane-fill fill-fast"></div>
+              <span class="lane-marker">4s</span>
+            </div>
+            <div class="lane-result">
+              <span class="res-pill perfect">10/10</span>
+              <span class="res-note">FASTEST · 1.0×</span>
+            </div>
+          </div>
+
+          <div class="race-lane" data-finish="5" data-tier="fast">
+            <div class="lane-info">
+              <strong>Gemini Hydrogen (Low)</strong>
+              <span class="lane-id">gemini-4-hydrogen-low · Fast / Low</span>
+            </div>
+            <div class="lane-track">
+              <div class="lane-fill fill-fast"></div>
+              <span class="lane-marker">5s</span>
+            </div>
+            <div class="lane-result">
+              <span class="res-pill miss">9/10</span>
+              <span class="res-note">10/10 sem. · Q10 plural</span>
+            </div>
+          </div>
+
+          <div class="race-lane" data-finish="18" data-tier="mid">
+            <div class="lane-info">
+              <strong>Gemini Neon (High)</strong>
+              <span class="lane-id">gemini-4-neon-high · High Reasoning</span>
+            </div>
+            <div class="lane-track">
+              <div class="lane-fill fill-mid"></div>
+              <span class="lane-marker">18s</span>
+            </div>
+            <div class="lane-result">
+              <span class="res-pill perfect">10/10</span>
+              <span class="res-note">4.5× wait time</span>
+            </div>
+          </div>
+
+          <div class="race-lane" data-finish="31" data-tier="mid">
+            <div class="lane-info">
+              <strong>Gemini Hydrogen (XHigh)</strong>
+              <span class="lane-id">gemini-4-hydrogen-xhigh · XHigh</span>
+            </div>
+            <div class="lane-track">
+              <div class="lane-fill fill-mid"></div>
+              <span class="lane-marker">31s</span>
+            </div>
+            <div class="lane-result">
+              <span class="res-pill perfect">10/10</span>
+              <span class="res-note">7.75× wait time</span>
+            </div>
+          </div>
+
+          <div class="race-lane" data-finish="69" data-tier="slow">
+            <div class="lane-info">
+              <strong>Gemini Carbon (High)</strong>
+              <span class="lane-id">gemini-4-carbon-high · Heavy High</span>
+            </div>
+            <div class="lane-track">
+              <div class="lane-fill fill-slow"></div>
+              <span class="lane-marker">69s</span>
+            </div>
+            <div class="lane-result">
+              <span class="res-pill perfect">10/10</span>
+              <span class="res-note">17.25× · +0 accuracy</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compact mobile links strip shown when .a5-footer collapses on <=680px -->
+        <div class="a5-mobile-links" aria-label="Benchmark raw data and write-up links">
+          <span class="a5-mob-note">Skipped: Claude 429 · HF errors</span>
+          <div class="a5-mob-anchors">
+            <a href="../assets/week3/cs-tr-10-dec2026.json" target="_blank" rel="noopener noreferrer">Raw JSON →</a>
+            <a href="https://github.com/MahmutGok/nexa-fellowship-tasks/blob/main/week3/task3-benchmark-results.md" target="_blank" rel="noopener noreferrer">MIHENK Write-up →</a>
+          </div>
+        </div>
+
+        <!-- Honest Methodology + Nov 2026 MIHENK Baseline Footer -->
+        <div class="a5-footer">
+          <div class="a5-foot-card">
+            <span class="foot-tag">METHODOLOGY &amp; SKIPPED ENDPOINTS (2026-12-21)</span>
+            <p>
+              External cross-lab runs logged in JSON: <code>claude-opus-5-5-high</code> &amp;
+              <code>claude-sonnet-5-5-high</code> hit 429 quota limits; Pollinations returned 400/401;
+              tested public HF Spaces failed with Gradio/Fireworks/ZeroGPU errors.
+              <a href="../assets/week3/cs-tr-10-dec2026.json" target="_blank" rel="noopener noreferrer">Raw JSON →</a>
+            </p>
+          </div>
+          <div class="a5-foot-card">
+            <span class="foot-tag">NOV 2026 MIHENK BASELINE (10 ITEMS)</span>
+            <p>
+              Flash-Lite <code>10/10 (~3s)</code> · Flash <code>10/10 (~8s)</code> · GPT-OSS 20B <code>8/10 strict (4.86s, EN drift)</code> · Pro <code>~44s</code> · Neon <code>~72s</code>.
+              <a href="https://github.com/MahmutGok/nexa-fellowship-tasks/blob/main/week3/task3-benchmark-results.md" target="_blank" rel="noopener noreferrer">Write-up →</a>
+              · <a href="https://github.com/gorkemergune/mihenk-benchmark" target="_blank" rel="noopener noreferrer">MIHENK →</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ACT 06 — CINEMATIC CURTAIN WIPE & VIDEO / REVIEWS VAULT
+         Phase A (0.00–0.54): Scroll peels a glowing copper blade across
+         all 4 fixed-prompt 16:9 image renders (5/5 → 4/5 → 3/5 → 1.5/5).
+         Phase B (0.54–1.00): Stage lifts into side-by-side 16:9 MP4 video
+         outputs & dataset/app review vault.
+         =================================================================== -->
+    <section id="act-6" class="act-runway act-6" data-act="6" data-act-name="06 · MULTIMODAL LAB" data-act-color="#a78bfa">
+      <div class="act-sticky stage-6">
+        <div class="a6-head">
+          <div>
+            <p class="act-eyebrow">ACT 06 // SCROLL CURTAIN WIPE &amp; ARCHIVE VAULT</p>
+            <h2 class="act-heading" id="a6-heading">Multimodal 16:9 Render Wipe</h2>
+          </div>
+          <div class="a6-phase-tabs" role="group" aria-label="Jump within Multimodal Lab">
+            <button type="button" class="a6-tab is-active" data-a6-jump="0.06">Image Wipe (4)</button>
+            <button type="button" class="a6-tab" data-a6-jump="0.78">Videos &amp; Reviews</button>
+          </div>
+        </div>
+
+        <div class="a6-stage">
+        <!-- PHASE A: Curtain Wipe Comparison Stage -->
+        <div class="a6-phase-a" id="a6-phase-a">
+          <div class="wipe-shell">
+            <div class="wipe-stage" id="wipe-stage">
+              <figure class="wipe-layer" data-wipe-idx="0">
+                <img src="../assets/week3/img-google-nano-banana.jpg" alt="Google Imagen / Nano Banana 16:9 study desk output" loading="lazy" data-lightbox-img>
+                <figcaption class="sr-only">Google Imagen / Nano Banana · 5/5 (Best) — Crisp 25:00 timer, readable code on laptop, warm amber lamp, rainy dark window.</figcaption>
+              </figure>
+              <figure class="wipe-layer" data-wipe-idx="1">
+                <img src="../assets/week3/img-flux-schnell.webp" alt="Black Forest Labs FLUX.1-schnell 16:9 study desk output" loading="lazy" data-lightbox-img>
+                <figcaption class="sr-only">FLUX.1-schnell · 4/5 — Strong lighting and code on laptop, omitted the 25:00 Pomodoro timer.</figcaption>
+              </figure>
+              <figure class="wipe-layer" data-wipe-idx="2">
+                <img src="../assets/week3/img-sd35-turbo.webp" alt="Stability AI SD 3.5 Large Turbo 16:9 study desk output" loading="lazy" data-lightbox-img>
+                <figcaption class="sr-only">SD 3.5 Large Turbo · 3/5 — Warm lamp and laptop present, timer garbled to 6:0 and screen faces away.</figcaption>
+              </figure>
+              <figure class="wipe-layer" data-wipe-idx="3">
+                <img src="../assets/week3/img-nvidia-sana.jpg" alt="NVIDIA SANA 16:9 study desk output" loading="lazy" data-lightbox-img>
+                <figcaption class="sr-only">NVIDIA SANA · 1.5/5 (Weakest) — Blurry render, missing laptop/code and timer, daylight window instead of night rain.</figcaption>
+              </figure>
+
+              <!-- Glowing wipe cutter line -->
+              <div class="wipe-blade" id="wipe-blade" aria-hidden="true">
+                <span class="blade-handle">◀ ▶</span>
+              </div>
+
+              <!-- Active Model Overlay Badge -->
+              <div class="wipe-hud-chip">
+                <span class="wipe-model-name" id="wipe-model-name">Google Imagen / Nano Banana</span>
+                <span class="wipe-score-pill" id="wipe-score-pill">5 / 5</span>
+              </div>
+
+              <button type="button" class="wipe-zoom-btn" id="wipe-zoom-btn" aria-label="Open active render in full-resolution lightbox">
+                ⤢ Full-Res
+              </button>
+            </div>
+
+            <div class="wipe-sidebar">
+              <p class="wipe-prompt">
+                <strong>Fixed Prompt:</strong> "A first-year computer engineering student studying late at night at a minimalist wooden desk, laptop showing code, glowing digital Pomodoro timer reading '25:00', warm amber desk lamp, rain on dark window, cinematic realism, 16:9."
+              </p>
+              <p class="wipe-critique" id="wipe-critique">
+                Crisp "25:00" timer, readable code on laptop, warm amber lamp, and rainy dark window.
+              </p>
+              <div class="wipe-selector" role="group" aria-label="Select model render">
+                <button type="button" class="wipe-chip is-active" data-wipe-snap="0"><span>01 Imagen</span><strong>5/5</strong></button>
+                <button type="button" class="wipe-chip" data-wipe-snap="1"><span>02 FLUX.1</span><strong>4/5</strong></button>
+                <button type="button" class="wipe-chip" data-wipe-snap="2"><span>03 SD 3.5</span><strong>3/5</strong></button>
+                <button type="button" class="wipe-chip" data-wipe-snap="3"><span>04 SANA</span><strong>1.5/5</strong></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PHASE B: Video Outputs & Dataset Reviews Vault -->
+        <div class="a6-phase-b" id="a6-phase-b">
+          <div class="vault-videos">
+            <figure class="vault-video-card">
+              <video controls muted playsinline preload="metadata">
+                <source src="../assets/week3/vid-ltx-video.mp4" type="video/mp4">
+              </video>
+              <figcaption>
+                <strong>LTX-Video Distilled (T2V · 2/5 · 10s)</strong> — Desk &amp; laptop rendered, omitted student, garbled "2:0" timer.
+              </figcaption>
+            </figure>
+
+            <figure class="vault-video-card">
+              <video controls muted playsinline preload="metadata">
+                <source src="../assets/week3/vid-video2.mp4" type="video/mp4">
+              </video>
+              <figcaption>
+                <strong>LTX-2.3 (I2V · 4/5 · 44.5s · Audio)</strong> — Seeded from Imagen output; preserves crisp "25:00" timer &amp; student with subtle motion.
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="vault-reviews">
+            <article class="rev-card">
+              <h4>1 in 8 Billion (<code>1in8b.life</code>)</h4>
+              <p>Zero-signup browser life sim across 177 countries (UN WPP 2024, WHO, World Bank, UNESCO, UNICEF) with keyboard-first controls.</p>
+              <a href="https://github.com/MahmutGok/nexa-fellowship-tasks/blob/main/week3/task5-1in8b-analysis.md" target="_blank" rel="noopener noreferrer">Full Analysis →</a>
+            </article>
+            <article class="rev-card">
+              <h4>TurkishMMLU</h4>
+              <p>Turkish high-school curriculum QA (9 subjects, 1,845 HF test rows). Exact-match; GPT-4o 83.1%, Social Sciences near 95.3% saturation.</p>
+              <a href="https://huggingface.co/datasets/AYueksel/TurkishMMLU" target="_blank" rel="noopener noreferrer">Hugging Face →</a>
+            </article>
+            <article class="rev-card">
+              <h4>GSM8K</h4>
+              <p>8,792 grade-school math items (1,319 test). Regex exact match after <code>####</code>; saturated at 95–99% with contamination drop on GSM1k.</p>
+              <a href="https://huggingface.co/datasets/openai/gsm8k" target="_blank" rel="noopener noreferrer">Hugging Face →</a>
+            </article>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ACT 07 — COUNTER-SCROLLING MARQUEE, SKILL CONSTELLATION & FINALE
+         Dual opposing giant typography ribbons driven directly by scroll,
+         orbiting skills locking into formation, and magnetic contact links.
+         =================================================================== -->
+    <section id="act-7" class="act-runway act-7" data-act="7" data-act-name="07 · FINALE PORTAL" data-act-color="#ff6b4a">
+      <div class="act-sticky stage-7">
+        <!-- Counter-scrolling display ribbons -->
+        <div class="a7-marquees" aria-hidden="true">
+          <div class="marquee-row marquee-left" id="marquee-left">
+            <span>JAVA</span><i>·</i><span>PYTHON</span><i>·</i><span>ALGORITHMS</span><i>·</i><span>CYBERSECURITY</span><i>·</i><span>ZERO-DEPS</span><i>·</i>
+            <span>JAVA</span><i>·</i><span>PYTHON</span><i>·</i><span>ALGORITHMS</span><i>·</i><span>CYBERSECURITY</span><i>·</i><span>ZERO-DEPS</span>
+          </div>
+          <div class="marquee-row marquee-right" id="marquee-right">
+            <span>HTML5 &amp; CSS3</span><i>·</i><span>JAVASCRIPT ES6+</span><i>·</i><span>LINUX BASICS</span><i>·</i><span>LLM EVALS</span><i>·</i><span>ML BASICS</span><i>·</i>
+            <span>HTML5 &amp; CSS3</span><i>·</i><span>JAVASCRIPT ES6+</span><i>·</i><span>LINUX BASICS</span><i>·</i><span>LLM EVALS</span><i>·</i><span>ML BASICS</span>
+          </div>
+        </div>
+
+        <!-- Center Skill Constellation & Contact Portal -->
+        <div class="a7-center" id="a7-center">
+          <p class="act-eyebrow">ACT 07 // SKILLS &amp; CONTACT</p>
+          <h2 class="a7-title">Built From First Principles.</h2>
+
+          <ul class="a7-skills" id="a7-skills" aria-label="Skills and learning areas">
+            <li style="--sx:-90px;--sy:-26px">Java</li>
+            <li style="--sx:65px;--sy:-34px">Python</li>
+            <li style="--sx:-50px;--sy:24px">JavaScript (ES6+)</li>
+            <li style="--sx:80px;--sy:18px">HTML5 &amp; CSS3</li>
+            <li style="--sx:-110px;--sy:8px">Algorithms &amp; Data Structures</li>
+            <li style="--sx:110px;--sy:-12px">Git &amp; GitHub</li>
+            <li style="--sx:-70px;--sy:-42px">Linux Basics</li>
+            <li style="--sx:52px;--sy:38px">Cybersecurity Fundamentals</li>
+            <li style="--sx:-38px;--sy:44px">LLM Benchmarking &amp; Evals</li>
+            <li style="--sx:94px;--sy:28px">Machine Learning Basics</li>
+          </ul>
+
+          <div class="a7-contact">
+            <a href="https://github.com/MahmutGok" target="_blank" rel="noopener noreferrer" class="contact-pill">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/mahmut-gok" target="_blank" rel="noopener noreferrer" class="contact-pill">LinkedIn ↗</a>
+            <a href="https://huggingface.co/GokMahm0t" target="_blank" rel="noopener noreferrer" class="contact-pill">Hugging Face ↗</a>
+            <a href="mailto:gokmahmut11@gmail.com" class="contact-pill">Email</a>
+          </div>
+
+          <div class="a7-finale-actions">
+            <button type="button" class="v2-btn v2-btn-primary" data-jump="act-1">↑ Replay From Act 01</button>
+            <a href="../index.html" class="v2-btn v2-btn-ghost" data-veil-label="00 · Hub & Classic" data-veil-color="#e08e45">← Open Classic Hub (V1)</a>
+          </div>
+
+          <footer class="a7-footer">
+            <p>© 2026 Mahmut Gök · V2 Kinetic Scroll Edition · Plain HTML, CSS &amp; JavaScript</p>
+          </footer>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

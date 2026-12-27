@@ -72,7 +72,7 @@
 
   const ROOT_URL = getRootUrl();
 
-  // Destination registry (hedef listesi) — index maps to Alt+0 .. Alt+6
+  // Destination registry (hedef listesi) — index maps to Alt+0 .. Alt+7
   const WORLDS = [
     {
       key: "0",
@@ -122,6 +122,13 @@
       shortLabel: "AlgoLab Studio",
       url: ROOT_URL + "projects/algolab/index.html",
       color: "#34d399",
+    },
+    {
+      key: "7",
+      label: "V2 · Kinetic Scroll",
+      shortLabel: "V2 · Kinetic",
+      url: ROOT_URL + "v2/index.html",
+      color: "#ff6b4a",
     },
   ];
 
@@ -340,7 +347,7 @@
 
     const hint = document.createElement("span");
     hint.className = "ws-panel-hint";
-    hint.textContent = "Alt + 0–6";
+    hint.textContent = "Alt + 0–7";
 
     header.appendChild(title);
     header.appendChild(hint);
@@ -576,9 +583,9 @@
       }
 
       let digit = null;
-      if (event.key >= "0" && event.key <= "6") {
+      if (event.key >= "0" && event.key <= "7") {
         digit = event.key;
-      } else if (/^Digit[0-6]$/.test(event.code)) {
+      } else if (/^Digit[0-7]$/.test(event.code)) {
         digit = event.code.replace("Digit", "");
       }
 
