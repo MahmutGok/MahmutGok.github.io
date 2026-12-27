@@ -256,8 +256,12 @@
       if (seen.has(img)) {
         return;
       }
-      // Skip tiny UI icons if any appear inside figures
-      if (img.closest(".mg-lightbox")) {
+      // Skip tiny UI icons, lightbox internals, and hero artwork marked opt-out
+      if (
+        img.hasAttribute("data-no-lightbox") ||
+        img.closest(".mg-lightbox") ||
+        img.closest(".hero-stage")
+      ) {
         return;
       }
       seen.add(img);
@@ -455,11 +459,183 @@
     });
   }
 
+  /* ------------------------------------------------------------------------
+     5. Cross-World Transition Veil (Dünyalar Arası Geçiş Perdesi)
+     Displays a short matte branded curtain before cross-page navigation and
+     always resets on pageshow so bfcache back/forward never gets stuck.
+     ------------------------------------------------------------------------ */
+  let veilEl = null;
+  let veilCodeEl = null;
+  let veilTitleEl = null;
+  let veilTimer = null;
+
+  function ensureVeil() {
+    if (veilEl || !document.body) {
+      return veilEl;
+    }
+
+    veilEl = document.createElement("div");
+    veilEl.id = "mg-world-veil";
+    veilEl.className = "mg-world-veil";
+    veilEl.setAttribute("aria-hidden", "true");
+
+    const bar = document.createElement("div");
+    bar.className = "mg-veil-bar";
+
+    const inner = document.createElement("div");
+    inner.className = "mg-veil-inner";
+
+    veilCodeEl = document.createElement("span");
+    veilCodeEl.className = "mg-veil-code";
+    veilCodeEl.textContent = "Entering";
+
+    veilTitleEl = document.createElement("span");
+    veilTitleEl.className = "mg-veil-title";
+    veilTitleEl.textContent = "";
+
+    inner.appendChild(veilCodeEl);
+    inner.appendChild(veilTitleEl);
+    veilEl.appendChild(bar);
+    veilEl.appendChild(inner);
+    document.body.appendChild(veilEl);
+    return veilEl;
+  }
+
+  function resetVeil() {
+    if (veilTimer !== null) {
+      window.clearTimeout(veilTimer);
+      veilTimer = null;
+    }
+    if (veilEl) {
+      veilEl.classList.remove("is-active");
+    }
+  }
+
+  function navigateWithVeil(url, label, accentColor) {
+    if (!url) {
+      return;
+    }
+
+    const prefersReduced =
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReduced || !document.body) {
+      window.location.href = url;
+      return;
+    }
+
+    const veil = ensureVeil();
+    if (!veil) {
+      window.location.href = url;
+      return;
+    }
+
+    const color =
+      accentColor ||
+      getComputedStyle(document.documentElement)
+        .getPropertyValue("--mg-accent")
+        .trim() ||
+      "#e08e45";
+
+    veil.style.setProperty("--mg-veil-color", color);
+    veilCodeEl.textContent = "Entering World";
+    veilTitleEl.textContent = label || "Loading...";
+
+    if (veilTimer !== null) {
+      window.clearTimeout(veilTimer);
+      veilTimer = null;
+    }
+
+    // Force reflow so bar scaleX and opacity transitions always fire reliably
+    void veil.offsetWidth;
+    veil.classList.add("is-active");
+
+    veilTimer = window.setTimeout(function () {
+      veilTimer = null;
+      window.location.href = url;
+    }, 210);
+  }
+
+  window.__mgNavigateWithVeil = navigateWithVeil;
+
+  function initWorldVeilLinks() {
+    // Always clear veil on back/forward cache restore (bfcache güvenliği)
+    window.addEventListener("pageshow", resetVeil);
+
+    document.addEventListener("click", function (event) {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
+
+      const target =
+        event.target instanceof Element
+          ? event.target.closest("a.world-card[href], a.ws-link[href]")
+          : null;
+
+      if (!target) {
+        return;
+      }
+
+      const linkTarget = target.getAttribute("target");
+      if (linkTarget && linkTarget.toLowerCase() === "_blank") {
+        return;
+      }
+
+      const href = target.getAttribute("href");
+      if (!href || href.startsWith("#")) {
+        return;
+      }
+
+      let resolvedUrl = "";
+      try {
+        resolvedUrl = new URL(href, window.location.href).href;
+      } catch (_err) {
+        return;
+      }
+
+      if (resolvedUrl === window.location.href) {
+        return;
+      }
+
+      let label = "";
+      let accent = "";
+
+      if (target.classList.contains("ws-link")) {
+        const wsLabel = target.querySelector(".ws-link-label");
+        label = wsLabel ? wsLabel.textContent.trim() : target.textContent.trim();
+        accent = target.style.getPropertyValue("--ws-item-color").trim();
+      } else {
+        const heading = target.querySelector("h3");
+        const code = target.querySelector(".world-code");
+        const codePrefix = code ? code.textContent.split("·")[0].trim() : "";
+        const titleText = heading ? heading.textContent.trim() : "";
+        label = codePrefix && titleText ? codePrefix + " · " + titleText : titleText;
+
+        if (target.classList.contains("world-scuba")) accent = "#2dd4bf";
+        else if (target.classList.contains("world-bunker")) accent = "#f59e0b";
+        else if (target.classList.contains("world-orbital")) accent = "#a78bfa";
+        else if (target.classList.contains("world-architect")) accent = "#60a5fa";
+      }
+
+      event.preventDefault();
+      navigateWithVeil(resolvedUrl, label, accent);
+    });
+  }
+
   function boot() {
     syncAccentColor();
     initScrollProgress();
     initCopyEmailButtons();
     initLightbox();
+    initWorldVeilLinks();
   }
 
   if (document.readyState === "loading") {

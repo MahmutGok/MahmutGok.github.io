@@ -38,9 +38,13 @@ Loaded from Google Fonts with `display=swap` and clean local fallbacks:
 
 ## 4. Motion & Accessibility
 
-- Respect `prefers-reduced-motion: reduce` (disable transitions and non-essential motion).
+- Asymmetric Hero Stage pairs a masked headline entrance with a custom Warm Matte Dark studio artifact (`assets/hero-studio.jpg`), gentle scroll parallax (`0–28px`), live `%` scroll readout, and subtle pointer tilt (`±3deg` on fine pointers only).
+- **CSS Scroll-Driven Animations** (`animation-timeline: view()`) drive section/card reveals and CS-TR-10 latency bar fills natively with zero runtime JS overhead; unsupported browsers fall back to a safe `IntersectionObserver` reveal that never permanently hides content.
+- **Pointer-Tracked Copper Sheen** (`[data-spotlight]`) applies a restrained burnished-copper radial specular highlight on hover for fine pointers (`hover: hover`).
+- **Sliding Indicators & View Transitions:** The top navbar tracks the active section with a gliding copper underline; `#labs` archive tabs glide a copper pill and use `document.startViewTransition` when available.
+- **Cross-World Transition Veil (`#mg-world-veil`)** + `@view-transition { navigation: auto; }` ease navigation between the Hub and the four Theme Worlds (resetting immediately on `pageshow` for `bfcache` safety), while keeping `#ws-dock` anchored via `view-transition-name`.
+- Respect `prefers-reduced-motion: reduce` (disable transitions, keyframes, tilt, parallax, hover preview loops, and the transition veil).
 - Visible `:focus-visible` ring using `--accent`.
-- Never hide content at `opacity: 0` waiting for JS scroll observers.
 - Keep subtle ambient lighting matte and understated (no heavy neon glows or distracting floating blobs).
 
 ## 5. Copy Rules (`no-ai-slop`)

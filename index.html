@@ -15,13 +15,16 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="shared/world-switcher.css">
   <script src="shared/world-switcher.js" defer></script>
+  <script src="motion.js" defer></script>
 </head>
 <body>
+  <div class="grain-overlay" aria-hidden="true"></div>
 
   <header class="site-header">
     <nav class="container navbar" aria-label="Main navigation">
       <a href="#top" class="logo">Mahmut Gök <span class="logo-badge">00</span></a>
       <ul class="nav-links">
+        <span class="nav-indicator" aria-hidden="true"></span>
         <li><a href="#worlds">Themes</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#labs">Labs</a></li>
@@ -34,26 +37,49 @@
   <main id="top" class="container">
     <!-- Hero Section -->
     <section class="hero">
-      <p class="eyebrow">Portfolio Hub · Classic Minimal</p>
-      <h1>Hi, I'm Mahmut Gök.</h1>
-      <p class="subtitle">
-        1st-year Computer Engineering student studying Java, Python, algorithms, and cybersecurity
-        fundamentals, building clean, zero-dependency web applications.
-      </p>
-      <div class="hero-actions">
-        <a href="#worlds" class="btn btn-primary">Explore Theme Lab ↓</a>
-        <a href="projects/dom-crawler/index.html" class="btn btn-secondary">Open DOMCrawler Lab →</a>
-        <button type="button" class="btn btn-crawler" data-release-crawler data-idle-label="🕷 Release Crawler" data-active-label="✕ Dock Crawler" aria-pressed="false">🕷 Release Crawler</button>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Portfolio Hub · Warm Matte</p>
+          <h1 class="hero-title">
+            <span class="reveal-mask"><span class="reveal-line">Hi, I'm</span></span>
+            <span class="reveal-mask"><span class="reveal-line reveal-line-2">Mahmut Gök.</span></span>
+          </h1>
+          <p class="subtitle">
+            1st-year Computer Engineering student studying Java, Python, algorithms, and cybersecurity
+            fundamentals, building clean, zero-dependency web applications.
+          </p>
+          <div class="hero-actions">
+            <a href="#worlds" class="btn btn-primary">Explore Theme Lab ↓</a>
+            <a href="projects/dom-crawler/index.html" class="btn btn-secondary">Open DOMCrawler Lab →</a>
+            <button type="button" class="btn btn-crawler" data-release-crawler data-idle-label="🕷 Release Crawler" data-active-label="✕ Dock Crawler" aria-pressed="false">🕷 Release Crawler</button>
+          </div>
+          <p class="shortcut-note">
+            Tip: Use the floating <strong>World Switcher</strong> in the bottom-right corner, press
+            <kbd>Alt+0</kbd>–<kbd>Alt+6</kbd> to switch themes &amp; labs, or press <kbd>Alt+C</kbd> to release/dock the DOMCrawler spider-bot on this page.
+          </p>
+        </div>
+
+        <figure class="hero-stage" aria-label="Studio hardware render representing procedural kinematics">
+          <div class="hero-stage-card" data-tilt-stage>
+            <div class="hero-stage-top">
+              <span>00 // STUDIO ARTIFACT</span>
+              <span class="hero-stage-chip">2.5D IK · ZERO-DEPS</span>
+            </div>
+            <div class="hero-stage-media">
+              <img src="assets/hero-studio.jpg" alt="Warm matte obsidian and burnished copper kinematic sculpture representing zero-dependency web engineering" width="1152" height="864" fetchpriority="high" decoding="async" data-no-lightbox>
+            </div>
+            <figcaption class="hero-stage-foot">
+              <span>Scroll to explore</span>
+              <span class="hero-scroll-readout" data-scroll-readout>00%</span>
+            </figcaption>
+          </div>
+        </figure>
       </div>
-      <p class="shortcut-note">
-        Tip: Use the floating <strong>World Switcher</strong> in the bottom-right corner, press
-        <kbd>Alt+0</kbd>–<kbd>Alt+6</kbd> to switch themes &amp; labs, or press <kbd>Alt+C</kbd> to release/dock the DOMCrawler spider-bot on this page.
-      </p>
     </section>
 
     <!-- Showcase Launcher: 4 Interactive Portfolio Worlds -->
     <section id="worlds" class="section">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <h2>Theme Lab — Interactive Worlds</h2>
         <p class="section-intro">
           The same portfolio facts reimagined as four distinct, zero-dependency front-end worlds.
@@ -63,7 +89,7 @@
 
       <div class="worlds-grid">
         <!-- 01 · Abyssal Dive -->
-        <a href="themes/scuba/index.html" class="world-card world-scuba">
+        <a href="themes/scuba/index.html" class="world-card world-scuba" data-reveal data-spotlight>
           <div class="world-preview preview-scuba" aria-hidden="true">
             <div class="pv-hud">
               <span>DEPTH 142m</span>
@@ -101,7 +127,7 @@
         </a>
 
         <!-- 02 · Tactical Hangar -->
-        <a href="themes/bunker/index.html" class="world-card world-bunker">
+        <a href="themes/bunker/index.html" class="world-card world-bunker" data-reveal data-spotlight>
           <div class="world-preview preview-bunker" aria-hidden="true">
             <div class="pv-split-wayne">
               <span class="pv-tag amber">WAYNE // B1</span>
@@ -129,7 +155,7 @@
         </a>
 
         <!-- 03 · Voyager Flight Deck -->
-        <a href="themes/orbital/index.html" class="world-card world-orbital">
+        <a href="themes/orbital/index.html" class="world-card world-orbital" data-reveal data-spotlight>
           <div class="world-preview preview-orbital" aria-hidden="true">
             <div class="pv-stars"></div>
             <div class="pv-planet"></div>
@@ -156,7 +182,7 @@
         </a>
 
         <!-- 04 · Drafting Blueprint -->
-        <a href="themes/architect/index.html" class="world-card world-architect">
+        <a href="themes/architect/index.html" class="world-card world-architect" data-reveal data-spotlight>
           <div class="world-preview preview-architect" aria-hidden="true">
             <div class="pv-vellum">
               <span class="pv-sheet-tag">A3 · 1:50</span>
@@ -187,7 +213,7 @@
 
     <!-- Featured Project + Projects Grid -->
     <section id="projects" class="section">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <h2>Projects</h2>
         <p class="section-intro">
           Zero-dependency web applications and open-source analysis notes built with plain HTML, CSS, and JavaScript.
@@ -195,7 +221,7 @@
       </div>
 
       <!-- Featured Project Spotlight #1: DOMCrawler -->
-      <article class="spotlight-card spotlight-crawler">
+      <article class="spotlight-card spotlight-crawler" data-reveal data-spotlight>
         <div class="spotlight-content">
           <div class="spotlight-badges">
             <span class="badge-featured badge-crawler">★ Featured Project</span>
@@ -274,7 +300,7 @@
 
       <!-- Secondary Projects Grid (AlgoLab, StudySprint, Nashi App) -->
       <div class="project-grid three-col">
-        <article class="card card-algolab">
+        <article class="card card-algolab" data-reveal data-spotlight>
           <div class="card-top-row">
             <h3>AlgoLab — Pathfinding &amp; Sorting Studio</h3>
             <span class="badge-key">Alt+6</span>
@@ -295,7 +321,7 @@
           </div>
         </article>
 
-        <article class="card">
+        <article class="card" data-reveal data-spotlight>
           <h3>StudySprint — Pomodoro &amp; Session Task Timer</h3>
           <p>
             A focused study timer with preset and custom durations (1–180 min), strict input validation,
@@ -314,7 +340,7 @@
           </div>
         </article>
 
-        <article class="card">
+        <article class="card" data-reveal data-spotlight>
           <h3>Nashi App — Open-Source Desktop Toolkit Audit &amp; Fork</h3>
           <p>
             Tested and reviewed Orkun Işıtmak's open-source offline file toolkit (Windows x64 .NET 10 / WPF),
@@ -352,7 +378,7 @@
       </div>
 
       <div class="now-rules-wrap">
-        <div class="now-card">
+        <div class="now-card" data-reveal data-spotlight>
           <p class="now-label">Now · Dec 2026</p>
           <h3>What I'm working on right now</h3>
           <p>
@@ -365,17 +391,17 @@
         <div class="rules-panel">
           <p class="now-label">How I Build</p>
           <div class="rules-grid">
-            <article class="rule-card">
+            <article class="rule-card" data-reveal data-spotlight>
               <span class="rule-num">01</span>
               <h4>No Black Boxes</h4>
               <p>Trace every line, pointer, and formula before shipping: from <code>acos()</code> clamps to loop bounds.</p>
             </article>
-            <article class="rule-card">
+            <article class="rule-card" data-reveal data-spotlight>
               <span class="rule-num">02</span>
               <h4>Zero-Dependency First</h4>
               <p>Reach for plain HTML5, CSS3, and ES6+ JS before frameworks so every project runs anywhere cleanly.</p>
             </article>
-            <article class="rule-card">
+            <article class="rule-card" data-reveal data-spotlight>
               <span class="rule-num">03</span>
               <h4>Show the Failures Too</h4>
               <p>Log English drift, garbled timers, slow reasoning models, and quota errors right beside the wins.</p>
@@ -387,7 +413,7 @@
 
     <!-- Preserved NEXA Week 3 + Dec 2026 CS-TR-10: Labs & Research Archive -->
     <section id="labs" class="section">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <h2>Labs &amp; Research Archive</h2>
         <p class="section-intro">
           Reproducible Turkish CS/LLM benchmarking, multimodal image &amp; video prompt tests, and software/dataset reviews —
@@ -397,6 +423,7 @@
 
       <!-- Filter Tabs (Sekmeli Filtreleme) -->
       <div class="tab-bar" role="tablist" aria-label="Filter research archive">
+        <span class="tab-glider" aria-hidden="true"></span>
         <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-filter="all">All</button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter="benchmarks">Benchmarks</button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-filter="multimodal">Multimodal</button>
@@ -520,25 +547,25 @@
           Fixed prompt: <em>"A first-year computer engineering student studying late at night at a minimalist wooden desk, laptop showing code, glowing digital Pomodoro timer reading '25:00', warm amber desk lamp, rain on dark window, cinematic realism, 16:9."</em>
         </p>
         <div class="media-grid">
-          <figure class="media-card">
+          <figure class="media-card" data-reveal data-spotlight>
             <img src="assets/week3/img-google-nano-banana.jpg" alt="Google Imagen / Nano Banana 16:9 study desk output" loading="lazy">
             <figcaption>
               <strong>Google Imagen / Nano Banana · 5/5 (Best)</strong> — Crisp "25:00" timer, readable code on laptop, warm amber lamp, rainy dark window.
             </figcaption>
           </figure>
-          <figure class="media-card">
+          <figure class="media-card" data-reveal data-spotlight>
             <img src="assets/week3/img-flux-schnell.webp" alt="Black Forest Labs FLUX.1-schnell 16:9 study desk output" loading="lazy">
             <figcaption>
               <strong>FLUX.1-schnell · 4/5</strong> — Strong lighting and atmosphere with code on laptop, but omitted the "25:00" Pomodoro timer.
             </figcaption>
           </figure>
-          <figure class="media-card">
+          <figure class="media-card" data-reveal data-spotlight>
             <img src="assets/week3/img-sd35-turbo.webp" alt="Stability AI SD 3.5 Large Turbo 16:9 study desk output" loading="lazy">
             <figcaption>
               <strong>SD 3.5 Large Turbo · 3/5</strong> — Warm lamp and laptop present, but timer text garbled to "6:0" and screen faces away.
             </figcaption>
           </figure>
-          <figure class="media-card">
+          <figure class="media-card" data-reveal data-spotlight>
             <img src="assets/week3/img-nvidia-sana.jpg" alt="NVIDIA SANA 16:9 study desk output" loading="lazy">
             <figcaption>
               <strong>NVIDIA SANA · 1.5/5 (Weakest)</strong> — Blurry render, missing laptop/code and timer, daylight window instead of night rain.
@@ -548,7 +575,7 @@
 
         <h4 class="sub-heading">Video Outputs (16:9 · 3s · Side-by-Side Comparison)</h4>
         <div class="media-grid video-pair">
-          <figure class="media-card">
+          <figure class="media-card" data-reveal data-spotlight>
             <video controls muted playsinline preload="metadata">
               <source src="assets/week3/vid-ltx-video.mp4" type="video/mp4">
               Your browser does not support HTML5 video.
@@ -558,7 +585,7 @@
             </figcaption>
           </figure>
 
-          <figure class="media-card">
+          <figure class="media-card" data-reveal data-spotlight>
             <video controls muted playsinline preload="metadata">
               <source src="assets/week3/vid-video2.mp4" type="video/mp4">
               Your browser does not support HTML5 video.
@@ -578,7 +605,7 @@
       <div class="lab-block" data-lab-group="reviews">
         <h3>App Analysis &amp; Dataset Reviews</h3>
         <div class="project-grid two-col">
-          <article class="card compact">
+          <article class="card compact" data-reveal data-spotlight>
             <h4>1 in 8 Billion (<code>1in8b.life</code>)</h4>
             <p>
               Zero-signup browser life simulation backed by demographic statistics across 177 countries and
@@ -588,7 +615,7 @@
             <a href="https://github.com/MahmutGok/nexa-fellowship-tasks/blob/main/week3/task5-1in8b-analysis.md" target="_blank" rel="noopener noreferrer">Read Full Analysis →</a>
           </article>
 
-          <article class="card compact">
+          <article class="card compact" data-reveal data-spotlight>
             <h4>TurkishMMLU</h4>
             <p>
               Turkish high-school curriculum QA (9 subjects, 10k+ full / 1,845 Hugging Face test rows).
@@ -597,7 +624,7 @@
             <a href="https://huggingface.co/datasets/AYueksel/TurkishMMLU" target="_blank" rel="noopener noreferrer">View on Hugging Face →</a>
           </article>
 
-          <article class="card compact">
+          <article class="card compact" data-reveal data-spotlight>
             <h4>GSM8K</h4>
             <p>
               8,792 English grade-school math problems (7,473 train / 1,319 test). Regex exact match after
@@ -642,55 +669,6 @@
   <footer class="container footer">
     <p>© 2026 Mahmut Gök · Built with plain HTML, CSS &amp; JavaScript</p>
   </footer>
-
-  <!-- Lightweight inline tab filter controller (Arşiv filtre sekmeleri) -->
-  <script>
-    (function () {
-      "use strict";
-      const tabs = Array.from(document.querySelectorAll(".tab-btn[data-filter]"));
-      const groups = Array.from(document.querySelectorAll("[data-lab-group]"));
-
-      if (!tabs.length || !groups.length) {
-        return;
-      }
-
-      function applyFilter(filterKey) {
-        tabs.forEach(function (btn) {
-          const isMatch = btn.getAttribute("data-filter") === filterKey;
-          btn.classList.toggle("is-active", isMatch);
-          btn.setAttribute("aria-selected", String(isMatch));
-        });
-
-        groups.forEach(function (group) {
-          const groupKey = group.getAttribute("data-lab-group");
-          const show = filterKey === "all" || groupKey === filterKey;
-          if (show) {
-            group.removeAttribute("hidden");
-          } else {
-            group.setAttribute("hidden", "");
-          }
-        });
-      }
-
-      tabs.forEach(function (btn, index) {
-        btn.addEventListener("click", function () {
-          applyFilter(btn.getAttribute("data-filter"));
-        });
-
-        // Arrow-key navigation between tabs (Klavye ile sekme geçişi)
-        btn.addEventListener("keydown", function (event) {
-          if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") {
-            return;
-          }
-          event.preventDefault();
-          const step = event.key === "ArrowRight" ? 1 : -1;
-          const nextIndex = (index + step + tabs.length) % tabs.length;
-          tabs[nextIndex].focus();
-          applyFilter(tabs[nextIndex].getAttribute("data-filter"));
-        });
-      });
-    })();
-  </script>
 
 </body>
 </html>

@@ -592,7 +592,15 @@
 
       if (targetWorld) {
         event.preventDefault();
-        window.location.href = targetWorld.url;
+        if (typeof window.__mgNavigateWithVeil === "function") {
+          window.__mgNavigateWithVeil(
+            targetWorld.url,
+            targetWorld.label,
+            targetWorld.color
+          );
+        } else {
+          window.location.href = targetWorld.url;
+        }
       }
     });
 
