@@ -13,9 +13,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=2.2">
+  <link rel="stylesheet" href="style.css?v=2.5">
   <link rel="stylesheet" href="shared/world-switcher.css">
-  <script src="shared/world-switcher.js?v=2.4" defer></script>
+  <script src="shared/world-switcher.js?v=2.5" defer></script>
   <script src="motion.js?v=2.3" defer></script>
 </head>
 <body>
@@ -63,7 +63,7 @@
           </div>
           <p class="shortcut-note">
             Tip: Use the floating <strong>World Switcher</strong> in the bottom-right corner, press
-            <kbd>Ctrl+K</kbd> to search everything, <kbd>Alt+0</kbd>–<kbd>Alt+8</kbd> to switch worlds, or <kbd>Alt+C</kbd> to release/dock the DOMCrawler spider-bot.
+            <kbd>Ctrl+K</kbd> to search everything, <kbd>Alt+0</kbd>–<kbd>Alt+9</kbd> to switch worlds, or <kbd>Alt+C</kbd> to release/dock the DOMCrawler spider-bot.
           </p>
         </div>
 
@@ -302,6 +302,85 @@
           <div class="cv-caption">
             <span>IK: 8 LEGS</span>
             <span>θ₁ / θ₂ LIVE</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Featured Project Spotlight #2: PacketPulse -->
+      <article class="spotlight-card spotlight-packetpulse" data-reveal data-spotlight>
+        <div class="spotlight-content">
+          <div class="spotlight-badges">
+            <span class="badge-featured badge-packetpulse">★ Featured Project</span>
+            <span class="badge-key">Alt+9</span>
+            <span class="badge-key">TCP · CIDR · Crypto</span>
+          </div>
+          <h3>PacketPulse — Interactive Network &amp; Cybersecurity Lab</h3>
+          <p>
+            Plain-JS network &amp; security prototype (built with AI assistance) covering live TCP 3-way
+            and TLS 1.3 handshakes, a SYN flood simulator with SYN-cookie defense, an ordered CIDR
+            firewall rule engine with 32-bit mask breakdown, a SHA-256 avalanche visualizer, and
+            interactive Diffie-Hellman key exchange.
+          </p>
+          <div class="tag-row">
+            <span>TCP / TLS 1.3</span>
+            <span>SYN Flood Defense</span>
+            <span>CIDR Firewall</span>
+            <span>SHA-256 Avalanche</span>
+            <span>Diffie-Hellman</span>
+          </div>
+          <div class="card-links">
+            <a href="projects/packetpulse/index.html" class="btn btn-packetpulse-primary btn-sm">Open PacketPulse Lab →</a>
+          </div>
+        </div>
+
+        <!-- Inline SVG 4-Node Network Topology Preview (PacketPulse motif) -->
+        <div class="spotlight-visual packetpulse-visual" aria-hidden="true">
+          <div class="pp-top-meta">
+            <span>SIM // 4-NODE TOPOLOGY</span>
+            <span class="pp-shield-chip">SYN DEFENSE: ON</span>
+          </div>
+          <svg class="pp-svg" viewBox="0 0 260 112" fill="none">
+            <!-- Network bus lines -->
+            <line x1="34" y1="54" x2="226" y2="54" stroke="rgba(56,189,248,0.28)" stroke-width="2" stroke-dasharray="4 4" />
+            <!-- Active packet pulse segments -->
+            <line x1="46" y1="54" x2="88" y2="54" stroke="#38bdf8" stroke-width="2.2" />
+            <line x1="112" y1="54" x2="152" y2="54" stroke="#e08e45" stroke-width="2.2" />
+            <line x1="176" y1="54" x2="214" y2="54" stroke="#34d399" stroke-width="2.2" />
+            <!-- Packet pills -->
+            <rect x="55" y="34" width="26" height="12" rx="4" fill="#0b1520" stroke="#38bdf8" stroke-width="1.2" />
+            <text x="68" y="42.5" text-anchor="middle" fill="#7dd3fc" font-family="JetBrains Mono, monospace" font-size="6.5" font-weight="600">SYN</text>
+            <rect x="119" y="62" width="28" height="12" rx="4" fill="#1d140e" stroke="#e08e45" stroke-width="1.2" />
+            <text x="133" y="70.5" text-anchor="middle" fill="#f3be87" font-family="JetBrains Mono, monospace" font-size="6.5" font-weight="600">TLS</text>
+            <rect x="182" y="34" width="28" height="12" rx="4" fill="#091d17" stroke="#34d399" stroke-width="1.2" />
+            <text x="196" y="42.5" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="6.5" font-weight="600">ACK</text>
+            <!-- Firewall shield ring -->
+            <circle cx="99" cy="54" r="22" stroke="rgba(56,189,248,0.35)" stroke-width="1.2" stroke-dasharray="3 3" />
+            <!-- Node 1: CLIENT -->
+            <rect x="14" y="40" width="36" height="28" rx="6" fill="#141210" stroke="#38bdf8" stroke-width="1.6" />
+            <circle cx="32" cy="54" r="4.5" fill="#38bdf8" />
+            <text x="32" y="84" text-anchor="middle" fill="#a39a8e" font-family="JetBrains Mono, monospace" font-size="7" font-weight="600">CLIENT</text>
+            <!-- Node 2: FW with shield icon -->
+            <rect x="81" y="38" width="36" height="32" rx="6" fill="#141210" stroke="#e08e45" stroke-width="1.7" />
+            <path d="M99 45L106 48V54.2C106 58.6 103 61.7 99 63.2C95 61.7 92 58.6 92 54.2V48L99 45Z" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="1.4" stroke-linejoin="round" />
+            <path d="M96 54L98.2 56.2L102.4 52" stroke="#34d399" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+            <text x="99" y="84" text-anchor="middle" fill="#e7e2da" font-family="JetBrains Mono, monospace" font-size="7" font-weight="600">FW</text>
+            <!-- Node 3: ROUTER -->
+            <rect x="146" y="40" width="36" height="28" rx="6" fill="#141210" stroke="#a39a8e" stroke-width="1.5" />
+            <circle cx="164" cy="54" r="6" stroke="#e08e45" stroke-width="1.3" />
+            <line x1="158" y1="54" x2="170" y2="54" stroke="#e08e45" stroke-width="1.2" />
+            <line x1="164" y1="48" x2="164" y2="60" stroke="#e08e45" stroke-width="1.2" />
+            <text x="164" y="84" text-anchor="middle" fill="#a39a8e" font-family="JetBrains Mono, monospace" font-size="7" font-weight="600">ROUTER</text>
+            <!-- Node 4: SERVER + tiny SYN queue meter -->
+            <rect x="210" y="38" width="36" height="32" rx="6" fill="#141210" stroke="#34d399" stroke-width="1.6" />
+            <rect x="218" y="46" width="20" height="4" rx="1.5" fill="#1f1b17" stroke="rgba(244,239,232,0.22)" stroke-width="0.8" />
+            <rect x="218" y="46" width="8" height="4" rx="1.5" fill="#34d399" />
+            <rect x="218" y="53" width="20" height="3" rx="1" fill="rgba(56,189,248,0.45)" />
+            <rect x="218" y="59" width="14" height="3" rx="1" fill="rgba(224,142,69,0.55)" />
+            <text x="228" y="84" text-anchor="middle" fill="#a39a8e" font-family="JetBrains Mono, monospace" font-size="7" font-weight="600">SERVER</text>
+          </svg>
+          <div class="pp-caption">
+            <span>CIDR /24 · SHA-256</span>
+            <span>DH MOD P</span>
           </div>
         </div>
       </article>

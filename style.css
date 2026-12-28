@@ -995,6 +995,10 @@ kbd {
   padding: 1px 6px;
 }
 
+.spotlight-content {
+  min-width: 0;
+}
+
 .spotlight-content h3 {
   font-size: 1.25rem;
   color: #ffffff;
@@ -1009,6 +1013,99 @@ kbd {
 
 .spotlight-content strong {
   color: var(--text-bright);
+}
+
+/* --- Featured Spotlight #2 (PacketPulse) --- */
+.spotlight-packetpulse {
+  background: linear-gradient(135deg, rgba(12, 46, 68, 0.56) 0%, var(--surface) 58%, rgba(56, 32, 16, 0.34) 100%);
+  border-color: rgba(56, 189, 248, 0.42);
+}
+
+.spotlight-packetpulse:hover {
+  border-color: rgba(56, 189, 248, 0.72);
+}
+
+.badge-packetpulse {
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.44);
+}
+
+.btn-packetpulse-primary {
+  background: #38bdf8;
+  color: #0b1117;
+}
+
+.btn-packetpulse-primary:hover {
+  background: #7dd3fc;
+  color: #0b1117;
+}
+
+.btn-packetpulse-primary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.spotlight-visual {
+  min-width: 0;
+}
+
+.spotlight-visual.packetpulse-visual {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 188px;
+  background:
+    linear-gradient(to right, rgba(56, 189, 248, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(224, 142, 69, 0.06) 1px, transparent 1px),
+    #0b0d10;
+  background-size: 24px 24px;
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  border-radius: 10px;
+  padding: 12px;
+  overflow: hidden;
+}
+
+.pp-top-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+}
+
+.pp-shield-chip {
+  color: #34d399;
+  background: rgba(52, 211, 153, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.34);
+  border-radius: 4px;
+  padding: 1px 6px;
+  white-space: nowrap;
+}
+
+.pp-svg {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.18));
+}
+
+.pp-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.05em;
+  color: var(--accent);
 }
 
 .spotlight-visual.crawler-visual {

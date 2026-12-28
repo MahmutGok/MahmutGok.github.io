@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PacketPulse — Interactive Network &amp; Cybersecurity Lab</title>
+  <meta name="description" content="Zero-dependency interactive network and cybersecurity simulation lab by Mahmut Gök: TCP/TLS handshakes, SYN flood defense, CIDR firewall rules, SHA-256 avalanche, and Diffie-Hellman key exchange.">
+  <meta property="og:title" content="PacketPulse — Interactive Network &amp; Cybersecurity Lab">
+  <meta property="og:description" content="Inspect TCP 3-way and TLS 1.3 handshakes, test SYN flood mitigation, evaluate ordered CIDR firewall rules, and explore SHA-256 and Diffie-Hellman directly in the browser.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="../../shared/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../shared/world-switcher.css">
+  <link rel="stylesheet" href="style.css?v=1.0">
+</head>
+<body>
+  <div class="pp-shell">
+    <!-- ==================================================================
+         HEADER & NAVIGATION
+         ================================================================== -->
+    <header class="pp-header">
+      <div class="pp-header-top">
+        <div class="pp-header-left">
+          <a class="pp-back-link" href="../../index.html" aria-label="Back to Mahmut Gök Portfolio Hub">
+            <span aria-hidden="true">←</span>
+            <span data-i18n="backHub">Portfolio Hub</span>
+          </a>
+
+          <div class="pp-brand">
+            <div class="pp-brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="5" cy="12" r="2.2"/>
+                <circle cx="12" cy="6" r="2.2"/>
+                <circle cx="12" cy="18" r="2.2"/>
+                <circle cx="19" cy="12" r="2.2"/>
+                <path d="M7.1 10.7 10 7.5M7.1 13.3 10 16.5M14 7.5l2.9 3.2M14 16.5l2.9-3.2"/>
+              </svg>
+            </div>
+            <div class="pp-brand-copy">
+              <div class="pp-brand-row">
+                <h1 class="pp-brand-title">PacketPulse</h1>
+                <span class="pp-honest-badge mono" data-i18n="honestBadge">AI-Assisted Systems Prototype · Educational Simulation</span>
+              </div>
+              <p class="pp-brand-sub" data-i18n="brandSub">TCP/TLS Handshakes · Firewall &amp; CIDR · SHA-256 &amp; Diffie-Hellman</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pp-header-actions">
+          <button
+            type="button"
+            class="pp-lang-toggle mono"
+            id="lang-toggle"
+            aria-label="Toggle language between English and Turkish"
+            title="Switch EN / TR"
+          >
+            <span class="pp-lang-opt is-active" data-lang-opt="en">EN</span>
+            <span class="pp-lang-sep" aria-hidden="true">/</span>
+            <span class="pp-lang-opt" data-lang-opt="tr">TR</span>
+          </button>
+
+          <button
+            type="button"
+            class="pp-btn pp-btn-accent-outline"
+            id="drawer-toggle"
+            aria-expanded="false"
+            aria-controls="mentor-drawer"
+          >
+            <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H16v14H6.5A2.5 2.5 0 0 0 4 18.5v-14Z"/>
+              <path d="M4 15.5A2.5 2.5 0 0 1 6.5 13H16"/>
+            </svg>
+            <span data-i18n="drawerBtn">How It Works &amp; CS Notes</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Accessible ARIA Tab Bar -->
+      <nav class="pp-tabs" role="tablist" aria-label="PacketPulse simulation labs">
+        <button
+          type="button"
+          class="pp-tab is-active"
+          id="tab-packets"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-packets"
+          tabindex="0"
+          data-tab="packets"
+        >
+          <span class="pp-tab-num mono">01</span>
+          <span class="pp-tab-label" data-i18n="tabPackets">Live Packet &amp; DDoS Lab</span>
+        </button>
+
+        <button
+          type="button"
+          class="pp-tab"
+          id="tab-firewall"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-firewall"
+          tabindex="-1"
+          data-tab="firewall"
+        >
+          <span class="pp-tab-num mono">02</span>
+          <span class="pp-tab-label" data-i18n="tabFirewall">Firewall &amp; CIDR Sandbox</span>
+        </button>
+
+        <button
+          type="button"
+          class="pp-tab"
+          id="tab-crypto"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-crypto"
+          tabindex="-1"
+          data-tab="crypto"
+        >
+          <span class="pp-tab-num mono">03</span>
+          <span class="pp-tab-label" data-i18n="tabCrypto">Crypto &amp; Hash Lab</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="pp-main">
+      <!-- ================================================================
+           TAB 01: LIVE PACKET & DDOS LAB
+           ================================================================ -->
+      <section
+        id="panel-packets"
+        class="pp-panel"
+        role="tabpanel"
+        aria-labelledby="tab-packets"
+      >
+        <!-- 6-KPI Strip -->
+        <div class="pp-kpi-grid">
+          <div class="pp-kpi">
+            <span class="pp-kpi-label" data-i18n="kpiSent">Sent</span>
+            <span class="pp-kpi-val mono is-cyan" id="pkt-kpi-sent">0</span>
+          </div>
+          <div class="pp-kpi">
+            <span class="pp-kpi-label" data-i18n="kpiDelivered">Delivered</span>
+            <span class="pp-kpi-val mono is-emerald" id="pkt-kpi-delivered">0</span>
+          </div>
+          <div class="pp-kpi">
+            <span class="pp-kpi-label" data-i18n="kpiDropped">Dropped</span>
+            <span class="pp-kpi-val mono is-crimson" id="pkt-kpi-dropped">0</span>
+          </div>
+          <div class="pp-kpi">
+            <span class="pp-kpi-label" data-i18n="kpiBlocked">Blocked by FW</span>
+            <span class="pp-kpi-val mono is-amber" id="pkt-kpi-blocked">0</span>
+          </div>
+          <div class="pp-kpi">
+            <span class="pp-kpi-label" data-i18n="kpiRtt">Avg RTT</span>
+            <span class="pp-kpi-val mono is-bright" id="pkt-kpi-rtt">24 ms</span>
+          </div>
+          <div class="pp-kpi pp-kpi-health" id="pkt-kpi-health-card">
+            <span class="pp-kpi-label" data-i18n="kpiHealth">Server Health</span>
+            <span class="pp-kpi-val mono is-emerald" id="pkt-kpi-health">100%</span>
+          </div>
+        </div>
+
+        <!-- Action Toolbar -->
+        <div class="pp-toolbar">
+          <div class="pp-toolbar-group">
+            <button type="button" class="pp-btn pp-btn-cyan" id="btn-tcp">
+              <span data-i18n="btnTcp">TCP 3-Way Handshake</span>
+            </button>
+            <button type="button" class="pp-btn pp-btn-accent" id="btn-tls">
+              <span data-i18n="btnTls">TLS 1.3 Handshake</span>
+            </button>
+            <button type="button" class="pp-btn pp-btn-danger-toggle" id="btn-flood" aria-pressed="false">
+              <span aria-hidden="true">⚡</span>
+              <span data-i18n="btnFlood">SYN Flood</span>
+            </button>
+            <button type="button" class="pp-btn pp-btn-shield-toggle" id="btn-defense" aria-pressed="false">
+              <span aria-hidden="true">🛡</span>
+              <span data-i18n="btnDefense">SYN Cookies + Rate-Limit</span>
+            </button>
+          </div>
+
+          <div class="pp-toolbar-group">
+            <button type="button" class="pp-btn pp-btn-secondary" id="btn-play" aria-pressed="true">
+              <span id="btn-play-label" data-i18n="btnPause">Pause</span>
+            </button>
+            <button type="button" class="pp-btn pp-btn-secondary" id="btn-reset" data-i18n="btnReset">Reset</button>
+            <div class="pp-status-pill mono" id="net-status" data-state="running">
+              <span class="pp-status-dot" aria-hidden="true"></span>
+              <span id="net-status-text">Running</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Topology Canvas Card -->
+        <article class="pp-card pp-stage-card">
+          <div class="pp-card-head">
+            <div class="pp-card-head-left">
+              <h2 class="pp-card-title" data-i18n="topoTitle">Client → Firewall → Router → Server Topology</h2>
+              <span class="pp-card-meta mono" id="topo-queue-meta">SYN Queue: 0 / 16</span>
+            </div>
+            <div class="pp-legend mono" aria-hidden="true">
+              <span class="pp-leg-item"><i class="pp-dot is-cyan"></i><span>SYN</span></span>
+              <span class="pp-leg-item"><i class="pp-dot is-emerald"></i><span>ACK / HTTP</span></span>
+              <span class="pp-leg-item"><i class="pp-dot is-accent"></i><span>TLS 1.3</span></span>
+              <span class="pp-leg-item"><i class="pp-dot is-crimson"></i><span data-i18n="legSpoof">Flood / Drop</span></span>
+            </div>
+          </div>
+
+          <div class="pp-canvas-stage pp-stage-topo">
+            <canvas id="pp-topology-canvas" aria-label="Interactive network topology showing packets traveling between client, firewall, router, and server"></canvas>
+          </div>
+
+          <div class="pp-stage-foot">
+            <p class="pp-card-hint" id="topo-hint" data-i18n="topoHint">
+              Trigger a TCP or TLS handshake to trace seq/ack frames across the wire. Toggle SYN Flood without defense to saturate the server queue, then enable SYN Cookies + Rate-Limit to watch the firewall drop spoofed SYNs.
+            </p>
+          </div>
+        </article>
+
+        <!-- Packet Wire Inspector -->
+        <article class="pp-card">
+          <div class="pp-card-head">
+            <h2 class="pp-card-title" data-i18n="wireTitle">Packet Wire Inspector</h2>
+            <span class="pp-card-meta mono" id="wire-count">0 / 15 frames</span>
+          </div>
+
+          <div class="pp-table-wrap">
+            <table class="pp-table mono">
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col" data-i18n="colTime">Time</th>
+                  <th scope="col" data-i18n="colProto">Proto</th>
+                  <th scope="col" data-i18n="colFlags">Flags</th>
+                  <th scope="col" data-i18n="colSrc">Source</th>
+                  <th scope="col" data-i18n="colDst">Destination</th>
+                  <th scope="col" data-i18n="colSeqAck">Seq / Ack</th>
+                  <th scope="col" data-i18n="colStatus">Status</th>
+                  <th scope="col" data-i18n="colNote">Note</th>
+                </tr>
+              </thead>
+              <tbody id="wire-body"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- ================================================================
+           TAB 02: FIREWALL & CIDR SANDBOX
+           ================================================================ -->
+      <section
+        id="panel-firewall"
+        class="pp-panel"
+        role="tabpanel"
+        aria-labelledby="tab-firewall"
+        hidden
+      >
+        <!-- Test Packet Form + Presets -->
+        <article class="pp-card">
+          <div class="pp-card-head">
+            <h2 class="pp-card-title" data-i18n="fwTestTitle">Test Packet Evaluator</h2>
+            <span class="pp-card-meta mono" data-i18n="fwFirstMatch">First enabled match wins</span>
+          </div>
+
+          <form class="pp-fw-form" id="fw-test-form" novalidate>
+            <label class="pp-field">
+              <span class="pp-field-label" data-i18n="lblSrcIp">Source IP</span>
+              <input type="text" id="fw-src-ip" class="pp-input mono" value="203.0.113.45" autocomplete="off" spellcheck="false" placeholder="e.g. 203.0.113.45">
+            </label>
+
+            <label class="pp-field">
+              <span class="pp-field-label" data-i18n="lblProto">Proto</span>
+              <select id="fw-proto" class="pp-select mono">
+                <option value="TCP" selected>TCP</option>
+                <option value="UDP">UDP</option>
+                <option value="ICMP">ICMP</option>
+                <option value="ANY">ANY</option>
+              </select>
+            </label>
+
+            <label class="pp-field">
+              <span class="pp-field-label" data-i18n="lblDstPort">Dest Port</span>
+              <input type="number" id="fw-dst-port" class="pp-input mono" value="22" min="0" max="65535" step="1" placeholder="443">
+            </label>
+
+            <div class="pp-fw-submit-wrap">
+              <button type="submit" class="pp-btn pp-btn-accent" id="fw-eval-btn" data-i18n="btnEvaluate">Evaluate Packet</button>
+            </div>
+          </form>
+
+          <div class="pp-preset-row" id="fw-presets" role="group" aria-label="Firewall packet presets"></div>
+          <p class="pp-inline-error mono" id="fw-test-error" role="alert" hidden></p>
+        </article>
+
+        <!-- Result + 32-bit Binary CIDR Breakdown -->
+        <div class="pp-fw-split">
+          <article class="pp-card">
+            <div class="pp-card-head">
+              <h2 class="pp-card-title" data-i18n="fwResultTitle">Step-by-Step Match Result</h2>
+              <span class="pp-verdict-badge mono" id="fw-verdict-badge">DENY</span>
+            </div>
+
+            <div class="pp-verdict-summary" id="fw-verdict-summary"></div>
+            <ol class="pp-steps-list" id="fw-steps-list" aria-label="Firewall rule evaluation trace"></ol>
+          </article>
+
+          <article class="pp-card">
+            <div class="pp-card-head">
+              <h2 class="pp-card-title" data-i18n="cidrTitle">32-Bit Binary CIDR Mask Breakdown</h2>
+              <span class="pp-card-meta mono" id="cidr-inspected-label">Rule #1 · 203.0.113.0/24</span>
+            </div>
+
+            <div class="pp-cidr-meta mono" id="cidr-meta-strip"></div>
+            <div class="pp-cidr-scroll">
+              <div class="pp-cidr-grid mono" id="cidr-breakdown"></div>
+            </div>
+            <p class="pp-card-hint" data-i18n="cidrHint">
+              Click any step on the left or any rule row below to inspect its bitwise AND mask. Network bits are highlighted in cyan; host bits stay muted. A rule matches when (IP &amp; Mask) equals Network.
+            </p>
+          </article>
+        </div>
+
+        <!-- Ordered Firewall Rules Table + Add Form -->
+        <article class="pp-card">
+          <div class="pp-card-head">
+            <div class="pp-card-head-left">
+              <h2 class="pp-card-title" data-i18n="fwRulesTitle">Ordered Firewall Rules</h2>
+              <span class="pp-card-meta mono" id="fw-rules-count">6 rules</span>
+            </div>
+            <button type="button" class="pp-btn pp-btn-secondary pp-btn-sm" id="fw-reset-rules" data-i18n="btnResetRules">Reset Defaults</button>
+          </div>
+
+          <div class="pp-table-wrap">
+            <table class="pp-table pp-rules-table">
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col" data-i18n="colEnabled">On</th>
+                  <th scope="col" data-i18n="colAction">Action</th>
+                  <th scope="col" data-i18n="colProto">Proto</th>
+                  <th scope="col" data-i18n="colCidr">Source CIDR</th>
+                  <th scope="col" data-i18n="colPort">Port</th>
+                  <th scope="col" data-i18n="colLabel">Description</th>
+                  <th scope="col" class="ta-right" data-i18n="colOrder">Controls</th>
+                </tr>
+              </thead>
+              <tbody id="fw-rules-body"></tbody>
+            </table>
+          </div>
+
+          <!-- Add Custom Rule Form -->
+          <form class="pp-add-rule-form" id="fw-add-form" novalidate>
+            <div class="pp-add-rule-head mono" data-i18n="addRuleHead">Add Custom Rule (inserted before default deny)</div>
+            <div class="pp-add-rule-grid">
+              <label class="pp-field">
+                <span class="pp-field-label" data-i18n="colAction">Action</span>
+                <select id="rule-action" class="pp-select mono">
+                  <option value="ALLOW">ALLOW</option>
+                  <option value="DENY">DENY</option>
+                  <option value="RATE_LIMIT">RATE_LIMIT</option>
+                </select>
+              </label>
+
+              <label class="pp-field">
+                <span class="pp-field-label" data-i18n="colProto">Proto</span>
+                <select id="rule-proto" class="pp-select mono">
+                  <option value="TCP">TCP</option>
+                  <option value="UDP">UDP</option>
+                  <option value="ICMP">ICMP</option>
+                  <option value="ANY">ANY</option>
+                </select>
+              </label>
+
+              <label class="pp-field">
+                <span class="pp-field-label" data-i18n="colCidr">Source CIDR</span>
+                <input type="text" id="rule-cidr" class="pp-input mono" placeholder="192.0.2.0/24" autocomplete="off" spellcheck="false">
+              </label>
+
+              <label class="pp-field">
+                <span class="pp-field-label" data-i18n="colPort">Port</span>
+                <input type="text" id="rule-port" class="pp-input mono" placeholder="80 or ANY" autocomplete="off" spellcheck="false">
+              </label>
+
+              <label class="pp-field pp-field-wide">
+                <span class="pp-field-label" data-i18n="colLabel">Description</span>
+                <input type="text" id="rule-label" class="pp-input" placeholder="Allow staging HTTP" autocomplete="off">
+              </label>
+
+              <div class="pp-fw-submit-wrap">
+                <button type="submit" class="pp-btn pp-btn-cyan" data-i18n="btnAddRule">Add Rule</button>
+              </div>
+            </div>
+            <p class="pp-inline-error mono" id="fw-add-error" role="alert" hidden></p>
+          </form>
+        </article>
+      </section>
+
+      <!-- ================================================================
+           TAB 03: CRYPTO & HASH LAB
+           ================================================================ -->
+      <section
+        id="panel-crypto"
+        class="pp-panel"
+        role="tabpanel"
+        aria-labelledby="tab-crypto"
+        hidden
+      >
+        <div class="pp-crypto-grid">
+          <!-- Card 1: SHA-256 Avalanche Lab -->
+          <article class="pp-card pp-crypto-card">
+            <div class="pp-card-head">
+              <div>
+                <h2 class="pp-card-title" data-i18n="shaTitle">SHA-256 Avalanche Lab</h2>
+                <p class="pp-card-sub" data-i18n="shaSub">FIPS 180-4 digest computed synchronously in plain JS</p>
+              </div>
+              <button type="button" class="pp-btn pp-btn-accent pp-btn-sm" id="btn-flip-bit" data-i18n="btnFlipBit">Flip 1 Bit</button>
+            </div>
+
+            <div class="pp-sha-inputs">
+              <label class="pp-field">
+                <span class="pp-field-label" data-i18n="lblInputA">Input A</span>
+                <input type="text" id="sha-input-a" class="pp-input mono" value="PacketPulse v1.0" autocomplete="off" spellcheck="false">
+              </label>
+              <label class="pp-field">
+                <span class="pp-field-label" data-i18n="lblInputB">Input B</span>
+                <input type="text" id="sha-input-b" class="pp-input mono" value="QacketPulse v1.0" autocomplete="off" spellcheck="false">
+              </label>
+            </div>
+
+            <div class="pp-mini-kpis">
+              <div class="pp-mini-kpi">
+                <span class="pp-kpi-label" data-i18n="kpiHamming">Hamming Distance</span>
+                <span class="pp-kpi-val mono is-copper" id="sha-hamming">0 / 256</span>
+              </div>
+              <div class="pp-mini-kpi">
+                <span class="pp-kpi-label" data-i18n="kpiAvalanche">Avalanche Effect</span>
+                <span class="pp-kpi-val mono is-cyan" id="sha-avalanche">0.0%</span>
+              </div>
+              <div class="pp-mini-kpi">
+                <span class="pp-kpi-label" data-i18n="kpiIdeal">Ideal Target</span>
+                <span class="pp-kpi-val mono is-emerald">~50.0%</span>
+              </div>
+            </div>
+
+            <div class="pp-digest-stack">
+              <div class="pp-digest-box">
+                <span class="pp-digest-label mono">SHA-256 (A)</span>
+                <div class="pp-digest-hex mono" id="sha-digest-a" aria-label="SHA-256 hex digest for Input A"></div>
+              </div>
+              <div class="pp-digest-box">
+                <span class="pp-digest-label mono">SHA-256 (B)</span>
+                <div class="pp-digest-hex mono" id="sha-digest-b" aria-label="SHA-256 hex digest for Input B"></div>
+              </div>
+            </div>
+
+            <div class="pp-canvas-stage pp-stage-avalanche">
+              <canvas id="pp-avalanche-canvas" aria-label="16 by 16 bit grid showing flipped bits between SHA-256 digests"></canvas>
+            </div>
+          </article>
+
+          <!-- Card 2: Diffie-Hellman Key Exchange -->
+          <article class="pp-card pp-crypto-card">
+            <div class="pp-card-head">
+              <div>
+                <h2 class="pp-card-title" data-i18n="dhTitle">Diffie-Hellman Key Exchange</h2>
+                <p class="pp-card-sub" data-i18n="dhSub">Public wire intercept vs. private modular exponentiation</p>
+              </div>
+              <span class="pp-match-pill mono" id="dh-match-pill">K MATCH</span>
+            </div>
+
+            <div class="pp-dh-controls">
+              <label class="pp-field">
+                <span class="pp-field-label" data-i18n="lblDhPreset">Prime Group Preset</span>
+                <select id="dh-preset" class="pp-select mono"></select>
+              </label>
+
+              <div class="pp-dh-sliders">
+                <label class="pp-slider-field" for="dh-alice">
+                  <span class="pp-slider-head">
+                    <span class="pp-field-label" data-i18n="lblAliceSecret">Alice private (<span class="pp-sym">a</span>)</span>
+                    <span class="pp-slider-val mono is-emerald" id="dh-alice-val">6</span>
+                  </span>
+                  <input type="range" id="dh-alice" min="2" max="20" step="1" value="6">
+                </label>
+
+                <label class="pp-slider-field" for="dh-bob">
+                  <span class="pp-slider-head">
+                    <span class="pp-field-label" data-i18n="lblBobSecret">Bob private (<span class="pp-sym">b</span>)</span>
+                    <span class="pp-slider-val mono is-emerald" id="dh-bob-val">15</span>
+                  </span>
+                  <input type="range" id="dh-bob" min="2" max="20" step="1" value="15">
+                </label>
+              </div>
+            </div>
+
+            <div class="pp-canvas-stage pp-stage-dh">
+              <canvas id="pp-dh-canvas" aria-label="Diffie-Hellman key exchange schematic showing Alice, Eve on the public wire, and Bob"></canvas>
+            </div>
+
+            <div class="pp-eq-grid mono" id="dh-equations">
+              <div class="pp-eq-box">
+                <span class="pp-eq-label" data-i18n="eqAlicePub">Alice Public</span>
+                <span class="pp-eq-expr" id="dh-eq-a">A = g^a mod p</span>
+              </div>
+              <div class="pp-eq-box">
+                <span class="pp-eq-label" data-i18n="eqBobPub">Bob Public</span>
+                <span class="pp-eq-expr" id="dh-eq-b">B = g^b mod p</span>
+              </div>
+              <div class="pp-eq-box pp-eq-shared">
+                <span class="pp-eq-label" data-i18n="eqShared">Shared Secret (K)</span>
+                <span class="pp-eq-expr" id="dh-eq-k">K = B^a mod p = A^b mod p</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================================================================
+         FOOTER
+         ================================================================== -->
+    <footer class="pp-footer">
+      <p data-i18n="footerNote">
+        PacketPulse · Built by Mahmut Gök with AI assistance · Educational browser simulation only (synthetic packet flows, no real network scans or production cryptography).
+      </p>
+    </footer>
+  </div>
+
+  <!-- ==================================================================
+       SLIDE-OUT MENTOR DRAWER
+       ================================================================== -->
+  <div class="pp-drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside
+    class="pp-drawer"
+    id="mentor-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawer-title"
+    hidden
+  >
+    <div class="pp-drawer-head">
+      <div>
+        <span class="pp-drawer-kicker mono" id="drawer-kicker">CS &amp; SECURITY NOTES · EN</span>
+        <h2 class="pp-drawer-title" id="drawer-title" data-i18n="drawerTitle">How It Works &amp; CS Notes</h2>
+      </div>
+      <button type="button" class="pp-icon-btn" id="drawer-close" aria-label="Close CS notes drawer">✕</button>
+    </div>
+
+    <div class="pp-drawer-tabs" role="tablist" aria-label="CS notes topics">
+      <button type="button" class="pp-dtab is-active" data-guide="packets" aria-selected="true" data-i18n="guideTab1">01 · Packets</button>
+      <button type="button" class="pp-dtab" data-guide="firewall" aria-selected="false" data-i18n="guideTab2">02 · Firewall</button>
+      <button type="button" class="pp-dtab" data-guide="crypto" aria-selected="false" data-i18n="guideTab3">03 · Crypto</button>
+    </div>
+
+    <div class="pp-drawer-body" id="drawer-content"></div>
+  </aside>
+
+  <script src="engine.js?v=1.0" defer></script>
+  <script src="visuals.js?v=1.0" defer></script>
+  <script src="app.js?v=1.0" defer></script>
+  <script src="../../shared/world-switcher.js" defer></script>
+</body>
+</html>

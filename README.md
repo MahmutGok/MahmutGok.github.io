@@ -7,7 +7,7 @@ Personal portfolio website for **Mahmut Gök** (1st-year Computer Engineering st
 ## Structure
 
 - **`index.html` / `style.css` / `motion.js` — `00 · Hub & Classic`**  
-  Root showcase introducing the four interactive portfolio themes, **DOMCrawler**, **QuantDesk**, **AlgoLab**, **StudySprint**, **Nashi App**, short engineering study notes (`#notes` + `rss.xml`), categorized skills, an interactive GitHub activity heatmap (`#activity`), an `EN / TR` toggle, and the **Labs & Research Archive** behind filter tabs (`All`, `Benchmarks`, `Multimodal`, `Reviews`).
+  Root showcase introducing the four interactive portfolio themes, **DOMCrawler**, **PacketPulse**, **QuantDesk**, **AlgoLab**, **StudySprint**, **Nashi App**, short engineering study notes (`#notes` + `rss.xml`), categorized skills, an interactive GitHub activity heatmap (`#activity`), an `EN / TR` toggle, and the **Labs & Research Archive** behind filter tabs (`All`, `Benchmarks`, `Multimodal`, `Reviews`).
 
 - **`v2/` — `V2 · Kinetic Scroll Showcase`**  
   Alternate 7-act scroll-driven portfolio version where vertical scrolling animates an Iris Portal, horizontal theme filmstrip, live 2.5D IK canvas, 3D project deck, `CS-TR-10` race, multimodal curtain wipe, and marquee finale.
@@ -33,8 +33,11 @@ Personal portfolio website for **Mahmut Gök** (1st-year Computer Engineering st
 - **`projects/quantdesk/` — `★ QuantDesk Lab` (Quantitative Finance Lab)**  
   Standalone, zero-dependency quantitative finance lab prototyped with AI assistance: live FIFO Limit Order Book matching engine, inventory-aware Market-Making Bot, Monte Carlo GBM path fan, Black-Scholes option pricer & Greeks, and bilingual **EN / TR** interview notes.
 
+- **`projects/packetpulse/` — `★ PacketPulse Lab` (Network & Cybersecurity Lab)**  
+  Standalone, zero-dependency network and cybersecurity lab prototyped with AI assistance: live TCP 3-way and TLS 1.3 handshake simulation, SYN flood & SYN-cookie defense, ordered CIDR firewall rule engine with 32-bit mask breakdown, SHA-256 avalanche visualizer, Diffie-Hellman key exchange, and bilingual **EN / TR** mentor notes.
+
 - **`shared/` — Floating World Switcher, Command Palette, Polish Layer & DOMCrawler Overlay**  
-  - `world-switcher.css` and `world-switcher.js` inject a bottom-right dock across every page, deriving `ROOT_URL` dynamically from its own `<script>` `src` so relative navigation works on `file:///`, localhost, and GitHub Pages. Supports `Alt+0` through `Alt+8` and `Alt+C`.
+  - `world-switcher.css` and `world-switcher.js` inject a bottom-right dock across every page, deriving `ROOT_URL` dynamically from its own `<script>` `src` so relative navigation works on `file:///`, localhost, and GitHub Pages. Supports `Alt+0` through `Alt+9` and `Alt+C`.
   - `command-hub.css` and `command-hub.js` add a global `Ctrl+K` / `Cmd+K` search palette and a one-screen `30s Summary` modal synced with the `EN / TR` toggle.
   - `favicon.svg` provides the geometric `MG` monogram + IK node emblem.
   - `polish.css` and `polish.js` add cross-document View Transitions (`@view-transition`), the top scroll-progress bar, a full-resolution Gallery Lightbox (`←` / `→` / `Esc`), and one-click Copy Email buttons beside `mailto:gokmahmut11@gmail.com` links.
@@ -55,6 +58,7 @@ Personal portfolio website for **Mahmut Gök** (1st-year Computer Engineering st
 | `Alt+6` | AlgoLab Studio (`projects/algolab/index.html`) |
 | `Alt+7` | V2 Kinetic Scroll (`v2/index.html`) |
 | `Alt+8` | QuantDesk Lab (`projects/quantdesk/index.html`) |
+| `Alt+9` | PacketPulse Lab (`projects/packetpulse/index.html`) |
 | `Alt+C` | Release / Dock DOMCrawler overlay on the current portfolio page |
 | `Ctrl+K` / `Cmd+K` | Global command palette across worlds, sections, and actions |
 

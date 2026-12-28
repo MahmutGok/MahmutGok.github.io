@@ -1,7 +1,7 @@
 /* ==========================================================================
    Shared Global Command Palette (Ctrl+K) & 30s Recruiter Summary Modal
    Zero-dependency overlay shared across V1 Hub, V2 Kinetic, 4 themes,
-   DOMCrawler Lab, AlgoLab Studio, and QuantDesk Lab.
+   DOMCrawler Lab, AlgoLab Studio, QuantDesk Lab, and PacketPulse Lab.
    ========================================================================== */
 
 (function () {
@@ -62,6 +62,12 @@
       recSummary:
         "Studying Java, Python, algorithms, and security basics. I prototype interactive web projects with AI assistance while testing, reviewing, and learning how the underlying code works, alongside running reproducible LLM benchmarks.",
       recBuildsLabel: "Live Highlights",
+      recBuilds: [
+        { title: "PacketPulse", desc: "TCP/TLS handshakes, SYN flood defense, CIDR firewall rules, SHA-256 avalanche & Diffie-Hellman lab.", meta: "Open Lab →", href: "projects/packetpulse/index.html" },
+        { title: "QuantDesk", desc: "FIFO order book, market-making bot, Monte Carlo GBM & Black-Scholes Greeks with EN/TR notes.", meta: "Open Lab →", href: "projects/quantdesk/index.html" },
+        { title: "DOMCrawler", desc: "2.5D analytical IK spider walking real DOM words via 120×120px Spatial Hash Grid.", meta: "Open Lab →", href: "projects/dom-crawler/index.html" },
+        { title: "AlgoLab", desc: "A*, Dijkstra, BFS, DFS & 5 sorting algorithms with Step+1 and EN/TR notes.", meta: "Open Studio →", href: "projects/algolab/index.html" },
+      ],
       recStackLabel: "Core Stack",
       recEvalPrefix: "Dec 2026 Benchmark: ",
       recEvalText: "CS-TR-10 Turkish debugging eval (10/10 in 4s on Helium Low vs 69s on Carbon High; 429 limits logged openly).",
@@ -99,6 +105,12 @@
       recSummary:
         "Java, Python, algoritmalar ve güvenlik temelleri üzerine çalışıyorum. Etkileşimli web projelerini yapay zekâ desteğiyle geliştirip test ediyor, arka planındaki kodu inceleyerek öğreniyor ve tekrarlanabilir LLM değerlendirmeleri yapıyorum.",
       recBuildsLabel: "Öne Çıkan Canlı Projeler",
+      recBuilds: [
+        { title: "PacketPulse", desc: "TCP/TLS el sıkışma, SYN flood savunması, CIDR güvenlik duvarı, SHA-256 ve Diffie-Hellman laboratuvarı.", meta: "Lab'ı Aç →", href: "projects/packetpulse/index.html" },
+        { title: "QuantDesk", desc: "FIFO emir defteri, piyasa yapıcı bot, Monte Carlo GBM ve Black-Scholes Greeks (EN/TR notlarla).", meta: "Lab'ı Aç →", href: "projects/quantdesk/index.html" },
+        { title: "DOMCrawler", desc: "120×120px Spatial Hash Grid ile DOM kelimeleri üstünde yürüyen 2.5D IK örümcek.", meta: "Lab'ı Aç →", href: "projects/dom-crawler/index.html" },
+        { title: "AlgoLab", desc: "A*, Dijkstra, BFS, DFS ve 5 sıralama algoritması (Adım+1 ve EN/TR notlarla).", meta: "Stüdyoyu Aç →", href: "projects/algolab/index.html" },
+      ],
       recStackLabel: "Temel Araçlar",
       recEvalPrefix: "Ara 2026 Testi: ",
       recEvalText: "CS-TR-10 Türkçe hata ayıklama testi (Helium Low 4 sn 10/10 vs Carbon High 69 sn; 429 sınırları açıkça kayıtlı).",
@@ -180,6 +192,7 @@
       { group: t.groupWorlds, title: "★ DOMCrawler IK Lab", sub: "2.5D two-bone IK spider engine", keywords: "domcrawler spider ik kinematics orumcek", kbd: "Alt+5", color: "#f43f5e", run: function () { navigateTo(ROOT_URL + "projects/dom-crawler/index.html", "★ DOMCrawler IK Lab", "#f43f5e"); } },
       { group: t.groupWorlds, title: "AlgoLab Studio", sub: "A*, Dijkstra, BFS, DFS & 5 sorts", keywords: "algolab astar dijkstra bfs dfs sort algorithm", kbd: "Alt+6", color: "#34d399", run: function () { navigateTo(ROOT_URL + "projects/algolab/index.html", "AlgoLab Studio", "#34d399"); } },
       { group: t.groupWorlds, title: "★ QuantDesk Lab", sub: "FIFO Order Book, Market-Making Bot, Monte Carlo GBM & Black-Scholes Greeks", keywords: "quant citadel goldman orderbook market maker black scholes monte carlo options finance", kbd: "Alt+8", color: "#e08e45", run: function () { navigateTo(ROOT_URL + "projects/quantdesk/index.html", "★ QuantDesk Lab", "#e08e45"); } },
+      { group: t.groupWorlds, title: "★ PacketPulse Lab", sub: "TCP/TLS Handshakes, SYN Flood, CIDR Firewall, SHA-256 Avalanche & Diffie-Hellman", keywords: "packet network cyber security firewall tcp tls ddos syn flood cidr sha256 crypto diffie hellman ag guvenlik", kbd: "Alt+9", color: "#38bdf8", run: function () { navigateTo(ROOT_URL + "projects/packetpulse/index.html", "★ PacketPulse Lab", "#38bdf8"); } },
 
       // Hub Sections
       { group: t.groupSections, title: t.secThemes, sub: "#worlds", keywords: "themes temalar worlds dunyalar", kbd: "", color: "#e08e45", run: function () { jumpToHubSection("#worlds"); } },
@@ -492,42 +505,17 @@
     secSummary.appendChild(recNodes.summaryLabel);
     secSummary.appendChild(recNodes.summary);
 
-    // 3 Live Builds
+    // Live Builds (2x2 symmetrical grid on desktop, 1-column on mobile)
     const secBuilds = document.createElement("div");
     secBuilds.className = "mg-rec-section";
     recNodes.buildsLabel = document.createElement("p");
     recNodes.buildsLabel.className = "mg-rec-label";
-    const buildsGrid = document.createElement("div");
-    buildsGrid.className = "mg-rec-builds";
-
-    const builds = [
-      { title: "QuantDesk", desc: "FIFO order book, market-making bot, Monte Carlo GBM & Black-Scholes Greeks with EN/TR notes.", meta: "Open Lab →", href: ROOT_URL + "projects/quantdesk/index.html", external: false },
-      { title: "DOMCrawler", desc: "2.5D analytical IK spider walking real DOM words via 120×120px Spatial Hash Grid.", meta: "Open Lab →", href: ROOT_URL + "projects/dom-crawler/index.html", external: false },
-      { title: "AlgoLab", desc: "A*, Dijkstra, BFS, DFS & 5 sorting algorithms with Step+1 and EN/TR notes.", meta: "Open Studio →", href: ROOT_URL + "projects/algolab/index.html", external: false },
-    ];
-
-    builds.forEach(function (b) {
-      const a = document.createElement("a");
-      a.className = "mg-rec-build";
-      a.href = b.href;
-      if (b.external) {
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-      }
-      const st = document.createElement("strong");
-      st.textContent = b.title;
-      const sp = document.createElement("span");
-      sp.textContent = b.desc;
-      const em = document.createElement("em");
-      em.textContent = b.meta;
-      a.appendChild(st);
-      a.appendChild(sp);
-      a.appendChild(em);
-      buildsGrid.appendChild(a);
-    });
+    recNodes.buildsGrid = document.createElement("div");
+    recNodes.buildsGrid.className = "mg-rec-builds";
+    recNodes.buildsGrid.style.gridTemplateColumns = "repeat(auto-fit, minmax(min(100%, 220px), 1fr))";
 
     secBuilds.appendChild(recNodes.buildsLabel);
-    secBuilds.appendChild(buildsGrid);
+    secBuilds.appendChild(recNodes.buildsGrid);
 
     // Core Stack
     const secStack = document.createElement("div");
@@ -644,6 +632,24 @@
       recNodes.summaryLabel.textContent = t.recSummaryLabel;
       recNodes.summary.textContent = t.recSummary;
       recNodes.buildsLabel.textContent = t.recBuildsLabel;
+      if (recNodes.buildsGrid) {
+        recNodes.buildsGrid.textContent = "";
+        t.recBuilds.forEach(function (b) {
+          const a = document.createElement("a");
+          a.className = "mg-rec-build";
+          a.href = ROOT_URL + b.href;
+          const st = document.createElement("strong");
+          st.textContent = b.title;
+          const sp = document.createElement("span");
+          sp.textContent = b.desc;
+          const em = document.createElement("em");
+          em.textContent = b.meta;
+          a.appendChild(st);
+          a.appendChild(sp);
+          a.appendChild(em);
+          recNodes.buildsGrid.appendChild(a);
+        });
+      }
       recNodes.stackLabel.textContent = t.recStackLabel;
       recNodes.evalPrefix.textContent = t.recEvalPrefix;
       recNodes.evalText.nodeValue = t.recEvalText;
