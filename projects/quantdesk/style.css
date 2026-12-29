@@ -1319,10 +1319,15 @@ input[type="range"] {
   color: var(--accent);
 }
 
+body.qd-drawer-open {
+  overflow: hidden;
+}
+
 .qd-drawer-body {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 16px 18px 64px;
   display: flex;
   flex-direction: column;

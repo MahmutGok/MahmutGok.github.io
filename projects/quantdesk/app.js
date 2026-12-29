@@ -1142,15 +1142,24 @@
       lastFocusBeforeDrawer = document.activeElement;
       activeGuide = activeTab;
       renderDrawerContent();
+      document.body.classList.add("qd-drawer-open");
       el.drawerBackdrop.hidden = false;
       el.drawer.hidden = false;
       el.drawerClose.focus();
     } else {
+      document.body.classList.remove("qd-drawer-open");
       el.drawerBackdrop.hidden = true;
       el.drawer.hidden = true;
-      if (lastFocusBeforeDrawer && typeof lastFocusBeforeDrawer.focus === "function") {
+      if (
+        lastFocusBeforeDrawer &&
+        document.contains(lastFocusBeforeDrawer) &&
+        typeof lastFocusBeforeDrawer.focus === "function"
+      ) {
         lastFocusBeforeDrawer.focus();
+      } else {
+        el.drawerToggle.focus();
       }
+      lastFocusBeforeDrawer = null;
     }
   }
 

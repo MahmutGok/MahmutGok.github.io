@@ -1420,10 +1420,15 @@ input[type="range"] {
   color: var(--cyan);
 }
 
+body.pp-drawer-open {
+  overflow: hidden;
+}
+
 .pp-drawer-body {
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 16px 18px 64px;
   display: flex;
   flex-direction: column;

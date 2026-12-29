@@ -379,6 +379,7 @@
   let reducedMotion = !!motionQuery.matches;
   let activeTab = "packets";
   let guideTopic = "packets";
+  let lastFocusBeforeDrawer = null;
 
   // Tab 01 simulation state
   const sim = Engine.createNetworkSim();
@@ -1392,9 +1393,11 @@
   }
 
   function openDrawer() {
+    lastFocusBeforeDrawer = document.activeElement;
     guideTopic = activeTab;
     syncDrawerTabHighlight();
     renderDrawerContent();
+    document.body.classList.add("pp-drawer-open");
     drawer.hidden = false;
     drawerBackdrop.hidden = false;
     drawerToggle.setAttribute("aria-expanded", "true");
@@ -1402,10 +1405,20 @@
   }
 
   function closeDrawer() {
+    document.body.classList.remove("pp-drawer-open");
     drawer.hidden = true;
     drawerBackdrop.hidden = true;
     drawerToggle.setAttribute("aria-expanded", "false");
-    drawerToggle.focus();
+    if (
+      lastFocusBeforeDrawer &&
+      document.contains(lastFocusBeforeDrawer) &&
+      typeof lastFocusBeforeDrawer.focus === "function"
+    ) {
+      lastFocusBeforeDrawer.focus();
+    } else {
+      drawerToggle.focus();
+    }
+    lastFocusBeforeDrawer = null;
   }
 
   drawerToggle.addEventListener("click", () => {
@@ -1418,6 +1431,7 @@
 
   document.addEventListener("keydown", (ev) => {
     if (ev.key === "Escape" && !drawer.hidden) {
+      ev.preventDefault();
       closeDrawer();
     }
   });
